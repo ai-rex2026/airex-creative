@@ -1,5 +1,6 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { askJson, MODEL_FAST } from "@/lib/anthropic";
+import { SCOPE_RULE } from "@/lib/knowhow-judge";
 import { checkGuardDict } from "@/lib/guardrail";
 import { apifyRender, makeFetchText } from "@/lib/knowhow-render";
 import { checkAllPendingConflicts } from "@/lib/knowhow-conflicts-run";
@@ -23,7 +24,8 @@ const DRAFT_SYSTEM = `あなたは日本の広告・集客運用（MEO・SEO・A
 運用に取り入れる価値のある変更だけを、最大3件、次の JSON で返してください。価値のある変更が無ければ items は空配列にします。
 {"items":[{"title":"80字以内の見出し。日付（月日・年）は入れない（原文の更新日は書かない）","summary":"何が変わったか。原文にある事実だけ","proposal":"運用のルールにどう取り入れるか","form":"note または code","applied_text":"form が note のとき、AIへの指示に足す短い文（200字以内）。必ず書く（空にしない）。断定語（必ず・絶対・最も・確実・No.1 など）や効果の保証は使わない","impl_note":"form が code のとき、何をどう実装するか（1000字以内）","caveat":"注意点・不確かな点","is_guess":false,"kind":"add または change"}]}
 form の選び方：コードで確実に守るべき仕組み（判定・数値の上限・必須の表示・禁止表現の照合・順序や条件の制御など。AIへの指示では守られないもの）は code、文章の書き方や考え方の指針は note。迷ったら note。
-守ること：原文に無いことを書かない。効果・順位・成果を断定しない（「必ず」「絶対」「No.1」等は使わない）。推測を含むなら is_guess を true にする。`;
+守ること：原文に無いことを書かない。効果・順位・成果を断定しない（「必ず」「絶対」「No.1」等は使わない）。推測を含むなら is_guess を true にする。
+${SCOPE_RULE}`;
 
 /** 広告の案は、アカウント分析からの改善案・施策案と、全体レポートの広告施策案をつくる AI への指示として書く（2026-11-19） */
 const ADS_FRAME = `
@@ -132,7 +134,8 @@ const FULL_SYSTEM = `あなたは日本の広告・集客運用（MEO・SEO・AI
 ナビゲーション・フッター・運用と関係のない記事は無視します。取り入れる価値のあるものが無ければ items は空配列にします。
 {"items":[{"title":"80字以内の見出し。日付（月日・年）は入れない（原文の更新日は書かない）","summary":"原文にある事実だけ","proposal":"運用のルールにどう取り入れるか","form":"note または code","applied_text":"form が note のとき、AIへの指示に足す短い文（200字以内）。必ず書く（空にしない）。断定語（必ず・絶対・最も・確実・No.1 など）や効果の保証は使わない","impl_note":"form が code のとき、何をどう実装するか（1000字以内）","caveat":"注意点・不確かな点","is_guess":false,"kind":"add または change"}]}
 form の選び方：コードで確実に守るべき仕組み（判定・数値の上限・必須の表示・禁止表現の照合・順序や条件の制御など。AIへの指示では守られないもの）は code、文章の書き方や考え方の指針は note。迷ったら note。
-守ること：原文に無いことを書かない。効果・順位・成果を断定しない（「必ず」「絶対」「No.1」等は使わない）。推測を含むなら is_guess を true にする。`;
+守ること：原文に無いことを書かない。効果・順位・成果を断定しない（「必ず」「絶対」「No.1」等は使わない）。推測を含むなら is_guess を true にする。
+${SCOPE_RULE}`;
 
 function realFullDeps(): FullDeps {
   return {

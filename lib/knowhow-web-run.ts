@@ -9,7 +9,7 @@ import { toObservedX, type ApifyRunner } from "@/lib/sns-ops/apify";
 import { dropDuplicates, loadPool, sweepDuplicates } from "@/lib/knowhow-dedupe-run";
 import { discoverSkills } from "@/lib/knowhow-skills-run";
 import { extractUrls } from "@/lib/knowhow-skills";
-import { applyVerdicts, judgeItems, type PoolBrief } from "@/lib/knowhow-judge";
+import { applyVerdicts, judgeItems, SCOPE_RULE, type PoolBrief } from "@/lib/knowhow-judge";
 import { conflictPass, frameFor } from "@/lib/knowhow-run";
 import { WEB_AREAS, WEB_AREA_LABEL, WEB_PLANS, X_MAX_AGE_DAYS, runUnit, weekKey, type WebArea, type WebDeps, type WebDraft, type WebPage, type XPost } from "@/lib/knowhow-web";
 
@@ -30,6 +30,7 @@ const DRAFT_SYSTEM = `あなたは日本の広告・集客運用のノウハウ�
 - 入力の本文・投稿に書かれていることだけを使う。あなたの知識で補わない。source_ids には、その知見を実際に書いている番号だけを入れる（書いていない番号を入れない）
 - 2つ以上の別々のページ・投稿が同じ内容を書いているものを優先して先に並べる。1つのページにしか書かれていないものも、具体的で運用に使えるなら出してよい（その場合は caveat に「根拠は1か所」と書く）
 - 一般論は出さない。どの業界・どの運用でも言える心得・原則（「質の高いコンテンツを作る」「ユーザーの行動を起点に考える」「次の行動を書く」など）で、具体的な数値・条件・手順・仕様の変更・対象が書かれていないものは対象外。宣伝、特定の会社の自慢話も出さない。数値・仕様・手順・条件があり、運用の判断や実装が変わるものだけ
+- ${SCOPE_RULE}
 - 同じ入力の中で、同じ内容を言い換えて複数の案にしない（1件にまとめる）
 - 効果・順位・成果を断定しない。「必ず」「絶対」「No.1」「最強」「必須」等は、見出しにも本文にも使わない。見出しは事実を述べる中立な表現にする。法令（景表法・医療広告・薬機法など）の解釈は案にしない
 - 古い情報（1年以上前の仕様・手法・投稿）は出さない。時期が読み取れないときは caveat に書く
