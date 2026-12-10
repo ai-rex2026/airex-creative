@@ -44,12 +44,12 @@ export function ReviewFlow() {
   const btn = "block w-full rounded-xl px-4 py-3 text-center text-base font-semibold";
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-[#FBF8F3] px-5 py-10">
+    <main className="flex min-h-dvh items-center justify-center bg-[#F7F8F9] px-5 py-10">
       <div className="w-full max-w-sm rounded-3xl bg-white p-6 text-center shadow-sm">
         {phase === "thanks" ? (
           <>
             <h1 className="text-xl font-bold text-[#2B2622]">ありがとうございました</h1>
-            <p className="mt-2 text-sm text-[#6B6862]">いただいたご意見は、お店をよくするために使わせていただきます。</p>
+            <p className="mt-2 text-sm text-[#5B656D]">いただいたご意見は、お店をよくするために使わせていただきます。</p>
             {google && stars >= 4 && (
               <button type="button" className={`${btn} mt-5 bg-[#1A73E8] text-white`} onClick={() => window.open(google, "_blank", "noopener")}>
                 Googleに投稿する画面を開く
@@ -59,10 +59,10 @@ export function ReviewFlow() {
         ) : phase === "low" ? (
           <>
             <h1 className="text-xl font-bold text-[#2B2622]">教えていただけますか</h1>
-            <p className="mt-2 text-sm text-[#6B6862]">気になった点を、お店に直接お伝えください。</p>
+            <p className="mt-2 text-sm text-[#5B656D]">気になった点を、お店に直接お伝えください。</p>
             {starsUi}
             <textarea
-              className="h-32 w-full rounded-xl border border-[#E0DBD1] p-3 text-base outline-none focus:border-[#B8865B]"
+              className="h-32 w-full rounded-xl border border-[#B8C0C6] p-3 text-base outline-none focus:border-[#B8865B]"
               placeholder="気になったこと、こうしてほしいこと"
               value={text}
               onChange={(e) => setText(e.target.value)}
@@ -71,7 +71,7 @@ export function ReviewFlow() {
               お店に伝える
             </button>
             {google && (
-              <a href={google} target="_blank" rel="noreferrer" className="mt-4 block text-sm text-[#8B877F] underline">
+              <a href={google} target="_blank" rel="noreferrer" className="mt-4 block text-sm text-[#6F7981] underline">
                 Googleに口コミを書く場合はこちら
               </a>
             )}
@@ -79,11 +79,11 @@ export function ReviewFlow() {
         ) : (
           <>
             <h1 className="text-xl font-bold text-[#2B2622]">{name}</h1>
-            <p className="mt-2 text-sm text-[#6B6862]">
+            <p className="mt-2 text-sm text-[#5B656D]">
               {staff ? `担当: ${staff}　` : ""}本日はありがとうございました。率直なご感想をお聞かせください。
             </p>
             {starsUi}
-            {stars === 0 && <p className="text-sm text-[#A5A198]">星を選んでください</p>}
+            {stars === 0 && <p className="text-sm text-[#8A949B]">星を選んでください</p>}
             {stars > 0 && stars <= 3 && (
               <>
                 {email && (
@@ -92,7 +92,7 @@ export function ReviewFlow() {
                   </button>
                 )}
                 {google && (
-                  <a href={google} target="_blank" rel="noreferrer" className={email ? "mt-4 block text-sm text-[#8B877F] underline" : `${btn} bg-[#1A73E8] text-white`} onClick={() => setPhase("thanks")}>
+                  <a href={google} target="_blank" rel="noreferrer" className={email ? "mt-4 block text-sm text-[#6F7981] underline" : `${btn} bg-[#1A73E8] text-white`} onClick={() => setPhase("thanks")}>
                     Googleに口コミを書く
                   </a>
                 )}
@@ -108,13 +108,13 @@ export function ReviewFlow() {
                   <p className="text-sm text-[#B5523B]">口コミのリンクが設定されていません</p>
                 )}
                 {email && (
-                  <button type="button" className="mt-4 text-sm text-[#8B877F] underline" onClick={() => setPhase("low")}>
+                  <button type="button" className="mt-4 text-sm text-[#6F7981] underline" onClick={() => setPhase("low")}>
                     お店に直接伝える
                   </button>
                 )}
               </>
             )}
-            <p className="mt-6 text-[11px] text-[#A5A198]">投稿は任意です。内容によって特典が変わることはありません。</p>
+            <p className="mt-6 text-[11px] text-[#8A949B]">投稿は任意です。内容によって特典が変わることはありません。</p>
           </>
         )}
       </div>

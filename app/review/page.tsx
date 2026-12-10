@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "ご感想をお聞かせください
  */
 export default function ReviewPage() {
   return (
-    <Suspense fallback={<main className="min-h-dvh bg-[#FBF8F3]" />}>
+    <Suspense fallback={<main className="min-h-dvh bg-[#F7F8F9]" />}>
       <ReviewFlow />
     </Suspense>
   );

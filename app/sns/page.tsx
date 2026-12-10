@@ -37,9 +37,9 @@ export default async function SnsPage() {
             { href: "/sns/tiktok", title: "TikTok運用", text: "20〜30秒の動画の案と投稿" },
             { href: "/sns/youtube", title: "YouTube運用", text: "10〜20分の動画の案とアップロード、コメントの返信" },
           ].map((c) => (
-            <Link key={c.href} href={c.href} className="rounded-2xl border border-[#E8E5E0] bg-white p-4 hover:border-[#C9A84C]">
-              <p className="text-sm font-semibold text-[#2E2D29]">{c.title} →</p>
-              <p className="mt-1 text-xs leading-relaxed text-[#8B877F]">{c.text}</p>
+            <Link key={c.href} href={c.href} className="rounded-2xl border border-[#B8C0C6] bg-white p-4 hover:border-[#9A7119]">
+              <p className="text-sm font-semibold text-[#22292E]">{c.title} →</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#6F7981]">{c.text}</p>
             </Link>
           ))}
         </section>

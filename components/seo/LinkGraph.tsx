@@ -23,17 +23,17 @@ export function LinkGraph({ urls, existing, added, size = 360 }: { urls: string[
   };
   return (
     <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label="内部リンクの構造図" className="h-auto w-full max-w-[420px]">
-      <circle cx={c} cy={c} r={r} fill="none" stroke="#E5E2DC" strokeDasharray="2 4" />
-      {existing.map((e, i) => line(e, `e${i}`, "#8B857A", 0.8, 0.45))}
-      {added.map((e, i) => line(e, `a${i}`, "#C9A84C", 1.8, 0.95))}
+      <circle cx={c} cy={c} r={r} fill="none" stroke="#B8C0C6" strokeDasharray="2 4" />
+      {existing.map((e, i) => line(e, `e${i}`, "#6F7981", 0.8, 0.45))}
+      {added.map((e, i) => line(e, `a${i}`, "#9A7119", 1.8, 0.95))}
       {urls.map((u, i) => {
         const p = pos.get(u)!;
         const orphan = !linked.has(u);
         return (
           <g key={u}>
-            {orphan && <circle cx={p.x} cy={p.y} r={10.5} fill="none" stroke="#2E2D29" strokeWidth={1.2} />}
-            <circle cx={p.x} cy={p.y} r={7} fill={orphan ? "#FFFFFF" : "#2E2D29"} stroke="#2E2D29" strokeWidth={1} />
-            <text x={p.x} y={p.y + 3} textAnchor="middle" fontSize={n > 40 ? 6 : 7.5} fill={orphan ? "#2E2D29" : "#FFFFFF"}>{i + 1}</text>
+            {orphan && <circle cx={p.x} cy={p.y} r={10.5} fill="none" stroke="#6F4F10" strokeWidth={1.2} />}
+            <circle cx={p.x} cy={p.y} r={7} fill={orphan ? "#FFFFFF" : "#6F4F10"} stroke="#6F4F10" strokeWidth={1} />
+            <text x={p.x} y={p.y + 3} textAnchor="middle" fontSize={n > 40 ? 6 : 7.5} fill={orphan ? "#6F4F10" : "#FFFFFF"}>{i + 1}</text>
           </g>
         );
       })}

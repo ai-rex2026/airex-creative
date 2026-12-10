@@ -53,9 +53,9 @@ export function AutoPanel({ storeId, auto: initial, gbpLinked, log, hasKit }: { 
 
       <Card>
         <SectionTitle>確認待ち（{pending.length}件）</SectionTitle>
-        <p className="mt-1 text-xs text-[#8B877F]">自動では送らなかったものです。文を直して「このまま送る」か、「送らない」を選んでください。送るときも言葉のチェックを通します</p>
+        <p className="mt-1 text-xs text-[#6F7981]">自動では送らなかったものです。文を直して「このまま送る」か、「送らない」を選んでください。送るときも言葉のチェックを通します</p>
         <div className="mt-3 space-y-3">
-          {pending.length === 0 && <p className="text-sm text-[#A5A198]">確認待ちはありません</p>}
+          {pending.length === 0 && <p className="text-sm text-[#8A949B]">確認待ちはありません</p>}
           {pending.map((e) => (
             <PendingItem key={e.id} storeId={storeId} entry={e} onDone={() => router.refresh()} />
           ))}
@@ -107,19 +107,19 @@ export function AutoPanel({ storeId, auto: initial, gbpLinked, log, hasKit }: { 
 
       <Card>
         <SectionTitle>自動でやったこと</SectionTitle>
-        <div className="mt-3 divide-y divide-[#F0EDE8]">
-          {history.length === 0 && <p className="text-sm text-[#A5A198]">まだありません</p>}
+        <div className="mt-3 divide-y divide-[#E4E8EB]">
+          {history.length === 0 && <p className="text-sm text-[#8A949B]">まだありません</p>}
           {history.map((e) => (
             <div key={e.id} className="py-2.5">
               <div className="flex items-center gap-2 text-xs">
-                <span className={cn("rounded-full px-2 py-0.5", e.status === "sent" ? "bg-[#E8F2EC] text-[#2F6B4A]" : e.status === "failed" ? "bg-[#F8F1ED] text-[#A8705A]" : "bg-[#F4F3F0] text-[#6B6862]")}>
+                <span className={cn("rounded-full px-2 py-0.5", e.status === "sent" ? "bg-[#E8F2EC] text-[#2F6B4A]" : e.status === "failed" ? "bg-[#F8F1ED] text-[#A8705A]" : "bg-[#E4E8EB] text-[#5B656D]")}>
                   {e.status === "sent" ? "送った" : e.status === "dismissed" ? "送らなかった" : e.status === "failed" ? "失敗" : "記録"}
                 </span>
-                <span className="font-semibold text-[#2E2D29]">{e.title}</span>
-                <span className="ml-auto text-[#A5A198]">{new Date(e.createdAt).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
+                <span className="font-semibold text-[#22292E]">{e.title}</span>
+                <span className="ml-auto text-[#8A949B]">{new Date(e.createdAt).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
               </div>
-              {e.text && <p className="mt-1 line-clamp-2 text-xs text-[#6B6862]">{e.text}</p>}
-              {e.reason && <p className="mt-0.5 text-[11px] text-[#A5A198]">{e.reason}</p>}
+              {e.text && <p className="mt-1 line-clamp-2 text-xs text-[#5B656D]">{e.text}</p>}
+              {e.reason && <p className="mt-0.5 text-[11px] text-[#8A949B]">{e.reason}</p>}
             </div>
           ))}
         </div>
@@ -132,8 +132,8 @@ function Row({ title, sub, children }: { title: string; sub: string; children: R
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <p className="text-sm font-semibold text-[#2E2D29]">{title}</p>
-        <p className="text-xs text-[#8B877F]">{sub}</p>
+        <p className="text-sm font-semibold text-[#22292E]">{title}</p>
+        <p className="text-xs text-[#6F7981]">{sub}</p>
       </div>
       <div className="shrink-0 sm:w-56 sm:text-right">{children}</div>
     </div>
@@ -157,11 +157,11 @@ function PendingItem({ storeId, entry, onDone }: { storeId: string; entry: AutoL
     }
   };
   return (
-    <div className="rounded-xl border border-[#E8E5E0] p-3">
+    <div className="rounded-xl border border-[#B8C0C6] p-3">
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="rounded-full bg-[#FBF3E4] px-2 py-0.5 text-[#8A6A1E]">{entry.kind === "reply" ? "口コミへの返信" : "投稿"}</span>
-        <span className="font-semibold text-[#2E2D29]">{entry.title}</span>
-        <span className="text-[#A5A198]">{entry.reason}</span>
+        <span className="rounded-full bg-[#FBF3E4] px-2 py-0.5 text-[#6F4F10]">{entry.kind === "reply" ? "口コミへの返信" : "投稿"}</span>
+        <span className="font-semibold text-[#22292E]">{entry.title}</span>
+        <span className="text-[#8A949B]">{entry.reason}</span>
       </div>
       <Textarea className="mt-2 min-h-24" value={text} onChange={(e) => setText(e.target.value)} />
       <div className="mt-2">

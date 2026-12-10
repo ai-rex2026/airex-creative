@@ -93,30 +93,30 @@ export default function MeoProfilePage() {
       />
       {saveError && <ErrorNote>{saveError}</ErrorNote>}
 
-      <section className="rounded-2xl border border-[#E8E5E0] bg-white p-5">
+      <section className="rounded-2xl border border-[#B8C0C6] bg-white p-5">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm font-semibold text-[#2E2D29]">完成度</p>
-            <p className="mt-0.5 text-xs text-[#8B877F]">{pending.length > 0 ? `未設定は${pending.length}項目です` : "すべての項目が設定済みです"}</p>
+            <p className="text-sm font-semibold text-[#22292E]">完成度</p>
+            <p className="mt-0.5 text-xs text-[#6F7981]">{pending.length > 0 ? `未設定は${pending.length}項目です` : "すべての項目が設定済みです"}</p>
           </div>
-          <p className="disp text-3xl font-black text-[#2E2D29]">
+          <p className="disp text-3xl font-black text-[#22292E]">
             {score}
-            <span className="ml-0.5 text-sm font-normal text-[#A5A198]">%</span>
+            <span className="ml-0.5 text-sm font-normal text-[#8A949B]">%</span>
           </p>
         </div>
-        <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#F0EEEA]">
-          <div className="h-full rounded-full bg-[#2E2D29] transition-[width] duration-500" style={{ width: `${score}%` }} />
+        <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#E4E8EB]">
+          <div className="h-full rounded-full bg-[#6F4F10] transition-[width] duration-500" style={{ width: `${score}%` }} />
         </div>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
           {data.checklist.map((item) => (
-            <li key={item.key} className="flex items-start gap-2.5 rounded-xl border border-[#F0EEEA] p-3">
-              <Icon name={item.done ? "checkCircle" : "circle"} className={`mt-0.5 h-4 w-4 shrink-0 ${item.done ? "text-[#26251F]" : "text-[#C9C4BA]"}`} />
+            <li key={item.key} className="flex items-start gap-2.5 rounded-xl border border-[#E4E8EB] p-3">
+              <Icon name={item.done ? "checkCircle" : "circle"} className={`mt-0.5 h-4 w-4 shrink-0 ${item.done ? "text-[#22292E]" : "text-[#C9C4BA]"}`} />
               <div className="min-w-0">
-                <p className="text-sm font-medium text-[#2E2D29]">
+                <p className="text-sm font-medium text-[#22292E]">
                   {item.label}
-                  <span className="ml-1.5 text-xs font-normal text-[#A5A198]">+{item.weight}</span>
+                  <span className="ml-1.5 text-xs font-normal text-[#8A949B]">+{item.weight}</span>
                 </p>
-                <p className="mt-0.5 text-xs leading-relaxed text-[#8B877F]">{item.description}</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-[#6F7981]">{item.description}</p>
                 {!item.editableInApp && (
                   <a href="https://business.google.com/" target="_blank" rel="noreferrer" className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-[#8A5340] hover:underline">
                     Googleで編集
@@ -129,11 +129,11 @@ export default function MeoProfilePage() {
         </ul>
       </section>
 
-      <section className="space-y-4 rounded-2xl border border-[#E8E5E0] bg-white p-5">
+      <section className="space-y-4 rounded-2xl border border-[#B8C0C6] bg-white p-5">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-semibold text-[#2E2D29]">ビジネスの説明</p>
-            <p className="mt-0.5 text-xs text-[#8B877F]">店舗の強み・来店メリットを書きます（750文字まで）</p>
+            <p className="text-sm font-semibold text-[#22292E]">ビジネスの説明</p>
+            <p className="mt-0.5 text-xs text-[#6F7981]">店舗の強み・来店メリットを書きます（750文字まで）</p>
           </div>
           <Btn size="sm" variant="outline" onClick={generate} disabled={generating} className="shrink-0">
             <Icon name={generating ? "loader" : "sparkles"} />
@@ -151,7 +151,7 @@ export default function MeoProfilePage() {
             placeholder="例: 港区愛宕の本社。広告運用とSaaS導入支援を行っています。（書いた内容だけを使います）"
             className="resize-y"
           />
-          <p className="text-xs text-[#A5A198]">AIは、店舗名・業種・住所と、ここに書いた内容だけで作ります。分析したサイトの内容は使いません。</p>
+          <p className="text-xs text-[#8A949B]">AIは、店舗名・業種・住所と、ここに書いた内容だけで作ります。分析したサイトの内容は使いません。</p>
         </div>
         <Textarea
           rows={6}
@@ -163,18 +163,18 @@ export default function MeoProfilePage() {
         />
         {warning && <ErrorNote>{warning}</ErrorNote>}
         <GuardNotes hits={hits} />
-        <p className="text-xs text-[#A5A198]">{draft.description.length} / 750文字</p>
+        <p className="text-xs text-[#8A949B]">{draft.description.length} / 750文字</p>
       </section>
 
       <section className="grid gap-4 lg:grid-cols-2">
-        <div className="space-y-3 rounded-2xl border border-[#E8E5E0] bg-white p-5">
-          <p className="text-sm font-semibold text-[#2E2D29]">決済方法</p>
+        <div className="space-y-3 rounded-2xl border border-[#B8C0C6] bg-white p-5">
+          <p className="text-sm font-semibold text-[#22292E]">決済方法</p>
           <div className="grid gap-2 sm:grid-cols-2">
             {PAYMENT_METHODS.map((m, i) => (
               <label
                 key={m}
                 htmlFor={`payment-${i}`}
-                className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#F0EEEA] p-3 text-sm text-[#3F3D38] transition-colors hover:border-[#D8D4CC]"
+                className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#E4E8EB] p-3 text-sm text-[#3F3D38] transition-colors hover:border-[#B8C0C6]"
               >
                 <Checkbox id={`payment-${i}`} checked={draft.paymentMethods.includes(m)} onChange={() => togglePayment(m)} />
                 {m}
@@ -182,11 +182,11 @@ export default function MeoProfilePage() {
             ))}
           </div>
         </div>
-        <div className="space-y-3 rounded-2xl border border-[#E8E5E0] bg-white p-5">
-          <p className="text-sm font-semibold text-[#2E2D29]">設備・属性</p>
+        <div className="space-y-3 rounded-2xl border border-[#B8C0C6] bg-white p-5">
+          <p className="text-sm font-semibold text-[#22292E]">設備・属性</p>
           <ul className="space-y-1">
             {ATTRIBUTES.map((a) => (
-              <li key={a.key} className="flex items-center justify-between rounded-xl px-3 py-2.5 transition-colors hover:bg-[#FAF9F7]">
+              <li key={a.key} className="flex items-center justify-between rounded-xl px-3 py-2.5 transition-colors hover:bg-[#F7F8F9]">
                 <Label htmlFor={`attr-${a.key}`} className="cursor-pointer">
                   {a.label}
                 </Label>
@@ -197,10 +197,10 @@ export default function MeoProfilePage() {
         </div>
       </section>
 
-      <section className="space-y-4 rounded-2xl border border-[#E8E5E0] bg-white p-5">
+      <section className="space-y-4 rounded-2xl border border-[#B8C0C6] bg-white p-5">
         <div>
-          <p className="text-sm font-semibold text-[#2E2D29]">NAP情報</p>
-          <p className="mt-0.5 text-xs text-[#8B877F]">店舗名・住所・電話番号を自社サイトや各種媒体と統一します</p>
+          <p className="text-sm font-semibold text-[#22292E]">NAP情報</p>
+          <p className="mt-0.5 text-xs text-[#6F7981]">店舗名・住所・電話番号を自社サイトや各種媒体と統一します</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-1.5">
@@ -220,7 +220,7 @@ export default function MeoProfilePage() {
             <Input id="nap-website" value={draft.websiteUrl} onChange={(e) => update({ websiteUrl: e.target.value })} />
           </div>
         </div>
-        <p className="text-xs text-[#A5A198]">ここで保存した内容はアプリ内の下書きです。Googleへ反映するには、下の「Googleに反映（承認してから）」で内容を確認して承認してください（説明文・Webサイト・営業時間のみ。店舗名・住所・電話番号はGoogleの管理画面で変更します）。</p>
+        <p className="text-xs text-[#8A949B]">ここで保存した内容はアプリ内の下書きです。Googleへ反映するには、下の「Googleに反映（承認してから）」で内容を確認して承認してください（説明文・Webサイト・営業時間のみ。店舗名・住所・電話番号はGoogleの管理画面で変更します）。</p>
       </section>
 
       <GbpApply storeId={storeId} linked={!!data.gbpLocationName && data.gbpConnected} description={draft.description} websiteUrl={draft.websiteUrl} />

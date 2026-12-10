@@ -77,28 +77,28 @@ function Reviews() {
     <div className="space-y-5">
       <MeoPageHeader icon="message" title="クチコミ管理" description="Googleのクチコミを確認し、AIの下書きを使って返信します" />
       {!data.gbpLocationName && (
-        <p className="rounded-xl border border-dashed border-[#D8D4CC] bg-[#FAF9F7] px-4 py-3 text-sm text-[#6B6862]">
+        <p className="rounded-xl border border-dashed border-[#B8C0C6] bg-[#F7F8F9] px-4 py-3 text-sm text-[#5B656D]">
           クチコミの取り込みと返信の送信には、Googleビジネスプロフィールとの連携が必要です。「設定」タブから連携してください。
         </p>
       )}
       <Link
         href={`${meoPath(storeId)}?sec=fix&open=kit`}
-        className="flex items-center gap-3 rounded-2xl border border-[#E0D6C8] bg-[#FBF8F3] px-4 py-3 text-sm hover:border-[#C9A84C]"
+        className="flex items-center gap-3 rounded-2xl border border-[#E0D6C8] bg-[#F7F8F9] px-4 py-3 text-sm hover:border-[#9A7119]"
       >
         <Icon name="star" className="h-5 w-5 shrink-0 text-[#8A5340]" />
         <span className="min-w-0 flex-1">
-          <span className="block font-semibold text-[#2E2D29]">店頭QRの口コミ画面（口コミを増やす）</span>
-          <span className="block text-xs text-[#8B877F]">QRコードの印刷、お客様のスマホに出る画面の確認、POP・会計時のひとことはこちら</span>
+          <span className="block font-semibold text-[#22292E]">店頭QRの口コミ画面（口コミを増やす）</span>
+          <span className="block text-xs text-[#6F7981]">QRコードの印刷、お客様のスマホに出る画面の確認、POP・会計時のひとことはこちら</span>
         </span>
-        <Icon name="arrowRight" className="h-4 w-4 text-[#A5A198]" />
+        <Icon name="arrowRight" className="h-4 w-4 text-[#8A949B]" />
       </Link>
       <FilterPills items={FILTERS} value={filter} counts={counts} onChange={setFilter} />
       {saveError && <ErrorNote>{saveError}</ErrorNote>}
-      {refreshing && <p className="text-xs text-[#8B877F]">最新の状態に更新しています…</p>}
+      {refreshing && <p className="text-xs text-[#6F7981]">最新の状態に更新しています…</p>}
       {visible.length === 0 ? (
-        <div className="rounded-2xl border border-[#E8E5E0] bg-white p-10 text-center">
-          <p className="text-sm font-medium text-[#2E2D29]">該当するクチコミはありません</p>
-          <p className="mt-1 text-sm text-[#8B877F]">絞り込みを変えると、他のクチコミを確認できます。</p>
+        <div className="rounded-2xl border border-[#B8C0C6] bg-white p-10 text-center">
+          <p className="text-sm font-medium text-[#22292E]">該当するクチコミはありません</p>
+          <p className="mt-1 text-sm text-[#6F7981]">絞り込みを変えると、他のクチコミを確認できます。</p>
         </div>
       ) : (
         <div className="space-y-3">

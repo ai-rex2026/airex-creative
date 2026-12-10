@@ -139,10 +139,10 @@ export default function MeoAiSearchPage() {
       ) : (
         !running &&
         !failed && (
-          <section className="rounded-2xl border border-dashed border-[#D8D4CC] bg-white p-8 text-center">
+          <section className="rounded-2xl border border-dashed border-[#B8C0C6] bg-white p-8 text-center">
             <Icon name="bot" className="mx-auto h-8 w-8 text-[#C7C3BA]" />
-            <p className="mt-3 text-sm font-medium text-[#2E2D29]">まだ確認していません</p>
-            <p className="mt-1 text-sm text-[#8B877F]">上のボタンから、AIにお店が認識されているかを確認できます</p>
+            <p className="mt-3 text-sm font-medium text-[#22292E]">まだ確認していません</p>
+            <p className="mt-1 text-sm text-[#6F7981]">上のボタンから、AIにお店が認識されているかを確認できます</p>
           </section>
         )
       )}
@@ -158,7 +158,7 @@ export default function MeoAiSearchPage() {
         </section>
       )}
 
-      <p className="text-xs leading-relaxed text-[#A5A198]">
+      <p className="text-xs leading-relaxed text-[#8A949B]">
         ※ 表示しているのは実際にAIへ問い合わせた結果です。AIの回答は同じ質問でも変わることがあり、掲載順位を保証するものではありません。
       </p>
     </div>

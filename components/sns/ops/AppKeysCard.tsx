@@ -112,14 +112,14 @@ export function AppKeysCard({
     <Card>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm font-semibold text-[#2E2D29]">アカウントの連携</p>
+          <p className="text-sm font-semibold text-[#22292E]">アカウントの連携</p>
           {connection.connected ? (
             <p className="mt-1 text-xs text-[#2F6B4A]">
               連携中：{connection.label ?? "（名前不明）"}
               {connection.viaOwnApp ? "（自社のアプリ）" : "（共通のアプリ）"}
             </p>
           ) : (
-            <p className="mt-1 text-xs text-[#8B877F]">まだ連携していません</p>
+            <p className="mt-1 text-xs text-[#6F7981]">まだ連携していません</p>
           )}
           {needsReconnect && <p className="mt-1 text-xs text-[#8A5340]">画像つき投稿・リポスト・DM を扱うには、連携し直して権限を足してください</p>}
         </div>
@@ -130,7 +130,7 @@ export function AppKeysCard({
             </Btn>
           )}
           {canConnect ? (
-            <a href={`/api/social/${conn}/start?back=/sns/${platform}`} className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#2E2D29] px-3 text-xs font-semibold text-white hover:bg-[#3F3D38]">
+            <a href={`/api/social/${conn}/start?back=/sns/${platform}`} className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#6F4F10] px-3 text-xs font-semibold text-white hover:bg-[#3F3D38]">
               <Icon name="link" className="h-3.5 w-3.5" />
               {connection.connected ? "連携し直す" : "連携する"}
             </a>
@@ -142,20 +142,20 @@ export function AppKeysCard({
       {error && <div className="mt-3"><ErrorNote>{error}</ErrorNote></div>}
       {ok && <p className="mt-3 rounded-xl bg-[#EAF3EE] px-3 py-2 text-xs text-[#2F6B4A]">連携しました</p>}
 
-      <div className="mt-4 border-t border-[#F0EDE8] pt-3">
+      <div className="mt-4 border-t border-[#E4E8EB] pt-3">
         <button type="button" onClick={() => setOpen((v) => !v)} className="flex w-full items-center justify-between text-left">
-          <span className="text-sm font-semibold text-[#2E2D29]">
+          <span className="text-sm font-semibold text-[#22292E]">
             アプリの鍵（{g.name}）
-            <span className="ml-2 text-xs font-normal text-[#8B877F]">{own ? `自社のアプリを登録済み（${own.clientId}）` : sharedAvailable ? "未登録：共通のアプリで連携します" : "未登録"}</span>
+            <span className="ml-2 text-xs font-normal text-[#6F7981]">{own ? `自社のアプリを登録済み（${own.clientId}）` : sharedAvailable ? "未登録：共通のアプリで連携します" : "未登録"}</span>
           </span>
-          <Icon name={open ? "chevronUp" : "chevronDown"} className="h-4 w-4 text-[#8B877F]" />
+          <Icon name={open ? "chevronUp" : "chevronDown"} className="h-4 w-4 text-[#6F7981]" />
         </button>
         {open && (
           <div className="mt-3 space-y-3">
-            <p className="text-xs leading-relaxed text-[#6B6862]">
+            <p className="text-xs leading-relaxed text-[#5B656D]">
               投稿・返信・DM・動画のアップロードは、各社の審査を通ったアプリで行う必要があります。会社ごとに自分のアプリを作って鍵を登録すると、そのアプリで連携・投稿します（{g.review}）。
             </p>
-            <ol className="list-decimal space-y-1 pl-5 text-xs leading-relaxed text-[#6B6862]">
+            <ol className="list-decimal space-y-1 pl-5 text-xs leading-relaxed text-[#5B656D]">
               {g.steps.map((s, i) => (
                 <li key={i}>{s}</li>
               ))}
@@ -188,7 +188,7 @@ export function AppKeysCard({
                 </div>
               )}
             </div>
-            <p className="text-[11px] text-[#A5A198]">シークレットは暗号化して保存し、画面には二度と表示しません。登録・変更したら「連携し直す」を押してください。</p>
+            <p className="text-[11px] text-[#8A949B]">シークレットは暗号化して保存し、画面には二度と表示しません。登録・変更したら「連携し直す」を押してください。</p>
             {err && <ErrorNote>{err}</ErrorNote>}
             <div className="flex justify-end gap-2">
               {own && (

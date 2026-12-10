@@ -48,7 +48,7 @@ export function KeywordsPanel({ project, keywords, articles, googleConnected, ha
         <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <SectionTitle>対策キーワード（{keywords.length}語）</SectionTitle>
-            <p className="mt-1 text-xs leading-relaxed text-[#8B877F]">
+            <p className="mt-1 text-xs leading-relaxed text-[#6F7981]">
               狙う語を決めて、自社サイト記事・サテライトサイトで書き、Search Console の実測で順位を見ます。月間検索数は AI の<b>推定</b>（5段階・実測ではありません）で、優先順位の目安にだけ使います。
               表示・クリック・平均順位は Search Console の実測（直近28日）です。
             </p>
@@ -62,7 +62,7 @@ export function KeywordsPanel({ project, keywords, articles, googleConnected, ha
                 {busy === "gsc" ? <Icon name="loader" /> : null}Search Console を反映
               </Btn>
             ) : (
-              <Link href="/settings" className="inline-flex h-8 items-center rounded-lg border border-[#E0DBD1] px-3 text-xs text-[#2E2D29] hover:bg-[#FAF9F7]">設定で Google を連携</Link>
+              <Link href="/settings" className="inline-flex h-8 items-center rounded-lg border border-[#B8C0C6] px-3 text-xs text-[#22292E] hover:bg-[#F7F8F9]">設定で Google を連携</Link>
             )}
             <Btn variant="outline" size="sm" disabled={busy !== null || noVolume === 0} onClick={() => run("vol", () => estimateKeywordVolumesAction(project.id), (r) => `${r.estimated}語の月間検索数を推定しました（推定です）`)}>
               {busy === "vol" ? <Icon name="loader" /> : null}検索数を推定（AI・{noVolume}語）
@@ -73,13 +73,13 @@ export function KeywordsPanel({ project, keywords, articles, googleConnected, ha
         {info && <p className="mt-3 rounded-xl bg-[#EAF3EE] px-3 py-2 text-xs text-[#2F6B4A]">{info}</p>}
 
         {keywords.length === 0 ? (
-          <p className="mt-4 rounded-xl border border-dashed border-[#D8D4CC] p-6 text-center text-xs text-[#8B877F]">まだキーワードがありません。「全体レポートから取り込む」か、下から足してください</p>
+          <p className="mt-4 rounded-xl border border-dashed border-[#B8C0C6] p-6 text-center text-xs text-[#6F7981]">まだキーワードがありません。「全体レポートから取り込む」か、下から足してください</p>
         ) : (
           <div className="mt-4 overflow-x-auto">
             <Table rows={open} project={project} busy={busy} run={run} byId={byId} dates={dates} hasSatellite={hasSatellite} />
             {done.length > 0 && (
               <div className="mt-3">
-                <button type="button" className="text-xs text-[#6B6862] underline" onClick={() => setShowClosed(!showClosed)}>
+                <button type="button" className="text-xs text-[#5B656D] underline" onClick={() => setShowClosed(!showClosed)}>
                   公開済み・対象外（{done.length}語）を{showClosed ? "閉じる" : "見る"}
                 </button>
                 {showClosed && <div className="mt-2"><Table rows={done} project={project} busy={busy} run={run} byId={byId} dates={dates} hasSatellite={hasSatellite} /></div>}
@@ -119,7 +119,7 @@ export function KeywordsPanel({ project, keywords, articles, googleConnected, ha
 
 function Trend({ k }: { k: SeoKeyword }) {
   const pts = k.gsc.slice(0, 4).reverse();
-  if (!pts.length) return <span className="text-[#A5A198]">–</span>;
+  if (!pts.length) return <span className="text-[#8A949B]">–</span>;
   return (
     <span className="whitespace-nowrap">
       {pts.map((p, i) => {
@@ -156,7 +156,7 @@ function Table({
   return (
     <table className="w-full min-w-[920px] text-xs">
       <thead>
-        <tr className="border-b border-[#E8E5E0] text-left text-[10px] text-[#8B877F]">
+        <tr className="border-b border-[#B8C0C6] text-left text-[10px] text-[#6F7981]">
           <th className="py-1.5 pr-2 font-normal">キーワード</th>
           <th className="px-2 font-normal">優先度</th>
           <th className="px-2 font-normal">月間検索数（推定）</th>
@@ -174,13 +174,13 @@ function Table({
           const advice = adviceFor(k, dates);
           const tab = k.target === "satellite" ? "satellite" : "site";
           return (
-            <tr key={k.id} className="border-b border-[#F4F3F0] align-top">
+            <tr key={k.id} className="border-b border-[#E4E8EB] align-top">
               <td className="max-w-[260px] py-2 pr-2">
-                <b className="text-[#2E2D29]">{k.keyword}</b>
-                <span className="ml-1 rounded-full bg-[#F4F3F0] px-1.5 text-[9px] text-[#6B6862]">{k.kind}</span>
-                <p className="mt-0.5 text-[10px] text-[#A5A198]">{KW_SOURCE_LABEL[k.source]}{k.action ? `：${k.action}` : ""}</p>
+                <b className="text-[#22292E]">{k.keyword}</b>
+                <span className="ml-1 rounded-full bg-[#E4E8EB] px-1.5 text-[9px] text-[#5B656D]">{k.kind}</span>
+                <p className="mt-0.5 text-[10px] text-[#8A949B]">{KW_SOURCE_LABEL[k.source]}{k.action ? `：${k.action}` : ""}</p>
                 {k.articleIds.length > 0 && (
-                  <p className="mt-0.5 text-[10px] text-[#6B6862]">
+                  <p className="mt-0.5 text-[10px] text-[#5B656D]">
                     記事：
                     {k.articleIds.map((id, i) => {
                       const a = byId.get(id);
@@ -194,7 +194,7 @@ function Table({
                     })}
                   </p>
                 )}
-                {advice && <p className={cn("mt-1 rounded-lg px-2 py-1 text-[10px] leading-relaxed", k.articleIds.length > 1 ? "bg-[#FBEDE9] text-[#A0472F]" : "bg-[#FBF4E4] text-[#8A6A1E]")}>{advice}</p>}
+                {advice && <p className={cn("mt-1 rounded-lg px-2 py-1 text-[10px] leading-relaxed", k.articleIds.length > 1 ? "bg-[#FBEDE9] text-[#A0472F]" : "bg-[#FBF4E4] text-[#6F4F10]")}>{advice}</p>}
               </td>
               <td className="px-2 py-2">
                 <Select value={k.priority} onChange={(v) => run(`p:${k.id}`, () => updateKeywordAction(project.id, k.id, { priority: v as KwPriority }))} options={(["最高", "高", "中", "低"] as const).map((p) => ({ value: p, label: p }))} />
@@ -203,10 +203,10 @@ function Table({
                 {k.volume ? (
                   <span>
                     {k.volume}
-                    <span className="ml-1 text-[9px] text-[#A5A198]">推定{k.volumeSource === "report" ? "（レポート）" : ""}</span>
+                    <span className="ml-1 text-[9px] text-[#8A949B]">推定{k.volumeSource === "report" ? "（レポート）" : ""}</span>
                   </span>
                 ) : (
-                  <span className="text-[#A5A198]">未推定</span>
+                  <span className="text-[#8A949B]">未推定</span>
                 )}
                 {moreThanEstimate(k) && <p className="mt-0.5 text-[10px] text-[#2F6B4A]">実測の表示が推定より多い</p>}
               </td>
@@ -225,9 +225,9 @@ function Table({
               </td>
               <td className="whitespace-nowrap py-2 pl-2 text-right">
                 {k.target !== "existing" && k.status !== "skip" && (
-                  <Link href={`/seo/${project.id}?tab=${tab}&kw=${k.id}`} className="mr-2 text-[11px] text-[#2E2D29] underline">この語で書く</Link>
+                  <Link href={`/seo/${project.id}?tab=${tab}&kw=${k.id}`} className="mr-2 text-[11px] text-[#22292E] underline">この語で書く</Link>
                 )}
-                <button type="button" className="text-[10px] text-[#A5A198] underline" disabled={busy !== null} onClick={() => confirm(`「${k.keyword}」を消しますか？`) && run(`d:${k.id}`, () => deleteKeywordAction(project.id, k.id))}>
+                <button type="button" className="text-[10px] text-[#8A949B] underline" disabled={busy !== null} onClick={() => confirm(`「${k.keyword}」を消しますか？`) && run(`d:${k.id}`, () => deleteKeywordAction(project.id, k.id))}>
                   消す
                 </button>
               </td>

@@ -119,10 +119,10 @@ export function AioWorkspace({
             <Btn variant="outline" size="sm" onClick={() => setEditing(true)}>
               対象の設定
             </Btn>
-            <Link href={`/seo/${project.id}`} className="inline-flex h-8 items-center rounded-lg px-3 text-xs text-[#6B6862] hover:bg-[#F4F3F0]">
+            <Link href={`/seo/${project.id}`} className="inline-flex h-8 items-center rounded-lg px-3 text-xs text-[#5B656D] hover:bg-[#E4E8EB]">
               SEO運用へ
             </Link>
-            <Link href="/aio" className="inline-flex h-8 items-center rounded-lg px-3 text-xs text-[#6B6862] hover:bg-[#F4F3F0]">
+            <Link href="/aio" className="inline-flex h-8 items-center rounded-lg px-3 text-xs text-[#5B656D] hover:bg-[#E4E8EB]">
               一覧へ
             </Link>
           </div>
@@ -158,16 +158,16 @@ export function AioWorkspace({
         </div>
       </Dialog>
 
-      <nav className="flex gap-1 overflow-x-auto border-b border-[#E8E5E0]">
+      <nav className="flex gap-1 overflow-x-auto border-b border-[#B8C0C6]">
         {AIO_TABS.map((t) => (
           <Link
             key={t.key}
             href={`/aio/${project.id}?tab=${t.key}`}
             scroll={false}
-            className={cn("shrink-0 border-b-2 px-3 pb-2 pt-1 text-sm", tab === t.key ? "border-[#2E2D29] font-semibold text-[#2E2D29]" : "border-transparent text-[#8B877F] hover:text-[#2E2D29]")}
+            className={cn("shrink-0 border-b-2 px-3 pb-2 pt-1 text-sm", tab === t.key ? "border-[#6F4F10] font-semibold text-[#22292E]" : "border-transparent text-[#6F7981] hover:text-[#22292E]")}
           >
             {t.label}
-            <span className="ml-1.5 hidden text-[10px] font-normal text-[#A5A198] lg:inline">{t.hint}</span>
+            <span className="ml-1.5 hidden text-[10px] font-normal text-[#8A949B] lg:inline">{t.hint}</span>
           </Link>
         ))}
       </nav>
@@ -183,10 +183,10 @@ export function AioWorkspace({
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <SectionTitle>今どうか（「探し方」1本での簡易実測）</SectionTitle>
-            <p className="mt-1 text-xs text-[#8B877F]">実際に AI に聞いて、挙がった事業者と根拠にした媒体をそのまま記録します。どの AI で測ったかは結果に出ます</p>
+            <p className="mt-1 text-xs text-[#6F7981]">実際に AI に聞いて、挙がった事業者と根拠にした媒体をそのまま記録します。どの AI で測ったかは結果に出ます</p>
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-xs text-[#8B877F]">今月あと {remaining} / {limit} 回</span>
+            <span className="text-xs text-[#6F7981]">今月あと {remaining} / {limit} 回</span>
             <Btn onClick={run} disabled={isRunning || remaining <= 0}>
               {isRunning ? <Icon name="loader" /> : <Icon name="search" />}
               {isRunning ? "確認中（1〜3分）" : "今すぐ実測する"}
@@ -204,7 +204,7 @@ export function AioWorkspace({
 
         {failed && <div className="mt-4"><ErrorNote>前回の実測は失敗しました：{failed.errorMessage ?? "原因不明"}</ErrorNote></div>}
         {running && (
-          <p className="mt-4 flex items-center gap-2 text-sm text-[#6B6862]">
+          <p className="mt-4 flex items-center gap-2 text-sm text-[#5B656D]">
             <Icon name="loader" /> AI に問い合わせています（{running.engine === "gemini" ? "Gemini" : "Claude"}・web検索つき）。この画面は自動で更新されます
           </p>
         )}
@@ -212,12 +212,12 @@ export function AioWorkspace({
         {latest ? (
           <div className="mt-4 space-y-4">
             <div>
-              <p className="text-xs font-semibold text-[#2E2D29]">AIが挙げた事業者（{new Date(latest.completedAt ?? latest.createdAt).toLocaleString("ja-JP")}・{latest.model}）</p>
+              <p className="text-xs font-semibold text-[#22292E]">AIが挙げた事業者（{new Date(latest.completedAt ?? latest.createdAt).toLocaleString("ja-JP")}・{latest.model}）</p>
               <ol className="mt-2 space-y-1">
-                {latest.listed.length === 0 && <li className="text-sm text-[#8B877F]">（事業者名を抽出できませんでした）</li>}
+                {latest.listed.length === 0 && <li className="text-sm text-[#6F7981]">（事業者名を抽出できませんでした）</li>}
                 {latest.listed.map((n, i) => (
-                  <li key={i} className={cn("flex items-center gap-2 text-sm", latest.rank === i + 1 ? "font-semibold text-[#2F6B4A]" : "text-[#2E2D29]")}>
-                    <span className="w-5 text-right text-xs text-[#A5A198]">{i + 1}.</span>
+                  <li key={i} className={cn("flex items-center gap-2 text-sm", latest.rank === i + 1 ? "font-semibold text-[#2F6B4A]" : "text-[#22292E]")}>
+                    <span className="w-5 text-right text-xs text-[#8A949B]">{i + 1}.</span>
                     {n}
                     {latest.rank === i + 1 && <span className="rounded-full bg-[#EAF3EE] px-2 py-0.5 text-[10px]">自社</span>}
                   </li>
@@ -226,10 +226,10 @@ export function AioWorkspace({
             </div>
             {citedDomains.length > 0 && (
               <div>
-                <p className="text-xs font-semibold text-[#2E2D29]">AIが根拠にした媒体</p>
+                <p className="text-xs font-semibold text-[#22292E]">AIが根拠にした媒体</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {citedDomains.map((d) => (
-                    <span key={d} className={cn("rounded-full px-2.5 py-0.5 text-[11px]", latest.ownSourceDomains.includes(d) ? "bg-[#EAF3EE] text-[#2F6B4A]" : "bg-[#F4F3F0] text-[#6B6862]")}>
+                    <span key={d} className={cn("rounded-full px-2.5 py-0.5 text-[11px]", latest.ownSourceDomains.includes(d) ? "bg-[#EAF3EE] text-[#2F6B4A]" : "bg-[#E4E8EB] text-[#5B656D]")}>
                       {d}
                       {latest.ownSourceDomains.includes(d) ? "（自社の根拠）" : ""}
                     </span>
@@ -237,16 +237,16 @@ export function AioWorkspace({
                 </div>
               </div>
             )}
-            <details className="rounded-xl bg-[#FAF9F7] p-3">
-              <summary className="cursor-pointer text-xs text-[#6B6862]">AIの回答全文を見る</summary>
-              <div className="mt-2 whitespace-pre-wrap text-xs leading-relaxed text-[#2E2D29]">{latest.rawAnswer}</div>
+            <details className="rounded-xl bg-[#F7F8F9] p-3">
+              <summary className="cursor-pointer text-xs text-[#5B656D]">AIの回答全文を見る</summary>
+              <div className="mt-2 whitespace-pre-wrap text-xs leading-relaxed text-[#22292E]">{latest.rawAnswer}</div>
             </details>
             {simple.filter((c) => c.status === "completed").length > 1 && (
               <div>
-                <p className="text-xs font-semibold text-[#2E2D29]">これまでの実測</p>
+                <p className="text-xs font-semibold text-[#22292E]">これまでの実測</p>
                 <ul className="mt-1 space-y-0.5">
                   {simple.filter((c) => c.status === "completed").slice(0, 12).map((c) => (
-                    <li key={c.id} className="text-xs text-[#6B6862]">
+                    <li key={c.id} className="text-xs text-[#5B656D]">
                       {new Date(c.completedAt ?? c.createdAt).toLocaleDateString("ja-JP")}：{c.mentioned ? `${c.rank}番目` : "挙がらず"}（{c.engine}）
                     </li>
                   ))}
@@ -256,13 +256,13 @@ export function AioWorkspace({
           </div>
         ) : (
           !running && !failed && (
-            <div className="mt-4 rounded-xl border border-dashed border-[#D8D4CC] p-6 text-center">
-              <p className="text-sm font-medium text-[#2E2D29]">まだ実測していません</p>
-              <p className="mt-1 text-sm text-[#8B877F]">「今すぐ実測する」を押すと、AI に実際に聞いて結果を記録します</p>
+            <div className="mt-4 rounded-xl border border-dashed border-[#B8C0C6] p-6 text-center">
+              <p className="text-sm font-medium text-[#22292E]">まだ実測していません</p>
+              <p className="mt-1 text-sm text-[#6F7981]">「今すぐ実測する」を押すと、AI に実際に聞いて結果を記録します</p>
             </div>
           )
         )}
-        <p className="mt-3 text-[11px] leading-relaxed text-[#A5A198]">※ 表示しているのは実際に AI へ問い合わせた結果です。AI の回答は同じ質問でも変わることがあり、掲載順位を保証するものではありません。</p>
+        <p className="mt-3 text-[11px] leading-relaxed text-[#8A949B]">※ 表示しているのは実際に AI へ問い合わせた結果です。AI の回答は同じ質問でも変わることがあり、掲載順位を保証するものではありません。</p>
       </Card>
 
       {error && <ErrorNote>{error}</ErrorNote>}
@@ -272,18 +272,18 @@ export function AioWorkspace({
       {/* ── 何をすべきか ── */}
       <Card>
         <SectionTitle>下書きを作る（AIに拾われるための文章）</SectionTitle>
-        <p className="mt-1 text-xs text-[#6B6862]">note の記事は上のタブ「note」で、自社サイトの記事は SEO運用の「自社サイト記事」で、画像つき・公開まで作れます。</p>
-        <p className="mt-1 text-xs text-[#8B877F]">他社の AIO サービスが施策として売っているものを、ここで AI が下書きします。内容を確認して、コピーして各媒体に載せてください（自動では公開しません）。作成と同時に表現チェックを通します</p>
+        <p className="mt-1 text-xs text-[#5B656D]">note の記事は上のタブ「note」で、自社サイトの記事は SEO運用の「自社サイト記事」で、画像つき・公開まで作れます。</p>
+        <p className="mt-1 text-xs text-[#6F7981]">他社の AIO サービスが施策として売っているものを、ここで AI が下書きします。内容を確認して、コピーして各媒体に載せてください（自動では公開しません）。作成と同時に表現チェックを通します</p>
         <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {AIO_DRAFT_KINDS.filter((k) => k.kind !== "site_article" && k.kind !== "note_article").filter((k) => !k.recruit || prompts.some((p) => p.active && p.category === "recruit") || drafts.some((d) => d.kind === k.kind)).map((k) => {
             const count = drafts.filter((d) => d.kind === k.kind).length;
             const busy = generatingKind === k.kind;
             return (
-              <div key={k.kind} className="flex flex-col rounded-xl border border-[#E8E5E0] p-3">
-                <p className="text-sm font-semibold text-[#2E2D29]">{k.label}</p>
-                <p className="mt-1 flex-1 text-[11px] leading-relaxed text-[#8B877F]">{k.description}</p>
+              <div key={k.kind} className="flex flex-col rounded-xl border border-[#B8C0C6] p-3">
+                <p className="text-sm font-semibold text-[#22292E]">{k.label}</p>
+                <p className="mt-1 flex-1 text-[11px] leading-relaxed text-[#6F7981]">{k.description}</p>
                 <div className="mt-2 flex items-center justify-between">
-                  <span className="text-[11px] text-[#A5A198]">{count ? `${count}件あり` : "未作成"}</span>
+                  <span className="text-[11px] text-[#8A949B]">{count ? `${count}件あり` : "未作成"}</span>
                   <Btn size="sm" variant={count ? "outline" : "primary"} onClick={() => generate(k.kind)} disabled={generatingKind !== null}>
                     {busy ? <Icon name="loader" /> : <Icon name="sparkles" className="h-3.5 w-3.5" />}
                     {busy ? "作成中" : count ? "もう1案" : "下書きを作る"}
@@ -293,7 +293,7 @@ export function AioWorkspace({
             );
           })}
         </div>
-        {generatingKind && <p className="mt-3 text-xs text-[#6B6862]">AI が下書きを作っています（1〜2分）。できたら下に出ます</p>}
+        {generatingKind && <p className="mt-3 text-xs text-[#5B656D]">AI が下書きを作っています（1〜2分）。できたら下に出ます</p>}
       </Card>
 
       {drafts.length > 0 && (
@@ -317,16 +317,16 @@ export function AioWorkspace({
 
 function Stat({ label, value, tone }: { label: string; value: string; tone?: "ok" | "ng" }) {
   return (
-    <div className="rounded-xl bg-[#FAF9F7] p-3">
-      <p className="text-[11px] text-[#8B877F]">{label}</p>
-      <p className={cn("mt-0.5 text-base font-bold", tone === "ok" ? "text-[#2F6B4A]" : tone === "ng" ? "text-[#A8705A]" : "text-[#2E2D29]")}>{value}</p>
+    <div className="rounded-xl bg-[#F7F8F9] p-3">
+      <p className="text-[11px] text-[#6F7981]">{label}</p>
+      <p className={cn("mt-0.5 text-base font-bold", tone === "ok" ? "text-[#2F6B4A]" : tone === "ng" ? "text-[#A8705A]" : "text-[#22292E]")}>{value}</p>
     </div>
   );
 }
 
 const LEVEL_LABEL: Record<string, [string, string]> = {
   red: ["要修正", "bg-[#FBEDE9] text-[#A8705A]"],
-  yellow: ["要確認", "bg-[#FBF4E4] text-[#8A6A1E]"],
+  yellow: ["要確認", "bg-[#FBF4E4] text-[#6F4F10]"],
   green: ["問題なし", "bg-[#EAF3EE] text-[#2F6B4A]"],
 };
 
@@ -349,18 +349,18 @@ function AioDraftCard({ draft, onDone, onDelete }: { draft: AioDraft; onDone: (d
   return (
     <Card className={cn(draft.status === "done" && "opacity-70")}>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-[#2E2D29] px-2.5 py-0.5 text-[11px] font-semibold text-white">{def?.label ?? draft.kind}</span>
+        <span className="rounded-full bg-[#6F4F10] px-2.5 py-0.5 text-[11px] font-semibold text-white">{def?.label ?? draft.kind}</span>
         <span className={cn("rounded-full px-2.5 py-0.5 text-[11px] font-semibold", levelCls)}>表現チェック：{levelText}</span>
         {draft.status === "done" && <span className="rounded-full bg-[#EAF3EE] px-2.5 py-0.5 text-[11px] text-[#2F6B4A]">掲載済み</span>}
-        <span className="ml-auto text-[11px] text-[#A5A198]">{new Date(draft.createdAt).toLocaleDateString("ja-JP")}</span>
+        <span className="ml-auto text-[11px] text-[#8A949B]">{new Date(draft.createdAt).toLocaleDateString("ja-JP")}</span>
       </div>
-      <p className="mt-2 text-sm font-semibold text-[#2E2D29]">{draft.title}</p>
-      <div className={cn("mt-2 whitespace-pre-wrap rounded-xl bg-[#FAF9F7] p-3 text-xs leading-relaxed text-[#2E2D29]", !open && "max-h-40 overflow-hidden")}>{draft.body}</div>
-      <button type="button" className="mt-1 text-xs text-[#6B6862] underline" onClick={() => setOpen((v) => !v)}>
+      <p className="mt-2 text-sm font-semibold text-[#22292E]">{draft.title}</p>
+      <div className={cn("mt-2 whitespace-pre-wrap rounded-xl bg-[#F7F8F9] p-3 text-xs leading-relaxed text-[#22292E]", !open && "max-h-40 overflow-hidden")}>{draft.body}</div>
+      <button type="button" className="mt-1 text-xs text-[#5B656D] underline" onClick={() => setOpen((v) => !v)}>
         {open ? "折りたたむ" : "全文を見る"}
       </button>
       {draft.guard && draft.guard.hits.length > 0 && <div className="mt-2"><GuardNotes hits={draft.guard.hits} /></div>}
-      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#F0EDE8] pt-3">
+      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#E4E8EB] pt-3">
         <Btn variant="outline" size="sm" onClick={copy}>
           <Icon name={copied ? "check" : "file"} className="h-3.5 w-3.5" />
           {copied ? "コピーしました" : "本文をコピー"}

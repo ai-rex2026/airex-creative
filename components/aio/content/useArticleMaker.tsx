@@ -180,7 +180,7 @@ export function useArticleMaker(projectId: string) {
 export function PhaseNote({ phase, progress }: { phase: MakePhase; progress?: string | null }) {
   if (!phase) return null;
   return (
-    <p className="mt-3 text-xs text-[#6B6862]">
+    <p className="mt-3 text-xs text-[#5B656D]">
       {phase === "researching"
         ? `⓪ 記事のテーマに合う比較項目を決め、各社の公式サイトと検索で値を集めています（1社1〜2分${progress ? `・${progress}` : ""}）…`
         : phase === "writing"
@@ -203,17 +203,17 @@ export function ComparisonReview({ maker }: { maker: ReturnType<typeof useArticl
   const filled = rows.reduce((n, row) => n + columns.filter((c) => (r.edits[row.id]?.[c] ?? row.cells[c]?.value ?? "").trim()).length, 0);
   const failed = rows.filter((x) => x.status !== "done");
   return (
-    <div className="mt-4 rounded-xl border border-[#E8E5E0] p-3">
-      <p className="text-xs font-semibold text-[#2E2D29]">比較表の下調べ（{filled}/{rows.length * columns.length}マス）</p>
-      <p className="mt-1 text-[11px] leading-relaxed text-[#8B877F]">
+    <div className="mt-4 rounded-xl border border-[#B8C0C6] p-3">
+      <p className="text-xs font-semibold text-[#22292E]">比較表の下調べ（{filled}/{rows.length * columns.length}マス）</p>
+      <p className="mt-1 text-[11px] leading-relaxed text-[#6F7981]">
         公式サイトと検索で集めた値です。違う値・空欄は直してから「この表で記事を書く」を押してください。記事の比較表とランキングはこの表の値だけで書き、空欄は「確認できませんでした」になります。
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
-        <span className="text-[#8B877F]">記事に使う項目（押すと外す／戻す。半分以上の会社で空欄の項目は外してあります）：</span>
+        <span className="text-[#6F7981]">記事に使う項目（押すと外す／戻す。半分以上の会社で空欄の項目は外してあります）：</span>
         {r.table.columns.map((c) => {
           const off = r.hidden.includes(c);
           return (
-            <button key={c} type="button" onClick={() => maker.toggleColumn(c)} className={`rounded-full border px-2 py-0.5 ${off ? "border-[#E8E5E0] text-[#A5A198] line-through" : "border-[#2E2D29] text-[#2E2D29]"}`}>
+            <button key={c} type="button" onClick={() => maker.toggleColumn(c)} className={`rounded-full border px-2 py-0.5 ${off ? "border-[#B8C0C6] text-[#8A949B] line-through" : "border-[#6F4F10] text-[#22292E]"}`}>
               {c}
             </button>
           );
@@ -223,26 +223,26 @@ export function ComparisonReview({ maker }: { maker: ReturnType<typeof useArticl
         <table className="w-full min-w-[640px] border-collapse text-xs">
           <thead>
             <tr>
-              <th className="border-b border-[#E8E5E0] p-1.5 text-left font-semibold">商品・サービス</th>
+              <th className="border-b border-[#B8C0C6] p-1.5 text-left font-semibold">商品・サービス</th>
               {columns.map((c) => (
-                <th key={c} className="border-b border-[#E8E5E0] p-1.5 text-left font-semibold">{c}</th>
+                <th key={c} className="border-b border-[#B8C0C6] p-1.5 text-left font-semibold">{c}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {rows.map((row) => (
               <tr key={row.id} className="align-top">
-                <td className="border-b border-[#F0EEEA] p-1.5">
+                <td className="border-b border-[#E4E8EB] p-1.5">
                   {row.name}
                   {row.error && <p className="mt-0.5 text-[10px] text-[#B4532A]">{row.error}</p>}
                 </td>
                 {columns.map((c) => {
                   const cell = row.cells[c];
                   return (
-                    <td key={c} className="border-b border-[#F0EEEA] p-1">
+                    <td key={c} className="border-b border-[#E4E8EB] p-1">
                       <Input value={r.edits[row.id]?.[c] ?? cell?.value ?? ""} onChange={(e) => maker.editCell(row.id, c, e.target.value)} placeholder="空欄" className="h-8 text-xs" />
                       {cell && !(c in (r.edits[row.id] ?? {})) && (
-                        <p className="mt-0.5 truncate text-[10px] text-[#A5A198]" title={cell.source ?? ""}>
+                        <p className="mt-0.5 truncate text-[10px] text-[#8A949B]" title={cell.source ?? ""}>
                           {VIA[cell.via] ?? ""}
                           {cell.source ? `：${cell.source.replace(/^https?:\/\/(www\.)?/, "")}` : ""}
                         </p>
@@ -256,7 +256,7 @@ export function ComparisonReview({ maker }: { maker: ReturnType<typeof useArticl
         </table>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
-        <button type="button" className="text-xs text-[#8B877F] underline" disabled={maker.busy} onClick={maker.cancelReview}>やめる</button>
+        <button type="button" className="text-xs text-[#6F7981] underline" disabled={maker.busy} onClick={maker.cancelReview}>やめる</button>
         {failed.length > 0 && (
           <Btn variant="outline" size="sm" disabled={maker.busy} onClick={maker.retryResearch}>
             集め切れなかった{failed.length}社をもう一度集める

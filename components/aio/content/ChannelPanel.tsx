@@ -73,17 +73,17 @@ export function ChannelPanel({
 
       <Card>
         <SectionTitle>② 記事をつくる（本文・画像・表現チェックまで）</SectionTitle>
-        <p className="mt-1 text-xs text-[#8B877F]">
+        <p className="mt-1 text-xs text-[#6F7981]">
           {isNote
             ? "既存の note 記事と同じ語り口で、見出し・ハッシュタグ・見出し画像と本文中の画像まで作ります。できたら「note に貼る形でコピー」で貼り付けて、投稿は人が行います"
             : isSat
               ? "選び方の基準と、「扱う商品・サービス」に入れた事実だけで比較・解説の記事を作ります。WordPress に送るとき、冒頭に運営者と PR の表記を、運営者の商品へのリンクに rel=\"sponsored\" を自動で入れます"
             : "既存のコラムと同じトンマナで、タイトル・説明文・スラッグ・アイキャッチと本文中の画像まで作ります。WordPress と連携していれば「承認して公開」で公開できます"}
         </p>
-        {!ready && <p className="mt-3 rounded-xl bg-[#FBF8F3] px-3 py-2 text-xs text-[#8A5340]">先に ① で{channel?.hasSource === false ? "立ち上げの方針" : "既存記事の分析"}をしておくと、トンマナに合った記事になります（無くても作れます）</p>}
+        {!ready && <p className="mt-3 rounded-xl bg-[#F7F8F9] px-3 py-2 text-xs text-[#8A5340]">先に ① で{channel?.hasSource === false ? "立ち上げの方針" : "既存記事の分析"}をしておくと、トンマナに合った記事になります（無くても作れます）</p>}
         {pickable.length > 0 && (
           <div className="mt-3">
-            <p className="text-[11px] text-[#8B877F]">対策キーワードから選ぶ（選ぶと、その語の記事として結び付きます）</p>
+            <p className="text-[11px] text-[#6F7981]">対策キーワードから選ぶ（選ぶと、その語の記事として結び付きます）</p>
             <div className="mt-1 flex flex-wrap gap-1.5">
               {pickable.map((k) => (
                 <button
@@ -93,7 +93,7 @@ export function ChannelPanel({
                     setKeywordId(k.id);
                     setBrief({ title: "", target: k.keyword, note: k.action ? `参考：${k.action}` : "" });
                   }}
-                  className={cn("rounded-full border px-2.5 py-1 text-left text-[11px]", keywordId === k.id ? "border-[#2E2D29] bg-[#2E2D29] text-white" : "border-[#E8E5E0] text-[#2E2D29] hover:border-[#C9A84C]")}
+                  className={cn("rounded-full border px-2.5 py-1 text-left text-[11px]", keywordId === k.id ? "border-[#6F4F10] bg-[#6F4F10] text-white" : "border-[#B8C0C6] text-[#22292E] hover:border-[#9A7119]")}
                 >
                   {k.keyword}
                   <span className="ml-1 text-[10px] opacity-70">（優先度{k.priority}{k.articleIds.length ? `・記事${k.articleIds.length}本` : ""}）</span>
@@ -103,22 +103,22 @@ export function ChannelPanel({
           </div>
         )}
         {keywordId && (
-          <p className="mt-2 text-[11px] text-[#6B6862]">
+          <p className="mt-2 text-[11px] text-[#5B656D]">
             対策キーワード「{keywords.find((k) => k.id === keywordId)?.keyword}」の記事として作ります。
             <button type="button" className="ml-1 underline" onClick={() => setKeywordId(null)}>結び付けない</button>
           </p>
         )}
         {ideas.length > 0 && (
           <div className="mt-3">
-            <p className="text-[11px] text-[#8B877F]">候補から選ぶ</p>
+            <p className="text-[11px] text-[#6F7981]">候補から選ぶ</p>
             <div className="mt-1 flex flex-wrap gap-1.5">
               {ideas.map((i, k) => (
                 <button key={k} type="button" onClick={() => {
                     setKeywordId(null);
                     setBrief({ title: i.title, target: i.target, note: "" });
-                  }} className="rounded-full border border-[#E8E5E0] px-2.5 py-1 text-left text-[11px] text-[#2E2D29] hover:border-[#C9A84C]">
+                  }} className="rounded-full border border-[#B8C0C6] px-2.5 py-1 text-left text-[11px] text-[#22292E] hover:border-[#9A7119]">
                   {i.title}
-                  <span className="ml-1 text-[10px] text-[#A5A198]">（{i.from}）</span>
+                  <span className="ml-1 text-[10px] text-[#8A949B]">（{i.from}）</span>
                 </button>
               ))}
             </div>
@@ -156,13 +156,13 @@ export function ChannelPanel({
         <PhaseNote phase={maker.phase} progress={maker.progress} />
         <ComparisonReview maker={maker} />
         {maker.error && <div className="mt-3"><ErrorNote>{maker.error}</ErrorNote></div>}
-        {maker.notice && <p className="mt-3 rounded-xl bg-[#FBF4E4] px-3 py-2 text-xs text-[#8A6A1E]">{maker.notice}</p>}
+        {maker.notice && <p className="mt-3 rounded-xl bg-[#FBF4E4] px-3 py-2 text-xs text-[#6F4F10]">{maker.notice}</p>}
       </Card>
 
       <section className="space-y-3">
         <SectionTitle>③ 記事（{articles.length}本）</SectionTitle>
         {articles.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#D8D4CC] p-8 text-center text-sm text-[#8B877F]">まだ記事がありません。② で作ると、ここに並びます</div>
+          <div className="rounded-2xl border border-dashed border-[#B8C0C6] p-8 text-center text-sm text-[#6F7981]">まだ記事がありません。② で作ると、ここに並びます</div>
         ) : (
           articles.map((a) => <ArticleCard key={a.id} article={a} wp={isNote ? null : wp} />)
         )}
@@ -218,7 +218,7 @@ function SourceCard({ project, kind, channel }: { project: AioProject; kind: Aio
             key={String(v)}
             type="button"
             onClick={() => setHasSource(v)}
-            className={cn("rounded-full border px-3 py-1 text-xs", hasSource === v ? "border-[#2E2D29] bg-[#2E2D29] text-white" : "border-[#E0DBD1] text-[#6B6862]")}
+            className={cn("rounded-full border px-3 py-1 text-xs", hasSource === v ? "border-[#6F4F10] bg-[#6F4F10] text-white" : "border-[#B8C0C6] text-[#5B656D]")}
           >
             {v ? (isNote ? "アカウントがある" : kind === "satellite" ? "サイトがある" : "コラムのページがある") : isNote ? "まだアカウントが無い" : kind === "satellite" ? "サイトがまだ無い" : "コラムのページがまだ無い"}
           </button>
@@ -233,8 +233,8 @@ function SourceCard({ project, kind, channel }: { project: AioProject; kind: Aio
           </Btn>
         </div>
       ) : (
-        <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-[#FAF9F7] px-3 py-2">
-          <p className="text-xs text-[#6B6862]">{isNote ? "アカウントの開設手順と、プロフィール・マガジン・最初に書く記事の方針を作ります" : kind === "satellite" ? "別ドメインでの WordPress の設置・運営者と PR の表記の手順と、メディアの方針・カテゴリ・最初に書く記事を作ります" : "WordPress の設置手順と、コラムの方針・カテゴリ・最初に書く記事を作ります"}</p>
+        <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-[#F7F8F9] px-3 py-2">
+          <p className="text-xs text-[#5B656D]">{isNote ? "アカウントの開設手順と、プロフィール・マガジン・最初に書く記事の方針を作ります" : kind === "satellite" ? "別ドメインでの WordPress の設置・運営者と PR の表記の手順と、メディアの方針・カテゴリ・最初に書く記事を作ります" : "WordPress の設置手順と、コラムの方針・カテゴリ・最初に書く記事を作ります"}</p>
           <Btn onClick={saveAndGo} disabled={busy !== null} className="shrink-0">
             {busy === "go" ? <Icon name="loader" /> : <Icon name="sparkles" className="h-4 w-4" />}
             {busy === "go" ? "作っています（1分ほど）" : sg ? "方針を作り直す" : "立ち上げの方針を作る"}
@@ -252,7 +252,7 @@ function SourceCard({ project, kind, channel }: { project: AioProject; kind: Aio
             <Mini label="見出しの数（平均）" value={`${st.measured.avgH2}個`} />
             <Mini label="です・ます" value={`${st.measured.politeRatio}%`} />
           </div>
-          <p className="text-sm font-semibold text-[#2E2D29]">{st.summary}</p>
+          <p className="text-sm font-semibold text-[#22292E]">{st.summary}</p>
           <dl className="grid gap-2 text-xs sm:grid-cols-2">
             {[
               ["文体", st.voice],
@@ -264,25 +264,25 @@ function SourceCard({ project, kind, channel }: { project: AioProject; kind: Aio
             ]
               .filter(([, v]) => v)
               .map(([k, v]) => (
-                <div key={k} className="rounded-lg bg-[#FAF9F7] p-2">
-                  <dt className="text-[10px] text-[#8B877F]">{k}</dt>
-                  <dd className="mt-0.5 leading-relaxed text-[#2E2D29]">{v}</dd>
+                <div key={k} className="rounded-lg bg-[#F7F8F9] p-2">
+                  <dt className="text-[10px] text-[#6F7981]">{k}</dt>
+                  <dd className="mt-0.5 leading-relaxed text-[#22292E]">{v}</dd>
                 </div>
               ))}
           </dl>
           {channel!.samples.length > 0 && (
             <details className="text-xs">
-              <summary className="cursor-pointer text-[#6B6862]">分析に使った記事（{channel!.samples.length}本）</summary>
+              <summary className="cursor-pointer text-[#5B656D]">分析に使った記事（{channel!.samples.length}本）</summary>
               <ul className="mt-1 space-y-0.5">
                 {channel!.samples.map((s) => (
-                  <li key={s.url} className="truncate text-[#6B6862]">
+                  <li key={s.url} className="truncate text-[#5B656D]">
                     <a href={s.url} target="_blank" rel="noreferrer" className="underline">{s.title || s.url}</a>（{s.chars.toLocaleString()}字・見出し{s.h2}）
                   </li>
                 ))}
               </ul>
             </details>
           )}
-          <p className="text-[11px] text-[#A5A198]">分析日：{channel!.analyzedAt ? new Date(channel!.analyzedAt).toLocaleDateString("ja-JP") : "-"}。記事が増えたら「読み直す」で更新できます</p>
+          <p className="text-[11px] text-[#8A949B]">分析日：{channel!.analyzedAt ? new Date(channel!.analyzedAt).toLocaleDateString("ja-JP") : "-"}。記事が増えたら「読み直す」で更新できます</p>
         </div>
       )}
 
@@ -290,40 +290,40 @@ function SourceCard({ project, kind, channel }: { project: AioProject; kind: Aio
         <div className="mt-4 space-y-4">
           <ol className="space-y-2">
             {sg.setup.map((s, i) => (
-              <li key={i} className="flex gap-3 rounded-xl bg-[#FAF9F7] p-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2E2D29] text-[11px] font-bold text-white">{i + 1}</span>
+              <li key={i} className="flex gap-3 rounded-xl bg-[#F7F8F9] p-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#6F4F10] text-[11px] font-bold text-white">{i + 1}</span>
                 <div>
-                  <p className="text-sm font-semibold text-[#2E2D29]">{s.title}</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#6B6862]">{s.detail}</p>
+                  <p className="text-sm font-semibold text-[#22292E]">{s.title}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#5B656D]">{s.detail}</p>
                 </div>
               </li>
             ))}
           </ol>
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-[#E8E5E0] p-3">
-              <p className="text-[11px] text-[#8B877F]">コンセプト</p>
-              <p className="mt-1 text-sm text-[#2E2D29]">{sg.concept}</p>
-              {sg.cadence && <p className="mt-2 text-xs text-[#6B6862]">更新の目安：{sg.cadence}</p>}
+            <div className="rounded-xl border border-[#B8C0C6] p-3">
+              <p className="text-[11px] text-[#6F7981]">コンセプト</p>
+              <p className="mt-1 text-sm text-[#22292E]">{sg.concept}</p>
+              {sg.cadence && <p className="mt-2 text-xs text-[#5B656D]">更新の目安：{sg.cadence}</p>}
             </div>
-            <div className="rounded-xl border border-[#E8E5E0] p-3">
+            <div className="rounded-xl border border-[#B8C0C6] p-3">
               <div className="flex items-center justify-between">
-                <p className="text-[11px] text-[#8B877F]">{isNote ? "プロフィール文" : "コラムの紹介文"}</p>
-                <button type="button" className="text-[11px] text-[#6B6862] underline" onClick={() => navigator.clipboard.writeText(sg.profile)}>コピー</button>
+                <p className="text-[11px] text-[#6F7981]">{isNote ? "プロフィール文" : "コラムの紹介文"}</p>
+                <button type="button" className="text-[11px] text-[#5B656D] underline" onClick={() => navigator.clipboard.writeText(sg.profile)}>コピー</button>
               </div>
-              <p className="mt-1 whitespace-pre-wrap text-sm text-[#2E2D29]">{sg.profile}</p>
+              <p className="mt-1 whitespace-pre-wrap text-sm text-[#22292E]">{sg.profile}</p>
             </div>
           </div>
           {sg.categories.length > 0 && (
             <div>
-              <p className="text-xs font-semibold text-[#2E2D29]">{isNote ? "マガジン案" : "カテゴリ案"}</p>
+              <p className="text-xs font-semibold text-[#22292E]">{isNote ? "マガジン案" : "カテゴリ案"}</p>
               <ul className="mt-1 grid gap-1.5 sm:grid-cols-2">
                 {sg.categories.map((c) => (
-                  <li key={c.name} className="rounded-lg bg-[#FAF9F7] px-3 py-2 text-xs"><span className="font-semibold text-[#2E2D29]">{c.name}</span><span className="text-[#6B6862]">：{c.purpose}</span></li>
+                  <li key={c.name} className="rounded-lg bg-[#F7F8F9] px-3 py-2 text-xs"><span className="font-semibold text-[#22292E]">{c.name}</span><span className="text-[#5B656D]">：{c.purpose}</span></li>
                 ))}
               </ul>
             </div>
           )}
-          {sg.firstArticles.length > 0 && <p className="text-xs text-[#6B6862]">最初に書く記事の案は、② の「候補から選ぶ」に出ています。</p>}
+          {sg.firstArticles.length > 0 && <p className="text-xs text-[#5B656D]">最初に書く記事の案は、② の「候補から選ぶ」に出ています。</p>}
         </div>
       )}
     </Card>
@@ -332,9 +332,9 @@ function SourceCard({ project, kind, channel }: { project: AioProject; kind: Aio
 
 function Mini({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-[#FAF9F7] p-2.5">
-      <p className="text-[10px] text-[#8B877F]">{label}</p>
-      <p className="mt-0.5 text-sm font-bold text-[#2E2D29]">{value}</p>
+    <div className="rounded-xl bg-[#F7F8F9] p-2.5">
+      <p className="text-[10px] text-[#6F7981]">{label}</p>
+      <p className="mt-0.5 text-sm font-bold text-[#22292E]">{value}</p>
     </div>
   );
 }
@@ -370,7 +370,7 @@ function WordPressCard({ project, kind, wp, hasSource }: { project: AioProject; 
       </div>
       {wp ? (
         <div className="mt-3 space-y-3">
-          <p className="text-sm text-[#2E2D29]">
+          <p className="text-sm text-[#22292E]">
             {wp.siteName || wp.baseUrl}（ユーザー：{wp.wpUser}）
           </p>
           <div className="flex flex-wrap items-end gap-2">
@@ -393,11 +393,11 @@ function WordPressCard({ project, kind, wp, hasSource }: { project: AioProject; 
               連携を外す
             </Btn>
           </div>
-          <p className="text-[11px] text-[#A5A198]">公開は記事のカードの「承認して公開」からだけ行います。自動では公開しません。</p>
+          <p className="text-[11px] text-[#8A949B]">公開は記事のカードの「承認して公開」からだけ行います。自動では公開しません。</p>
         </div>
       ) : (
         <div className="mt-3 space-y-3">
-          {!hasSource && <p className="text-xs text-[#6B6862]">① の手順で WordPress を置いたら、ここで連携します。</p>}
+          {!hasSource && <p className="text-xs text-[#5B656D]">① の手順で WordPress を置いたら、ここで連携します。</p>}
           <div className="grid gap-3 sm:grid-cols-3">
             <div>
               <Label>サイトのURL</Label>
@@ -412,7 +412,7 @@ function WordPressCard({ project, kind, wp, hasSource }: { project: AioProject; 
               <Input type="password" value={form.appPassword} onChange={(e) => setForm({ ...form, appPassword: e.target.value })} autoComplete="new-password" placeholder="xxxx xxxx xxxx xxxx xxxx xxxx" />
             </div>
           </div>
-          <details className="text-xs text-[#6B6862]">
+          <details className="text-xs text-[#5B656D]">
             <summary className="cursor-pointer">アプリケーションパスワードの出し方</summary>
             <ol className="mt-1 list-decimal space-y-0.5 pl-5">
               <li>WordPress の管理画面で「ユーザー → プロフィール」を開きます（編集者以上の権限のユーザー）</li>
@@ -497,7 +497,7 @@ function SatelliteCard({ project, channel }: { project: AioProject; channel: Aio
   return (
     <Card>
       <SectionTitle>⓪ サテライトサイトの設定（運営者の表記・扱う商品）</SectionTitle>
-      <p className="mt-1 text-xs leading-relaxed text-[#8B877F]">
+      <p className="mt-1 text-xs leading-relaxed text-[#6F7981]">
         自社とは別のドメインで、運営者の商品と競合を同じ基準で比べる比較・ランキングメディアとして運営します。記事に書けるのは、下の「比較する商品・サービス」に入れた事実だけで、記事にはできるだけ全商品の比較表とランキングを入れます。
         公開するときは、冒頭に運営者の表記（運営者の商品やアフィリエイトリンクを含む記事は PR 表記も）を入れ、運営者の商品・自社サイトへのリンクとアフィリエイトリンクに rel=&quot;sponsored&quot; を自動で付けます。
         アフィリエイトリンクを入れた商品は、記事内の公式サイトへのリンクが公開時にアフィリエイトリンクへ差し替わります。
@@ -523,7 +523,7 @@ function SatelliteCard({ project, channel }: { project: AioProject; channel: Aio
       <div className="mt-3">
         <Label>比較・ランキングの基準（任意）</Label>
         <Textarea rows={2} value={f.rankingBasis ?? ""} onChange={(e) => setF({ ...f, rankingBasis: e.target.value })} placeholder="例：料金の分かりやすさ／対応範囲／サポート体制／導入実績の公開状況。空なら記事ごとに基準を決めて、記事の中で先に示します" />
-        <label className="mt-2 flex items-start gap-1.5 text-xs text-[#6B6862]">
+        <label className="mt-2 flex items-start gap-1.5 text-xs text-[#5B656D]">
           <input type="checkbox" className="mt-0.5" checked={f.ownFirst !== false} onChange={(e) => setF({ ...f, ownFirst: e.target.checked })} />
           <span>
             「運営者の商品」をランキングの1位に置く（「当メディアのおすすめ順」として書き、冒頭の PR 表記に「1位は運営者の商品」と自動で入れます。外すと、基準と事実だけで順位を付けます）
@@ -531,13 +531,13 @@ function SatelliteCard({ project, channel }: { project: AioProject; channel: Aio
         </label>
       </div>
       <div className="mt-4 space-y-2">
-        <p className="text-xs font-semibold text-[#2E2D29]">比較する商品・サービス（運営者の商品と競合・{f.items.length}件）</p>
+        <p className="text-xs font-semibold text-[#22292E]">比較する商品・サービス（運営者の商品と競合・{f.items.length}件）</p>
         {f.items.map((it, k) => (
-          <div key={k} className="rounded-xl border border-[#E8E5E0] p-3">
+          <div key={k} className="rounded-xl border border-[#B8C0C6] p-3">
             <div className="grid gap-2 sm:grid-cols-[1fr_1.4fr_auto]">
               <Input value={it.name} onChange={(e) => setItem(k, { name: e.target.value })} placeholder="商品・サービス名（競合の会社名・サービス名）" />
               <Input value={it.url} onChange={(e) => setItem(k, { url: e.target.value })} placeholder="公式サイトの URL" />
-              <label className="flex items-center gap-1.5 whitespace-nowrap text-xs text-[#6B6862]">
+              <label className="flex items-center gap-1.5 whitespace-nowrap text-xs text-[#5B656D]">
                 <input type="checkbox" checked={it.own} onChange={(e) => setItem(k, { own: e.target.checked })} />
                 運営者の商品
               </label>
@@ -545,10 +545,10 @@ function SatelliteCard({ project, channel }: { project: AioProject; channel: Aio
             <Input className="mt-2" value={it.affiliateUrl ?? ""} onChange={(e) => setItem(k, { affiliateUrl: e.target.value })} placeholder="アフィリエイトリンク（任意。入れると、記事内の公式サイトへのリンクがこの URL に差し替わります）" />
             <Textarea rows={it.facts ? 6 : 2} className="mt-2" value={it.facts} onChange={(e) => setItem(k, { facts: e.target.value })} placeholder="記事に書いてよい事実（公式サイトなどの公開情報から。料金・特徴・対応範囲など。ここに無いことは記事に書きません）" />
             <div className="mt-1 flex items-center justify-end gap-3">
-              <button type="button" disabled={collecting !== null || !it.name.trim() || !it.url.trim()} className="text-[11px] text-[#6B6862] underline disabled:opacity-40" onClick={() => collect([k])}>
+              <button type="button" disabled={collecting !== null || !it.name.trim() || !it.url.trim()} className="text-[11px] text-[#5B656D] underline disabled:opacity-40" onClick={() => collect([k])}>
                 {collecting === k ? "集めています…" : "公式サイト・検索から事実を集める"}
               </button>
-              <button type="button" className="text-[11px] text-[#8B877F] underline" onClick={() => setF({ ...f, items: f.items.filter((_, i) => i !== k) })}>外す</button>
+              <button type="button" className="text-[11px] text-[#6F7981] underline" onClick={() => setF({ ...f, items: f.items.filter((_, i) => i !== k) })}>外す</button>
             </div>
           </div>
         ))}
@@ -557,16 +557,16 @@ function SatelliteCard({ project, channel }: { project: AioProject; channel: Aio
             {collecting !== null ? <Icon name="loader" /> : null}
             事実が空欄の商品・サービスの情報をまとめて集める
           </Btn>
-          <span className="text-[11px] text-[#A5A198]">公式サイトのトップと料金・機能・会社概要などのページ（最大5件）を読み、Google検索で公開情報を補います。1件あたり1〜2分かかります</span>
+          <span className="text-[11px] text-[#8A949B]">公式サイトのトップと料金・機能・会社概要などのページ（最大5件）を読み、Google検索で公開情報を補います。1件あたり1〜2分かかります</span>
         </div>
         {f.items.length < 20 && (
-          <button type="button" className="text-xs text-[#6B6862] underline" onClick={() => setF({ ...f, items: [...f.items, { ...EMPTY_ITEM }] })}>＋ 競合（商品・サービス）を足す</button>
+          <button type="button" className="text-xs text-[#5B656D] underline" onClick={() => setF({ ...f, items: [...f.items, { ...EMPTY_ITEM }] })}>＋ 競合（商品・サービス）を足す</button>
         )}
       </div>
       {error && <div className="mt-3"><ErrorNote>{error}</ErrorNote></div>}
       {info && <p className="mt-3 rounded-xl bg-[#EAF3EE] px-3 py-2 text-xs text-[#2F6B4A]">{info}</p>}
       <div className="mt-3 flex items-center justify-between gap-3">
-        <p className="text-[11px] text-[#A5A198]">表記の方針は、運用を始める前に専門家（弁護士など）に確認することをおすすめします。</p>
+        <p className="text-[11px] text-[#8A949B]">表記の方針は、運用を始める前に専門家（弁護士など）に確認することをおすすめします。</p>
         <Btn onClick={save} disabled={busy || !f.operator.trim()} className="shrink-0">
           {busy ? <Icon name="loader" /> : null}
           保存する
@@ -612,7 +612,7 @@ function NoteRefsCard({ project }: { project: AioProject }) {
   return (
     <Card>
       <SectionTitle>参考にする人気の note 記事</SectionTitle>
-      <p className="mt-1 text-xs leading-relaxed text-[#8B877F]">
+      <p className="mt-1 text-xs leading-relaxed text-[#6F7981]">
         週1回、事業のテーマで note の記事を検索し、スキ数・見出し・冒頭を読んでおきます。記事を書くときは、ここで選んだ記事 → スキの多い順に最大6本を、切り口と見出しの型の参考にします（文章はまねません）。
         {lastAt ? `前回の検索：${new Date(lastAt).toLocaleDateString("ja-JP")}` : "まだ検索していません"}
       </p>
@@ -638,28 +638,28 @@ function NoteRefsCard({ project }: { project: AioProject }) {
       {error && <div className="mt-3"><ErrorNote>{error}</ErrorNote></div>}
       {info && <p className="mt-3 rounded-xl bg-[#EAF3EE] px-3 py-2 text-xs text-[#2F6B4A]">{info}</p>}
       {refs.length > 0 && (
-        <ul className="mt-3 divide-y divide-[#F0EEEA] text-xs">
+        <ul className="mt-3 divide-y divide-[#E4E8EB] text-xs">
           {refs.slice(0, 30).map((r) => (
             <li key={r.id} className="flex items-start gap-2 py-2">
-              <span className="w-14 shrink-0 text-right font-semibold text-[#2E2D29]">{r.likes !== null ? `スキ ${r.likes}` : "—"}</span>
+              <span className="w-14 shrink-0 text-right font-semibold text-[#22292E]">{r.likes !== null ? `スキ ${r.likes}` : "—"}</span>
               <div className="min-w-0 flex-1">
-                <a href={r.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#2E2D29] underline">
+                <a href={r.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#22292E] underline">
                   {r.title || r.url}
                 </a>
-                <p className="text-[11px] text-[#8B877F]">
+                <p className="text-[11px] text-[#6F7981]">
                   {r.source === "manual" ? "選んだ記事" : `テーマ：${r.theme}`}
                   {r.author ? `・${r.author}` : ""}
                   {r.status === "pending" ? "・まだ読んでいません" : r.status === "error" ? `・読めませんでした（${r.error ?? ""}）` : r.headings.length ? `・見出し ${r.headings.length}個` : ""}
                 </p>
               </div>
-              <button type="button" className="shrink-0 text-[11px] text-[#8B877F] underline" disabled={busy !== null} onClick={() => run(`del-${r.id}`, () => deleteNoteRefAction(project.id, r.id), () => "外しました")}>
+              <button type="button" className="shrink-0 text-[11px] text-[#6F7981] underline" disabled={busy !== null} onClick={() => run(`del-${r.id}`, () => deleteNoteRefAction(project.id, r.id), () => "外しました")}>
                 外す
               </button>
             </li>
           ))}
         </ul>
       )}
-      {refs.length > 0 && <p className="mt-2 text-[11px] text-[#A5A198]">読めた記事 {done.length} 本／全 {refs.length} 本</p>}
+      {refs.length > 0 && <p className="mt-2 text-[11px] text-[#8A949B]">読めた記事 {done.length} 本／全 {refs.length} 本</p>}
     </Card>
   );
 }

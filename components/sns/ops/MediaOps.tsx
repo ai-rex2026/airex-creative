@@ -79,17 +79,17 @@ export function MediaOps({
   return (
     <div className="space-y-5">
       {(!connected || !brandReady || !config.benchHandles.length) && tab !== "settings" && (
-        <div className="flex items-center gap-3 rounded-2xl border border-[#E0D6C8] bg-[#FBF8F3] px-4 py-3 text-sm">
+        <div className="flex items-center gap-3 rounded-2xl border border-[#E0D6C8] bg-[#F7F8F9] px-4 py-3 text-sm">
           <Icon name="alert" className="h-5 w-5 shrink-0 text-[#8A5340]" />
-          <p className="flex-1 text-[#2E2D29]">{!connected ? "アカウントを連携してください。" : !brandReady ? "発信者（事業内容）が未設定です。" : "参考にする「伸びているアカウント」を登録してください。"}</p>
+          <p className="flex-1 text-[#22292E]">{!connected ? "アカウントを連携してください。" : !brandReady ? "発信者（事業内容）が未設定です。" : "参考にする「伸びているアカウント」を登録してください。"}</p>
           {!brandReady && connected ? <Link href="/sns" className="text-xs text-[#3E5C76] underline">事業内容を入れる</Link> : <button type="button" className="text-xs text-[#3E5C76] underline" onClick={() => setTab("settings")}>設定を開く</button>}
         </div>
       )}
-      <nav className="flex gap-1 overflow-x-auto border-b border-[#E8E5E0]">
+      <nav className="flex gap-1 overflow-x-auto border-b border-[#B8C0C6]">
         {tabs.map((t) => (
-          <button key={t.key} type="button" onClick={() => setTab(t.key)} className={cn("shrink-0 border-b-2 px-3 pb-2 pt-1 text-sm", tab === t.key ? "border-[#2E2D29] font-semibold text-[#2E2D29]" : "border-transparent text-[#8B877F] hover:text-[#2E2D29]")}>
+          <button key={t.key} type="button" onClick={() => setTab(t.key)} className={cn("shrink-0 border-b-2 px-3 pb-2 pt-1 text-sm", tab === t.key ? "border-[#6F4F10] font-semibold text-[#22292E]" : "border-transparent text-[#6F7981] hover:text-[#22292E]")}>
             {t.label}
-            {count(t.key) > 0 && <span className="ml-1 rounded-full bg-[#C9A84C] px-1.5 text-[10px] font-semibold text-[#2E2D29]">{count(t.key)}</span>}
+            {count(t.key) > 0 && <span className="ml-1 rounded-full bg-[#9A7119] px-1.5 text-[10px] font-semibold text-[#22292E]">{count(t.key)}</span>}
           </button>
         ))}
       </nav>
@@ -115,7 +115,7 @@ function VideosTab({ platform, videos, materials, config }: { platform: MediaPla
     <div className="space-y-5">
       <Card>
         <SectionTitle>動画を作る</SectionTitle>
-        <p className="mt-1 text-xs leading-relaxed text-[#8B877F]">
+        <p className="mt-1 text-xs leading-relaxed text-[#6F7981]">
           伸びている型と素材から台本を作り、場面ごとに素材の写真・動画（無い場面は AI の画像）、ナレーション（AI 音声）、テロップを組み合わせて動画にします。書き出しはこの画面（パソコンの Chrome）で行います。テロップは画面で組むので、文字が崩れません。
         </p>
         <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end">
@@ -137,7 +137,7 @@ function VideosTab({ platform, videos, materials, config }: { platform: MediaPla
         {materials.filter((m) => m.kind !== "text").length === 0 && <p className="mt-2 text-[11px] text-[#8A5340]">素材がまだありません。「素材」タブで自社の写真・動画を足すと、AI 画像の代わりに使われます。</p>}
         <Notes error={error} info={info} />
       </Card>
-      {active.length === 0 && done.length === 0 && <div className="rounded-2xl border border-dashed border-[#D8D4CC] p-8 text-center text-sm text-[#8B877F]">まだ動画がありません</div>}
+      {active.length === 0 && done.length === 0 && <div className="rounded-2xl border border-dashed border-[#B8C0C6] p-8 text-center text-sm text-[#6F7981]">まだ動画がありません</div>}
       {active.map((v) => (
         <VideoCard key={v.id} video={v} materials={materials} />
       ))}
@@ -157,7 +157,7 @@ function IgPostsTab({ posts }: { posts: OpsPost[] }) {
     <div className="space-y-5">
       <Card>
         <SectionTitle>フィード投稿案（写真のカルーセル＋キャプション）</SectionTitle>
-        <p className="mt-1 text-xs text-[#8B877F]">素材の写真（無ければ AI の写真。文字は入れません）と、保存したくなるキャプション・ハッシュタグを作ります。選んでまとめて承認すると Instagram に投稿します</p>
+        <p className="mt-1 text-xs text-[#6F7981]">素材の写真（無ければ AI の写真。文字は入れません）と、保存したくなるキャプション・ハッシュタグを作ります。選んでまとめて承認すると Instagram に投稿します</p>
         <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end">
           <div className="flex-1">
             <Label>テーマ（任意）</Label>
@@ -185,7 +185,7 @@ function SimpleListTab({ platform, step, title, text, button, posts, empty, inbo
     <div className="space-y-5">
       <Card>
         <SectionTitle>{title}</SectionTitle>
-        <p className="mt-1 text-xs text-[#8B877F]">{text}</p>
+        <p className="mt-1 text-xs text-[#6F7981]">{text}</p>
         <div className="mt-3">
           <Btn disabled={busy !== null} onClick={() => run(step, () => runMediaStepAction(platform, step))}>
             {busy === step ? <Icon name="loader" /> : <Icon name="message" className="h-4 w-4" />}
@@ -196,11 +196,11 @@ function SimpleListTab({ platform, step, title, text, button, posts, empty, inbo
       </Card>
       <ApprovalList items={posts} empty={empty} />
       {inbox && inbox.length > 0 && (
-        <details className="rounded-2xl border border-[#E8E5E0] bg-white p-4">
-          <summary className="cursor-pointer text-sm font-semibold text-[#2E2D29]">受信箱（直近{Math.min(inbox.length, 50)}件）</summary>
+        <details className="rounded-2xl border border-[#B8C0C6] bg-white p-4">
+          <summary className="cursor-pointer text-sm font-semibold text-[#22292E]">受信箱（直近{Math.min(inbox.length, 50)}件）</summary>
           <ul className="mt-2 space-y-1 text-xs">
             {inbox.slice(0, 50).map((m) => (
-              <li key={m.id} className={m.fromMe ? "text-[#3E5C76]" : "text-[#2E2D29]"}>
+              <li key={m.id} className={m.fromMe ? "text-[#3E5C76]" : "text-[#22292E]"}>
                 {m.fromMe ? "自社" : m.senderName}：{m.text}
               </li>
             ))}
@@ -221,7 +221,7 @@ function AnalysisTab({ platform, report, observed }: { platform: MediaPlatform; 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <SectionTitle>伸びている型</SectionTitle>
-            <p className="mt-1 text-xs text-[#8B877F]">{platform === "youtube" ? "伸びているチャンネルの動画（公開データ）" : "伸びているアカウントの投稿（Apify・1日の上限あり）"}と、自分の投稿の結果から、この媒体で再現できる型を取り出します</p>
+            <p className="mt-1 text-xs text-[#6F7981]">{platform === "youtube" ? "伸びているチャンネルの動画（公開データ）" : "伸びているアカウントの投稿（Apify・1日の上限あり）"}と、自分の投稿の結果から、この媒体で再現できる型を取り出します</p>
           </div>
           <div className="flex shrink-0 gap-2">
             <Btn variant="outline" size="sm" disabled={busy !== null} onClick={() => run("collect", async () => { const a = await runMediaStepAction(platform, "collect"); const b = await runMediaStepAction(platform, "own").catch((e) => `自分の投稿：${e instanceof Error ? e.message : e}`); return `${a}／${b}`; })}>
@@ -235,13 +235,13 @@ function AnalysisTab({ platform, report, observed }: { platform: MediaPlatform; 
         <Notes error={error} info={info} />
         {report ? (
           <div className="mt-4 space-y-3">
-            <p className="rounded-xl bg-[#FBF8F3] p-3 text-sm leading-relaxed text-[#2E2D29]">{report.summary}</p>
+            <p className="rounded-xl bg-[#F7F8F9] p-3 text-sm leading-relaxed text-[#22292E]">{report.summary}</p>
             <div className="grid gap-3 sm:grid-cols-2">
               {report.patterns.map((p) => (
-                <div key={p.name} className="rounded-xl border border-[#E8E5E0] p-3 text-xs">
-                  <p className="text-sm font-semibold text-[#2E2D29]">{p.name}</p>
-                  <p className="mt-1 leading-relaxed text-[#2E2D29]">{p.howTo}</p>
-                  <p className="mt-1 text-[#6B6862]">なぜ：{p.why}</p>
+                <div key={p.name} className="rounded-xl border border-[#B8C0C6] p-3 text-xs">
+                  <p className="text-sm font-semibold text-[#22292E]">{p.name}</p>
+                  <p className="mt-1 leading-relaxed text-[#22292E]">{p.howTo}</p>
+                  <p className="mt-1 text-[#5B656D]">なぜ：{p.why}</p>
                   <p className="mt-1 text-[#8A5340]">自社なら：{p.fit}</p>
                 </div>
               ))}
@@ -249,14 +249,14 @@ function AnalysisTab({ platform, report, observed }: { platform: MediaPlatform; 
             {report.ownLearnings.length > 0 && (
               <ul className="space-y-1 text-xs">
                 {report.ownLearnings.map((l, i) => (
-                  <li key={i}>・{l.finding}<span className="text-[#8B877F]">（{l.evidence}）</span> → {l.next}</li>
+                  <li key={i}>・{l.finding}<span className="text-[#6F7981]">（{l.evidence}）</span> → {l.next}</li>
                 ))}
               </ul>
             )}
-            <p className="text-[11px] text-[#A5A198]">「なぜ」は見立てで、伸びることを保証するものではありません。</p>
+            <p className="text-[11px] text-[#8A949B]">「なぜ」は見立てで、伸びることを保証するものではありません。</p>
           </div>
         ) : (
-          <p className="mt-4 text-xs text-[#8B877F]">まだ分析していません</p>
+          <p className="mt-4 text-xs text-[#6F7981]">まだ分析していません</p>
         )}
       </Card>
       <ObservedTable title={`伸びている投稿（反応率の高い順・${others.length}件）`} items={others.slice(0, 30)} />
@@ -307,12 +307,12 @@ function SettingsTab({ platform, enabled, config, keysCard, todaySteps }: { plat
             </div>
           </div>
         </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#FAF9F7] px-3 py-2">
-          <label className="flex items-center gap-2 text-sm text-[#2E2D29]">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#F7F8F9] px-3 py-2">
+          <label className="flex items-center gap-2 text-sm text-[#22292E]">
             <Switch checked={on} onChange={setOn} />
             毎日の自動（集める・型の分析・案{platform === "tiktok" ? "" : "・コメント"}{platform === "instagram" ? "・DM" : ""}の返信案）
           </label>
-          <span className="text-[11px] text-[#8B877F]">動画は台本まで自動で作ります。画像・ナレーション・書き出し・投稿は人が進めます</span>
+          <span className="text-[11px] text-[#6F7981]">動画は台本まで自動で作ります。画像・ナレーション・書き出し・投稿は人が進めます</span>
         </div>
         <div className="mt-3 flex justify-end">
           <Btn disabled={busy !== null} onClick={() => run("save", async () => { await saveMediaOpsAction(platform, { enabled: on, config: { benchHandles: handles.split(/[\n,、]+/), dailyIdeas: ideas, voice, longMinutes: minutes, rules } }); return "保存しました"; })}>

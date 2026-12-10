@@ -33,13 +33,13 @@ export function HomeOverview() {
               ))}
             </div>
             {data.metricsPeriod == null && (
-              <p className="text-xs text-[#8B877F]">
+              <p className="text-xs text-[#6F7981]">
                 {data.gbpLocationName
                   ? "今月の指標はまだ集計されていません。月がかわるタイミングで自動的に集計されます。"
                   : "表示回数や電話タップなどの指標は、Googleビジネスプロフィールと連携すると月ごとに集計されます（「設定」タブ）。"}
               </p>
             )}
-            <Link href={meoPath(storeId, "/insights")} className="inline-flex items-center gap-1 text-sm font-semibold text-[#2E2D29] hover:text-[#8A5340]">
+            <Link href={meoPath(storeId, "/insights")} className="inline-flex items-center gap-1 text-sm font-semibold text-[#22292E] hover:text-[#8A5340]">
               分析をくわしく見る
               <Icon name="arrowRight" />
             </Link>
@@ -56,13 +56,13 @@ export function HomeOverview() {
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <SectionTitle>最新のクチコミ</SectionTitle>
-          <Link href={meoPath(storeId, "/reviews")} className="inline-flex items-center gap-1 text-sm font-semibold text-[#2E2D29] hover:text-[#8A5340]">
+          <Link href={meoPath(storeId, "/reviews")} className="inline-flex items-center gap-1 text-sm font-semibold text-[#22292E] hover:text-[#8A5340]">
             すべて見る
             <Icon name="arrowRight" />
           </Link>
         </div>
         {recent.length === 0 ? (
-          <p className="rounded-2xl border border-[#E8E5E0] bg-white p-5 text-sm text-[#6B6862]">
+          <p className="rounded-2xl border border-[#B8C0C6] bg-white p-5 text-sm text-[#5B656D]">
             {data.gbpLocationName
               ? "まだクチコミを取り込んでいません。1時間ごとにGoogleから取り込みます。"
               : "Googleビジネスプロフィールと連携すると、クチコミをここで確認・返信できます（「設定」タブ）。"}

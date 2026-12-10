@@ -29,7 +29,7 @@ export function PressPanel({ project, releases }: { project: AioProject; release
       <div className="space-y-4">
         {releases.length === 0 ? (
           <Card>
-            <p className="text-sm text-[#6B6862]">まだプレスリリースがありません。上のフォームから作ると、PR TIMES の入稿画面にそのまま貼れる形で表示されます。</p>
+            <p className="text-sm text-[#5B656D]">まだプレスリリースがありません。上のフォームから作ると、PR TIMES の入稿画面にそのまま貼れる形で表示されます。</p>
           </Card>
         ) : (
           releases.map((r) => <PressCard key={r.id} release={r} />)
@@ -101,7 +101,7 @@ function PressForm({ project }: { project: AioProject }) {
   return (
     <Card>
       <SectionTitle>PR TIMES に入稿するプレスリリースを作る</SectionTitle>
-      <p className="mt-1 text-xs leading-relaxed text-[#8B877F]">
+      <p className="mt-1 text-xs leading-relaxed text-[#6F7981]">
         入力した事実だけで、タイトル案・リード文・本文・会社概要・画像・動画の位置までを作ります。入力にない数字・日付は書かず、【要確認】の印で残します。入稿は PR TIMES の管理画面で、人が行います（今月あと{PRESS_MONTHLY_LIMIT}本まで作れます）。
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -121,7 +121,7 @@ function PressForm({ project }: { project: AioProject }) {
       <div className="mt-3">
         <Label htmlFor="pr-facts">確かな事実（数字・日付・価格・対象・実績など）</Label>
         <Textarea id="pr-facts" className="mt-1" rows={4} value={facts} onChange={(e) => setFacts(e.target.value)} placeholder={"例:\n提供開始日: 2026年11月1日\n月額: 9,800円（税込）\n対象: 席数30席以下の飲食店\n先行導入: 12店舗"} />
-        <p className="mt-1 text-[11px] text-[#A5A198]">ここに書いた数字・日付だけを使います。書いていないものは【要確認】として残します。</p>
+        <p className="mt-1 text-[11px] text-[#8A949B]">ここに書いた数字・日付だけを使います。書いていないものは【要確認】として残します。</p>
       </div>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <div>
@@ -133,7 +133,7 @@ function PressForm({ project }: { project: AioProject }) {
           <Textarea id="pr-note" className="mt-1" rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder="例: 導入の手軽さを中心に。競合との比較は書かない" />
         </div>
       </div>
-      <p className="mt-4 text-xs font-semibold text-[#2E2D29]">問い合わせ先（PR TIMES の問い合わせ欄に使います）</p>
+      <p className="mt-4 text-xs font-semibold text-[#22292E]">問い合わせ先（PR TIMES の問い合わせ欄に使います）</p>
       <div className="mt-2 grid gap-3 sm:grid-cols-3">
         <Input value={company} onChange={(e) => setCompany(e.target.value)} placeholder="会社名" />
         <Input value={department} onChange={(e) => setDepartment(e.target.value)} placeholder="部署（任意）" />
@@ -146,7 +146,7 @@ function PressForm({ project }: { project: AioProject }) {
           {busy ? <Icon name="loader" /> : <Icon name="sparkles" className="h-3.5 w-3.5" />}
           {phase === "writing" ? "入稿内容を作っています（1〜3分）…" : phase === "finishing" ? "画像を作っています（1〜2分）…" : "入稿内容を作る"}
         </Btn>
-        {phase && <p className="text-xs text-[#6B6862]">{phase === "writing" ? "① タイトル案・リード・本文・会社概要を作り、表現チェックを通しています" : "② 文字の入らない画像（メイン画像＋本文中）を作っています"}</p>}
+        {phase && <p className="text-xs text-[#5B656D]">{phase === "writing" ? "① タイトル案・リード・本文・会社概要を作り、表現チェックを通しています" : "② 文字の入らない画像（メイン画像＋本文中）を作っています"}</p>}
       </div>
       {error && <div className="mt-3"><ErrorNote>{error}</ErrorNote></div>}
       {notice && <p className="mt-3 text-xs text-[#8A5340]">{notice}</p>}
@@ -157,7 +157,7 @@ function PressForm({ project }: { project: AioProject }) {
 // ── 1本分 ─────────────────────
 const LEVEL: Record<string, [string, string]> = {
   red: ["要修正", "bg-[#FBEDE9] text-[#A8705A]"],
-  yellow: ["要確認", "bg-[#FBF4E4] text-[#8A6A1E]"],
+  yellow: ["要確認", "bg-[#FBF4E4] text-[#6F4F10]"],
   green: ["問題なし", "bg-[#EAF3EE] text-[#2F6B4A]"],
 };
 
@@ -178,14 +178,14 @@ function useCopy() {
 function Field({ id, label, text, hint, copied, onCopy, multiline }: { id: string; label: string; text: string; hint?: string; copied: string | null; onCopy: (k: string, t: string) => void; multiline?: boolean }) {
   if (!text) return null;
   return (
-    <div className="rounded-xl border border-[#F0EDE8] p-3">
+    <div className="rounded-xl border border-[#E4E8EB] p-3">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-semibold text-[#2E2D29]">{label}</p>
+        <p className="text-xs font-semibold text-[#22292E]">{label}</p>
         <button type="button" className="text-xs text-[#3E5C76] underline" onClick={() => onCopy(id, text)}>
           {copied === id ? "コピーしました" : "コピー"}
         </button>
       </div>
-      {hint && <p className="mt-0.5 text-[11px] text-[#A5A198]">{hint}</p>}
+      {hint && <p className="mt-0.5 text-[11px] text-[#8A949B]">{hint}</p>}
       <p className={cn("mt-1.5 text-sm leading-relaxed text-[#4A4843]", multiline ? "whitespace-pre-wrap" : "")}>{text}</p>
     </div>
   );
@@ -201,7 +201,7 @@ function PressCard({ release }: { release: PressRelease & { images: (PressImage 
   const [done, setDone] = useState<string | null>(null);
 
   const c = release.content;
-  const [levelText, levelCls] = release.guard ? (LEVEL[release.guard.level] ?? LEVEL.green) : ["チェック前", "bg-[#F4F3F0] text-[#6B6862]"];
+  const [levelText, levelCls] = release.guard ? (LEVEL[release.guard.level] ?? LEVEL.green) : ["チェック前", "bg-[#E4E8EB] text-[#5B656D]"];
   const eye = release.images.find((i) => i.role === "eyecatch");
   const inline = release.images.filter((i) => i.role === "inline");
   const missing = !release.guard || release.images.some((i) => !i.path && !i.hasText);
@@ -230,11 +230,11 @@ function PressCard({ release }: { release: PressRelease & { images: (PressImage 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", levelCls)}>表現チェック：{levelText}</span>
-            <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", release.status === "submitted" ? "bg-[#EAF3EE] text-[#2F6B4A]" : "bg-[#F4F3F0] text-[#57544E]")}>{release.status === "submitted" ? "入稿済み" : "入稿前"}</span>
-            {pending.length > 0 && <span className="rounded-full bg-[#FBF4E4] px-2 py-0.5 text-[11px] font-semibold text-[#8A6A1E]">【要確認】{pending.length}件</span>}
+            <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", release.status === "submitted" ? "bg-[#EAF3EE] text-[#2F6B4A]" : "bg-[#E4E8EB] text-[#5B656D]")}>{release.status === "submitted" ? "入稿済み" : "入稿前"}</span>
+            {pending.length > 0 && <span className="rounded-full bg-[#FBF4E4] px-2 py-0.5 text-[11px] font-semibold text-[#6F4F10]">【要確認】{pending.length}件</span>}
           </div>
-          <h3 className="mt-2 font-semibold text-[#2E2D29]">{c.title}</h3>
-          <p className="mt-0.5 text-[11px] text-[#A5A198]">{new Date(release.createdAt).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" })} 作成</p>
+          <h3 className="mt-2 font-semibold text-[#22292E]">{c.title}</h3>
+          <p className="mt-0.5 text-[11px] text-[#8A949B]">{new Date(release.createdAt).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" })} 作成</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Btn size="sm" variant="outline" onClick={() => copy("all", fullSheet(release))}>
@@ -254,7 +254,7 @@ function PressCard({ release }: { release: PressRelease & { images: (PressImage 
         <div className="mt-4 space-y-3">
           {release.guard && release.guard.hits.length > 0 && <GuardNotes hits={release.guard.hits} />}
           {pending.length > 0 && (
-            <div className="rounded-xl bg-[#FBF4E4] p-3 text-xs leading-relaxed text-[#8A6A1E]">
+            <div className="rounded-xl bg-[#FBF4E4] p-3 text-xs leading-relaxed text-[#6F4F10]">
               <p className="font-semibold">入稿前に、次の【要確認】を埋めてください（「直す」から編集できます）</p>
               <p className="mt-1">{pending.join(" / ")}</p>
             </div>
@@ -275,8 +275,8 @@ function PressCard({ release }: { release: PressRelease & { images: (PressImage 
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-[#2E2D29]">画像（メイン画像と、本文に入れる画像）</p>
-            <p className="mt-0.5 text-[11px] text-[#A5A198]">画像を保存して PR TIMES の入稿画面でアップロードし、本文の［ ］の位置に入れてください。自分の画像に差し替えることもできます。画像の中には文字を入れません。</p>
+            <p className="text-xs font-semibold text-[#22292E]">画像（メイン画像と、本文に入れる画像）</p>
+            <p className="mt-0.5 text-[11px] text-[#8A949B]">画像を保存して PR TIMES の入稿画面でアップロードし、本文の［ ］の位置に入れてください。自分の画像に差し替えることもできます。画像の中には文字を入れません。</p>
             <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {eye && <PressImageTile releaseId={release.id} img={eye} label="メイン画像" busy={busy} onRun={run} copied={copied} onCopy={copy} />}
               {inline.map((img, k) => (
@@ -284,7 +284,7 @@ function PressCard({ release }: { release: PressRelease & { images: (PressImage 
               ))}
             </div>
             {missing && (
-              <div className="mt-3 flex items-center gap-3 rounded-xl bg-[#FBF8F3] px-3 py-2">
+              <div className="mt-3 flex items-center gap-3 rounded-xl bg-[#F7F8F9] px-3 py-2">
                 <p className="flex-1 text-xs text-[#8A5340]">{!release.guard ? "表現チェックと画像がまだです。" : "まだ作れていない画像があります。"}</p>
                 <Btn size="sm" variant="gold" disabled={busy !== null} onClick={() => run("finish", () => finishPressReleaseAction(release.id), "仕上げました")}>
                   {busy === "finish" ? <Icon name="loader" /> : <Icon name="sparkles" className="h-3.5 w-3.5" />}
@@ -296,12 +296,12 @@ function PressCard({ release }: { release: PressRelease & { images: (PressImage 
 
           {c.videos.length > 0 && (
             <div>
-              <p className="text-xs font-semibold text-[#2E2D29]">動画</p>
-              <p className="mt-0.5 text-[11px] text-[#A5A198]">動画の挿入方法（URL の貼り付けなど）は PR TIMES の入稿画面で確認してください。入れる位置は本文の［ここに動画…］です。</p>
+              <p className="text-xs font-semibold text-[#22292E]">動画</p>
+              <p className="mt-0.5 text-[11px] text-[#8A949B]">動画の挿入方法（URL の貼り付けなど）は PR TIMES の入稿画面で確認してください。入れる位置は本文の［ここに動画…］です。</p>
               <ul className="mt-2 space-y-1">
                 {c.videos.map((v, k) => (
                   <li key={v.url} className="flex flex-wrap items-center gap-2 text-sm text-[#4A4843]">
-                    <span className="text-xs text-[#6B6862]">動画{k + 1}（見出し{v.afterH2 + 1}の後）</span>
+                    <span className="text-xs text-[#5B656D]">動画{k + 1}（見出し{v.afterH2 + 1}の後）</span>
                     <a href={v.url} target="_blank" rel="noreferrer" className="break-all text-xs text-[#3E5C76] underline">{v.title || v.url}</a>
                     <button type="button" className="text-xs text-[#3E5C76] underline" onClick={() => copy(`v${k}`, v.url)}>{copied === `v${k}` ? "コピーしました" : "URLをコピー"}</button>
                   </li>
@@ -310,9 +310,9 @@ function PressCard({ release }: { release: PressRelease & { images: (PressImage 
             </div>
           )}
 
-          <div className="rounded-xl border border-[#F0EDE8] p-3">
-            <p className="text-xs font-semibold text-[#2E2D29]">入稿前のチェック</p>
-            <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-xs leading-relaxed text-[#6B6862]">
+          <div className="rounded-xl border border-[#E4E8EB] p-3">
+            <p className="text-xs font-semibold text-[#22292E]">入稿前のチェック</p>
+            <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-xs leading-relaxed text-[#5B656D]">
               <li>【要確認】の印がすべて埋まっている（本文・会社概要・問い合わせ先）</li>
               <li>数字・日付・固有名詞が事実と合っている</li>
               <li>表現チェックの指摘に対応した</li>
@@ -324,7 +324,7 @@ function PressCard({ release }: { release: PressRelease & { images: (PressImage 
             </ul>
           </div>
 
-          <div className="flex flex-wrap gap-2 border-t border-[#F0EDE8] pt-3">
+          <div className="flex flex-wrap gap-2 border-t border-[#E4E8EB] pt-3">
             <Btn size="sm" variant="outline" disabled={busy !== null} onClick={() => setEditing(true)}>
               直す
             </Btn>
@@ -387,16 +387,16 @@ function PressImageTile({
     await onRun(`img-${img.key}`, () => uploadPressImageAction(releaseId, img.key, form), "画像を差し替えました");
   };
   return (
-    <div className="rounded-lg border border-[#F0EDE8] p-1.5">
-      <div className="relative aspect-video overflow-hidden rounded-md bg-[#F4F3F0]">
+    <div className="rounded-lg border border-[#E4E8EB] p-1.5">
+      <div className="relative aspect-video overflow-hidden rounded-md bg-[#E4E8EB]">
         {img.signedUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={img.signedUrl} alt={img.alt} className="h-full w-full object-cover" />
         ) : (
-          <div className="flex h-full items-center justify-center p-2 text-center text-[10px] text-[#A5A198]">{mine ? "作っています…" : img.error ? img.error : "未作成"}</div>
+          <div className="flex h-full items-center justify-center p-2 text-center text-[10px] text-[#8A949B]">{mine ? "作っています…" : img.error ? img.error : "未作成"}</div>
         )}
       </div>
-      <p className="mt-1 truncate text-[10px] text-[#6B6862]">
+      <p className="mt-1 truncate text-[10px] text-[#5B656D]">
         {label}
         {img.source === "upload" ? "（自分の画像）" : ""}
       </p>
@@ -411,14 +411,14 @@ function PressImageTile({
             {copied === `cap-${img.key}` ? "コピーしました" : "説明文をコピー"}
           </button>
         )}
-        <button type="button" disabled={disabled} className="text-[10px] text-[#6B6862] underline disabled:opacity-40" onClick={() => setEdit((v) => !v)}>
+        <button type="button" disabled={disabled} className="text-[10px] text-[#5B656D] underline disabled:opacity-40" onClick={() => setEdit((v) => !v)}>
           {mine ? "処理中…" : "作り直す・差し替える"}
         </button>
       </div>
       {edit && (
         <div className="mt-1 space-y-1">
           <Textarea rows={3} value={prompt} onChange={(e) => setPrompt(e.target.value)} className="text-[11px]" />
-          <p className="text-[10px] text-[#A5A198]">英語で場面を説明します（文字は描かせません）</p>
+          <p className="text-[10px] text-[#8A949B]">英語で場面を説明します（文字は描かせません）</p>
           <Btn
             size="sm"
             variant="outline"
@@ -510,7 +510,7 @@ function PressEditDialog({ release, onClose, onSaved }: { release: PressRelease;
         </div>
         {release.images.length > 0 && (
           <div className="space-y-2">
-            <p className="text-xs font-semibold text-[#2E2D29]">画像の説明文（日本語）</p>
+            <p className="text-xs font-semibold text-[#22292E]">画像の説明文（日本語）</p>
             {release.images.map((i) => (
               <Input key={i.key} value={captions[i.key] ?? ""} onChange={(e) => setCaptions((m) => ({ ...m, [i.key]: e.target.value }))} placeholder={i.role === "eyecatch" ? "メイン画像の説明" : `${i.key} の説明`} />
             ))}

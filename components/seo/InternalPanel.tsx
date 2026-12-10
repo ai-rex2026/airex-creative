@@ -40,7 +40,7 @@ export function InternalPanel({ project, tasks, tab }: { project: AioProject; ta
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <SectionTitle>自社サイト・LP の内部対策</SectionTitle>
-            <p className="mt-1 text-xs leading-relaxed text-[#8B877F]">
+            <p className="mt-1 text-xs leading-relaxed text-[#6F7981]">
               SEO と AIO で共通の1つのリストです。ここには「{tab === "seo" ? "SEO" : "AIO"}」と「SEO・AIO（両方）」の施策を出しています（{tab === "seo" ? "AIO" : "SEO運用"}のタブと同じリスト。どちらで済みにしても両方で済みになります）。
               「洗い出す」はサイト（{project.url ?? "URL 未設定"}）・robots.txt・llms.txt を読んで判定し、同じドメインの URL レポートの指摘も取り込みます。AI は使いません。
             </p>
@@ -66,14 +66,14 @@ export function InternalPanel({ project, tasks, tab }: { project: AioProject; ta
 
         <div className="mt-4 space-y-2">
           {open.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-[#D8D4CC] p-6 text-center text-xs text-[#8B877F]">{tasks.length ? "未対応の施策はありません" : "まだ施策がありません。「洗い出す」を押すか、下から足してください"}</p>
+            <p className="rounded-xl border border-dashed border-[#B8C0C6] p-6 text-center text-xs text-[#6F7981]">{tasks.length ? "未対応の施策はありません" : "まだ施策がありません。「洗い出す」を押すか、下から足してください"}</p>
           ) : (
             open.map((t) => <Row key={t.id} t={t} busy={busy} onRun={run} projectId={project.id} />)
           )}
         </div>
         {closed.length > 0 && (
           <div className="mt-4">
-            <button type="button" className="text-xs text-[#6B6862] underline" onClick={() => setShowDone(!showDone)}>
+            <button type="button" className="text-xs text-[#5B656D] underline" onClick={() => setShowDone(!showDone)}>
               済み・対象外（{closed.length}件）を{showDone ? "閉じる" : "見る"}
             </button>
             {showDone && <div className="mt-2 space-y-2">{closed.map((t) => <Row key={t.id} t={t} busy={busy} onRun={run} projectId={project.id} />)}</div>}
@@ -116,19 +116,19 @@ const SOURCE_LABEL: Record<InternalTask["source"], string> = { scan: "サイト�
 function Row({ t, busy, onRun, projectId }: { t: InternalTask; busy: string | null; onRun: (key: string, fn: () => Promise<{ ok: true } | { ok: false; error: string }>) => Promise<void>; projectId: string }) {
   const done = t.status === "done" || t.status === "skip";
   return (
-    <div className={cn("rounded-xl border border-[#E8E5E0] p-3", done && "opacity-70")}>
+    <div className={cn("rounded-xl border border-[#B8C0C6] p-3", done && "opacity-70")}>
       <div className="flex flex-wrap items-center gap-2">
-        <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold", t.priority === "高" ? "bg-[#FBEDE9] text-[#A0472F]" : t.priority === "中" ? "bg-[#FBF4E4] text-[#8A6A1E]" : "bg-[#F4F3F0] text-[#6B6862]")}>優先度 {t.priority}</span>
+        <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold", t.priority === "高" ? "bg-[#FBEDE9] text-[#A0472F]" : t.priority === "中" ? "bg-[#FBF4E4] text-[#6F4F10]" : "bg-[#E4E8EB] text-[#5B656D]")}>優先度 {t.priority}</span>
         <span className="rounded-full bg-[#EEF3F8] px-2 py-0.5 text-[10px] text-[#3E5C76]">{SCOPE_LABEL[t.scope]}</span>
-        <b className="flex-1 text-sm text-[#2E2D29]">{t.title}</b>
+        <b className="flex-1 text-sm text-[#22292E]">{t.title}</b>
         <Select
           value={t.status}
           onChange={(v) => onRun(`st:${t.id}`, () => updateInternalTaskAction(projectId, t.id, { status: v as InternalStatus }))}
           options={(["todo", "doing", "done", "skip"] as const).map((k) => ({ value: k, label: STATUS_LABEL[k] }))}
         />
       </div>
-      {t.detail && <p className="mt-1.5 text-xs leading-relaxed text-[#6B6862]">{t.detail}</p>}
-      <div className="mt-1.5 flex items-center justify-between gap-2 text-[10px] text-[#A5A198]">
+      {t.detail && <p className="mt-1.5 text-xs leading-relaxed text-[#5B656D]">{t.detail}</p>}
+      <div className="mt-1.5 flex items-center justify-between gap-2 text-[10px] text-[#8A949B]">
         <span>
           {SOURCE_LABEL[t.source]}
           {t.source !== "scan" && t.source !== "manual" ? "（人が確かめて済みにします）" : ""}

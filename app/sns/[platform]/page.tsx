@@ -164,8 +164,8 @@ export default async function SnsPlatformPage({ params, searchParams }: { params
     <Shell active="sns" sub={platform}>
       <div style={{ maxWidth: 1000, margin: "0 auto" }}>
         <div className="mb-5">
-          <h1 className="disp text-2xl font-bold text-[#2E2D29]">{OPS_LABEL[platform]}</h1>
-          <p className="mt-1 text-sm text-[#8B877F]">
+          <h1 className="disp text-2xl font-bold text-[#22292E]">{OPS_LABEL[platform]}</h1>
+          <p className="mt-1 text-sm text-[#6F7981]">
             {platform === "x"
               ? "伸びているアカウントの投稿を毎日分析し、使える型で投稿案（画像・スレッドつき）を作ります。承認したものだけ投稿し、結果を次の案に使います"
               : platform === "instagram"

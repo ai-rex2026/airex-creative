@@ -92,7 +92,7 @@ export function AioProjectForm({ mode, project, onSaved, basePath = "/aio" }: { 
         <div className="sm:col-span-2">
           <Label htmlFor="aio-category">AIに聞くときの探し方（見込み客の言葉で）</Label>
           <Input id="aio-category" className="mt-1" value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })} placeholder="例：中小企業向けのAI導入支援、渋谷のパーソナルジム" />
-          <p className="mt-1 text-xs text-[#8B877F]">実測では「{f.area ? `${f.area}で` : ""}{f.category || "〇〇"}を探しています。おすすめを教えて」と AI に聞きます</p>
+          <p className="mt-1 text-xs text-[#6F7981]">実測では「{f.area ? `${f.area}で` : ""}{f.category || "〇〇"}を探しています。おすすめを教えて」と AI に聞きます</p>
         </div>
         <div>
           <Label htmlFor="aio-area">エリア（地域に依存しないなら空欄）</Label>

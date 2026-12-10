@@ -109,12 +109,12 @@ export default function MeoPostsPage() {
         />
       )}
       {saveError && <ErrorNote>{saveError}</ErrorNote>}
-      {refreshing && <p className="text-xs text-[#8B877F]">最新の状態に更新しています…</p>}
+      {refreshing && <p className="text-xs text-[#6F7981]">最新の状態に更新しています…</p>}
       <FilterPills items={FILTERS} value={filter} counts={counts} onChange={setFilter} />
       {visible.length === 0 ? (
-        <div className="rounded-2xl border border-[#E8E5E0] bg-white p-10 text-center">
-          <p className="text-sm font-medium text-[#2E2D29]">投稿がありません</p>
-          <p className="mt-1 text-sm text-[#8B877F]">週1件を目安に投稿しておくと、ローカル検索での露出につながりやすくなります。</p>
+        <div className="rounded-2xl border border-[#B8C0C6] bg-white p-10 text-center">
+          <p className="text-sm font-medium text-[#22292E]">投稿がありません</p>
+          <p className="mt-1 text-sm text-[#6F7981]">週1件を目安に投稿しておくと、ローカル検索での露出につながりやすくなります。</p>
         </div>
       ) : (
         <div className="grid gap-3 lg:grid-cols-2">
