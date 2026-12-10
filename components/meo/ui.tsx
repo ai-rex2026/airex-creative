@@ -98,10 +98,10 @@ export function Btn({ variant = "primary", size = "md", className, ...rest }: Bt
       className={cn(
         "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50",
         size === "sm" ? "h-8 px-3 text-xs" : "h-10 px-4 text-sm",
-        variant === "primary" && "bg-[#2E2D29] text-white hover:bg-[#3F3D38]",
-        variant === "gold" && "bg-[#C9A84C] text-[#2E2D29] hover:bg-[#B8973F]",
-        variant === "outline" && "border border-[#E0DBD1] bg-white text-[#2E2D29] hover:bg-[#FAF9F7]",
-        variant === "ghost" && "text-[#6B6862] hover:bg-[#F4F3F0]",
+        variant === "primary" && "bg-[#6F4F10] text-white hover:bg-[#3F3D38]",
+        variant === "gold" && "bg-[#9A7119] text-[#22292E] hover:bg-[#B8973F]",
+        variant === "outline" && "border border-[#B8C0C6] bg-white text-[#22292E] hover:bg-[#F7F8F9]",
+        variant === "ghost" && "text-[#5B656D] hover:bg-[#E4E8EB]",
         className
       )}
     />
@@ -109,7 +109,7 @@ export function Btn({ variant = "primary", size = "md", className, ...rest }: Bt
 }
 
 export const inputClass =
-  "w-full rounded-lg border border-[#E0DBD1] bg-white px-3 py-2 text-sm text-[#2E2D29] outline-none transition-colors placeholder:text-[#A5A198] focus:border-[#C9A84C]";
+  "w-full rounded-lg border border-[#B8C0C6] bg-white px-3 py-2 text-sm text-[#22292E] outline-none transition-colors placeholder:text-[#8A949B] focus:border-[#9A7119]";
 
 export function Input(props: InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={cn(inputClass, "h-10", props.className)} />;
@@ -121,7 +121,7 @@ export function Textarea(props: TextareaHTMLAttributes<HTMLTextAreaElement>) {
 
 export function Label({ htmlFor, children, className }: { htmlFor?: string; children: ReactNode; className?: string }) {
   return (
-    <label htmlFor={htmlFor} className={cn("block text-sm font-medium text-[#2E2D29]", className)}>
+    <label htmlFor={htmlFor} className={cn("block text-sm font-medium text-[#22292E]", className)}>
       {children}
     </label>
   );
@@ -158,7 +158,7 @@ export function Checkbox({ id, checked, onChange }: { id?: string; checked: bool
       type="checkbox"
       checked={checked}
       onChange={(e) => onChange(e.target.checked)}
-      className="h-4 w-4 shrink-0 cursor-pointer rounded border-[#C9C4BA] accent-[#2E2D29]"
+      className="h-4 w-4 shrink-0 cursor-pointer rounded border-[#C9C4BA] accent-[#6F4F10]"
     />
   );
 }
@@ -173,7 +173,7 @@ export function Switch({ id, checked, onChange }: { id?: string; checked: boolea
       onClick={() => onChange(!checked)}
       className={cn(
         "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors",
-        checked ? "bg-[#2E2D29]" : "bg-[#E0DBD1]"
+        checked ? "bg-[#6F4F10]" : "bg-[#B8C0C6]"
       )}
     >
       <span className={cn("inline-block h-5 w-5 rounded-full bg-white shadow transition-transform", checked ? "translate-x-5" : "translate-x-0.5")} />
@@ -214,19 +214,19 @@ export function Dialog({
         role="dialog"
         aria-modal="true"
         tabIndex={-1}
-        className={cn("relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E8E5E0] bg-white p-6 shadow-xl outline-none", className)}
+        className={cn("relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#B8C0C6] bg-white p-6 shadow-xl outline-none", className)}
       >
         <button
           type="button"
           onClick={() => onOpenChange(false)}
           aria-label="閉じる"
-          className="absolute right-4 top-4 rounded-full p-1 text-[#8B877F] hover:bg-[#F4F3F0]"
+          className="absolute right-4 top-4 rounded-full p-1 text-[#6F7981] hover:bg-[#E4E8EB]"
         >
           <Icon name="x" />
         </button>
         <div className="pr-6">
-          <h2 className="disp text-lg font-bold text-[#2E2D29]">{title}</h2>
-          {description && <div className="mt-1.5 text-sm leading-relaxed text-[#6B6862]">{description}</div>}
+          <h2 className="disp text-lg font-bold text-[#22292E]">{title}</h2>
+          {description && <div className="mt-1.5 text-sm leading-relaxed text-[#5B656D]">{description}</div>}
         </div>
         <div className="mt-4">{children}</div>
       </div>
@@ -240,7 +240,7 @@ export function ErrorNote({ children }: { children: ReactNode }) {
 }
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return <section className={cn("rounded-2xl border border-[#E8E5E0] bg-white p-5", className)}>{children}</section>;
+  return <section className={cn("rounded-2xl border border-[#B8C0C6] bg-white p-5", className)}>{children}</section>;
 }
 
 /** 法令チェックの指摘。生成と同時に通した結果をその場で見せる */
@@ -254,7 +254,7 @@ export function GuardNotes({ hits }: { hits: { text: string; reason: string; law
       </p>
       <ul className="mt-1.5 space-y-1">
         {hits.map((h, i) => (
-          <li key={i} className="text-xs leading-relaxed text-[#6B6862]">
+          <li key={i} className="text-xs leading-relaxed text-[#5B656D]">
             「{h.text}」— {h.reason}（{h.law}）。{h.suggestion}
           </li>
         ))}

@@ -86,7 +86,7 @@ function SiteResults({ kind, project, channel, metrics, review, googleConnected,
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <SectionTitle>{kind === "satellite" ? "サテライトサイト" : "自社サイトのコラム"}：記事ごとの数字（直近28日）</SectionTitle>
-          <p className="mt-1 text-xs text-[#8B877F]">Search Console（表示・クリック・順位・検索語）と GA4（閲覧数・滞在時間）を、{kind === "satellite" ? "サテライトサイトの記事一覧の URL" : "コラムのURL"}の下にある記事に絞って取り込みます</p>
+          <p className="mt-1 text-xs text-[#6F7981]">Search Console（表示・クリック・順位・検索語）と GA4（閲覧数・滞在時間）を、{kind === "satellite" ? "サテライトサイトの記事一覧の URL" : "コラムのURL"}の下にある記事に絞って取り込みます</p>
         </div>
         {googleConnected ? (
           <Btn onClick={() => run("fetch", async () => { const r = await fetchAioSiteMetricsAction(project.id, kind); return `${r.pages}ページ分を取り込みました${r.notes.length ? `（${r.notes.join(" / ")}）` : ""}`; })} disabled={busy !== null} className="shrink-0">
@@ -94,10 +94,10 @@ function SiteResults({ kind, project, channel, metrics, review, googleConnected,
             {busy === "fetch" ? "取り込み中" : "数字を取り込む"}
           </Btn>
         ) : (
-          <a href="/settings" className="inline-flex h-10 shrink-0 items-center rounded-lg border border-[#E0DBD1] px-4 text-sm text-[#2E2D29] hover:bg-[#FAF9F7]">設定で Google を連携する</a>
+          <a href="/settings" className="inline-flex h-10 shrink-0 items-center rounded-lg border border-[#B8C0C6] px-4 text-sm text-[#22292E] hover:bg-[#F7F8F9]">設定で Google を連携する</a>
         )}
       </div>
-      {channel?.analytics?.pathPrefix && <p className="mt-2 text-[11px] text-[#A5A198]">対象：{channel.analytics.pathPrefix} の下・{channel.analytics.gscSite ?? "Search Console 未検出"}・{channel.analytics.ga4Property ?? "GA4 未検出"}{last ? `・取得 ${new Date(last.createdAt).toLocaleDateString("ja-JP")}` : ""}</p>}
+      {channel?.analytics?.pathPrefix && <p className="mt-2 text-[11px] text-[#8A949B]">対象：{channel.analytics.pathPrefix} の下・{channel.analytics.gscSite ?? "Search Console 未検出"}・{channel.analytics.ga4Property ?? "GA4 未検出"}{last ? `・取得 ${new Date(last.createdAt).toLocaleDateString("ja-JP")}` : ""}</p>}
       {error && <div className="mt-3"><ErrorNote>{error}</ErrorNote></div>}
       {info && <p className="mt-3 rounded-xl bg-[#EAF3EE] px-3 py-2 text-xs text-[#2F6B4A]">{info}</p>}
 
@@ -105,7 +105,7 @@ function SiteResults({ kind, project, channel, metrics, review, googleConnected,
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[640px] text-xs">
             <thead>
-              <tr className="border-b border-[#E8E5E0] text-left text-[10px] text-[#8B877F]">
+              <tr className="border-b border-[#B8C0C6] text-left text-[10px] text-[#6F7981]">
                 <th className="py-1.5 pr-2 font-normal">記事</th>
                 <th className="px-2 text-right font-normal">表示</th>
                 <th className="px-2 text-right font-normal">クリック</th>
@@ -117,11 +117,11 @@ function SiteResults({ kind, project, channel, metrics, review, googleConnected,
             </thead>
             <tbody>
               {rows.slice(0, 40).map((m) => (
-                <tr key={m.id} className="border-b border-[#F4F3F0] align-top">
+                <tr key={m.id} className="border-b border-[#E4E8EB] align-top">
                   <td className="max-w-[280px] py-1.5 pr-2">
-                    <a href={m.url} target="_blank" rel="noreferrer" className="line-clamp-2 text-[#2E2D29] hover:underline">{m.title || m.url.replace(/^https?:\/\/[^/]+/, "")}</a>
-                    {m.articleId && mine.has(m.articleId) && <span className="ml-1 rounded-full bg-[#FBF8F3] px-1.5 text-[9px] text-[#8A5340]">ここで作成</span>}
-                    {m.queries.length > 0 && <p className="mt-0.5 truncate text-[10px] text-[#A5A198]">{m.queries.slice(0, 3).map((q) => q.query).join(" / ")}</p>}
+                    <a href={m.url} target="_blank" rel="noreferrer" className="line-clamp-2 text-[#22292E] hover:underline">{m.title || m.url.replace(/^https?:\/\/[^/]+/, "")}</a>
+                    {m.articleId && mine.has(m.articleId) && <span className="ml-1 rounded-full bg-[#F7F8F9] px-1.5 text-[9px] text-[#8A5340]">ここで作成</span>}
+                    {m.queries.length > 0 && <p className="mt-0.5 truncate text-[10px] text-[#8A949B]">{m.queries.slice(0, 3).map((q) => q.query).join(" / ")}</p>}
                   </td>
                   <td className="px-2 text-right">{m.impressions ?? "–"}</td>
                   <td className="px-2 text-right">{m.clicks ?? "–"}</td>
@@ -135,7 +135,7 @@ function SiteResults({ kind, project, channel, metrics, review, googleConnected,
           </table>
         </div>
       ) : (
-        <p className="mt-4 rounded-xl border border-dashed border-[#D8D4CC] p-5 text-center text-xs text-[#8B877F]">まだ数字がありません</p>
+        <p className="mt-4 rounded-xl border border-dashed border-[#B8C0C6] p-5 text-center text-xs text-[#6F7981]">まだ数字がありません</p>
       )}
 
       <ReviewBlock project={project} kind={kind} review={review} canRun={rows.length > 0} />
@@ -155,10 +155,10 @@ function NoteResults({ project, metrics, review, articles }: { project: AioProje
   return (
     <Card>
       <SectionTitle>note：記事ごとの数字</SectionTitle>
-      <p className="mt-1 text-xs text-[#8B877F]">note には数字を取り出す公式の仕組みが無いため、ダッシュボード（アクセス状況）の数字を入れるか、表を貼り付けます</p>
+      <p className="mt-1 text-xs text-[#6F7981]">note には数字を取り出す公式の仕組みが無いため、ダッシュボード（アクセス状況）の数字を入れるか、表を貼り付けます</p>
       <div className="mt-3 flex gap-2">
         {(["one", "paste"] as const).map((m) => (
-          <button key={m} type="button" onClick={() => setMode(m)} className={cn("rounded-full border px-3 py-1 text-xs", mode === m ? "border-[#2E2D29] bg-[#2E2D29] text-white" : "border-[#E0DBD1] text-[#6B6862]")}>
+          <button key={m} type="button" onClick={() => setMode(m)} className={cn("rounded-full border px-3 py-1 text-xs", mode === m ? "border-[#6F4F10] bg-[#6F4F10] text-white" : "border-[#B8C0C6] text-[#5B656D]")}>
             {m === "one" ? "1記事ずつ入れる" : "表を貼り付ける・CSV"}
           </button>
         ))}
@@ -193,7 +193,7 @@ function NoteResults({ project, metrics, review, articles }: { project: AioProje
         <div className="mt-3 space-y-2">
           <Textarea rows={5} value={paste} onChange={(e) => setPaste(e.target.value)} placeholder={"タイトル,ビュー,スキ,コメント\n私たちが〇〇を始めた理由,1200,35,2\n（note のアクセス状況の表をそのまま貼っても読み取ります）"} className="font-mono text-xs" />
           <div className="flex items-center justify-between gap-2">
-            <label className="text-xs text-[#6B6862] underline">
+            <label className="text-xs text-[#5B656D] underline">
               CSV ファイルを読む
               <input type="file" accept=".csv,text/csv,text/plain" className="hidden" onChange={async (e) => { const f = e.target.files?.[0]; if (f) setPaste(await f.text()); }} />
             </label>
@@ -210,7 +210,7 @@ function NoteResults({ project, metrics, review, articles }: { project: AioProje
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[480px] text-xs">
             <thead>
-              <tr className="border-b border-[#E8E5E0] text-left text-[10px] text-[#8B877F]">
+              <tr className="border-b border-[#B8C0C6] text-left text-[10px] text-[#6F7981]">
                 <th className="py-1.5 pr-2 font-normal">記事</th>
                 <th className="px-2 text-right font-normal">ビュー</th>
                 <th className="px-2 text-right font-normal">スキ</th>
@@ -221,13 +221,13 @@ function NoteResults({ project, metrics, review, articles }: { project: AioProje
             </thead>
             <tbody>
               {rows.slice(0, 40).map((m) => (
-                <tr key={m.id} className="border-b border-[#F4F3F0]">
-                  <td className="max-w-[280px] truncate py-1.5 pr-2 text-[#2E2D29]">{m.url ? <a href={m.url} target="_blank" rel="noreferrer" className="hover:underline">{m.title || m.url}</a> : m.title}</td>
+                <tr key={m.id} className="border-b border-[#E4E8EB]">
+                  <td className="max-w-[280px] truncate py-1.5 pr-2 text-[#22292E]">{m.url ? <a href={m.url} target="_blank" rel="noreferrer" className="hover:underline">{m.title || m.url}</a> : m.title}</td>
                   <td className="px-2 text-right">{m.views ?? "–"}</td>
                   <td className="px-2 text-right">{m.likes ?? "–"}</td>
                   <td className="px-2 text-right">{m.views ? `${((100 * (m.likes ?? 0)) / m.views).toFixed(1)}%` : "–"}</td>
                   <td className="px-2 text-right">{m.comments ?? "–"}</td>
-                  <td className="pl-2 text-right text-[#A5A198]">{new Date(m.createdAt).toLocaleDateString("ja-JP")}</td>
+                  <td className="pl-2 text-right text-[#8A949B]">{new Date(m.createdAt).toLocaleDateString("ja-JP")}</td>
                 </tr>
               ))}
             </tbody>
@@ -245,9 +245,9 @@ function ReviewBlock({ project, kind, review, canRun }: { project: AioProject; k
   const maker = useArticleMaker(project.id);
   const router = useRouter();
   return (
-    <div className="mt-5 border-t border-[#F0EDE8] pt-4">
+    <div className="mt-5 border-t border-[#E4E8EB] pt-4">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-[#2E2D29]">改善案</p>
+        <p className="text-sm font-semibold text-[#22292E]">改善案</p>
         <Btn variant="outline" size="sm" disabled={busy !== null || !canRun} onClick={() => run("review", () => reviewAioChannelAction(project.id, kind))}>
           {busy === "review" ? <Icon name="loader" /> : <Icon name="sparkles" className="h-3.5 w-3.5" />}
           {busy === "review" ? "考えています（1分ほど）" : review ? "数字から考え直す" : "数字から改善案を出す"}
@@ -256,11 +256,11 @@ function ReviewBlock({ project, kind, review, canRun }: { project: AioProject; k
       {error && <div className="mt-3"><ErrorNote>{error}</ErrorNote></div>}
       {review ? (
         <div className="mt-3 space-y-3">
-          <p className="rounded-xl bg-[#FBF8F3] p-3 text-sm leading-relaxed text-[#2E2D29]">{review.summary}</p>
+          <p className="rounded-xl bg-[#F7F8F9] p-3 text-sm leading-relaxed text-[#22292E]">{review.summary}</p>
           {review.working.length > 0 && (
             <div>
               <p className="text-xs font-semibold text-[#2F6B4A]">よく読まれている記事</p>
-              <ul className="mt-1 space-y-1">{review.working.map((w, i) => <li key={i} className="text-xs text-[#2E2D29]"><span className="font-semibold">{w.title}</span><span className="text-[#6B6862]">：{w.why}</span></li>)}</ul>
+              <ul className="mt-1 space-y-1">{review.working.map((w, i) => <li key={i} className="text-xs text-[#22292E]"><span className="font-semibold">{w.title}</span><span className="text-[#5B656D]">：{w.why}</span></li>)}</ul>
             </div>
           )}
           {review.fixes.length > 0 && (
@@ -268,13 +268,13 @@ function ReviewBlock({ project, kind, review, canRun }: { project: AioProject; k
               <p className="text-xs font-semibold text-[#8A5340]">直す記事</p>
               <ul className="mt-1 space-y-1.5">
                 {review.fixes.map((f, i) => (
-                  <li key={i} className="rounded-lg border border-[#F0EDE8] p-2 text-xs">
+                  <li key={i} className="rounded-lg border border-[#E4E8EB] p-2 text-xs">
                     <div className="flex items-center gap-2">
-                      <span className={cn("rounded-full px-1.5 text-[10px]", f.priority === "高" ? "bg-[#FBEDE9] text-[#A8705A]" : f.priority === "中" ? "bg-[#FBF4E4] text-[#8A6A1E]" : "bg-[#F4F3F0] text-[#6B6862]")}>{f.priority}</span>
-                      {f.url ? <a href={f.url} target="_blank" rel="noreferrer" className="font-semibold text-[#2E2D29] underline">{f.title}</a> : <span className="font-semibold text-[#2E2D29]">{f.title}</span>}
+                      <span className={cn("rounded-full px-1.5 text-[10px]", f.priority === "高" ? "bg-[#FBEDE9] text-[#A8705A]" : f.priority === "中" ? "bg-[#FBF4E4] text-[#6F4F10]" : "bg-[#E4E8EB] text-[#5B656D]")}>{f.priority}</span>
+                      {f.url ? <a href={f.url} target="_blank" rel="noreferrer" className="font-semibold text-[#22292E] underline">{f.title}</a> : <span className="font-semibold text-[#22292E]">{f.title}</span>}
                     </div>
-                    <p className="mt-1 text-[#6B6862]">{f.problem}</p>
-                    <p className="mt-0.5 text-[#2E2D29]">→ {f.action}</p>
+                    <p className="mt-1 text-[#5B656D]">{f.problem}</p>
+                    <p className="mt-0.5 text-[#22292E]">→ {f.action}</p>
                   </li>
                 ))}
               </ul>
@@ -282,13 +282,13 @@ function ReviewBlock({ project, kind, review, canRun }: { project: AioProject; k
           )}
           {review.next.length > 0 && (
             <div>
-              <p className="text-xs font-semibold text-[#2E2D29]">次に書く記事</p>
+              <p className="text-xs font-semibold text-[#22292E]">次に書く記事</p>
               <ul className="mt-1 space-y-1.5">
                 {review.next.map((n, i) => (
-                  <li key={i} className="flex items-start gap-2 rounded-lg bg-[#FAF9F7] p-2 text-xs">
+                  <li key={i} className="flex items-start gap-2 rounded-lg bg-[#F7F8F9] p-2 text-xs">
                     <div className="min-w-0 flex-1">
-                      <p className="font-semibold text-[#2E2D29]">{n.title}</p>
-                      <p className="text-[#6B6862]">{n.target ? `${n.target}・` : ""}{n.why}</p>
+                      <p className="font-semibold text-[#22292E]">{n.title}</p>
+                      <p className="text-[#5B656D]">{n.target ? `${n.target}・` : ""}{n.why}</p>
                     </div>
                     <Btn size="sm" variant="outline" disabled={maker.busy} onClick={() => maker.make(kind, { title: n.title, target: n.target }).then((id) => id && router.push(`?tab=${kind}`))}>
                       この記事を書く
@@ -301,10 +301,10 @@ function ReviewBlock({ project, kind, review, canRun }: { project: AioProject; k
               {maker.error && <div className="mt-2"><ErrorNote>{maker.error}</ErrorNote></div>}
             </div>
           )}
-          <p className="text-[11px] text-[#A5A198]">※ 数字は取得・入力した値です。改善案は見立てであり、順位や閲覧数の向上を保証するものではありません（{new Date(review.createdAt).toLocaleDateString("ja-JP")}）</p>
+          <p className="text-[11px] text-[#8A949B]">※ 数字は取得・入力した値です。改善案は見立てであり、順位や閲覧数の向上を保証するものではありません（{new Date(review.createdAt).toLocaleDateString("ja-JP")}）</p>
         </div>
       ) : (
-        <p className="mt-2 text-xs text-[#8B877F]">{canRun ? "数字から、直す記事と次に書く記事を出します" : "数字を入れると、改善案を出せます"}</p>
+        <p className="mt-2 text-xs text-[#6F7981]">{canRun ? "数字から、直す記事と次に書く記事を出します" : "数字を入れると、改善案を出せます"}</p>
       )}
     </div>
   );

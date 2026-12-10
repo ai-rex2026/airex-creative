@@ -59,7 +59,7 @@ export function MeoWorkspace({ data, storeId, children }: { data: MeoWorkspaceDa
 
 // ── ヘッダー ─────────────────────────────────
 const GBP_STATUS: Record<GbpConnectionStatus, { label: string; icon: string; className: string }> = {
-  connected: { label: "GBP連携済み", icon: "checkCircle", className: "bg-[#F4F3F0] text-[#26251F] border-[#E0DBD1]" },
+  connected: { label: "GBP連携済み", icon: "checkCircle", className: "bg-[#E4E8EB] text-[#22292E] border-[#B8C0C6]" },
   disconnected: { label: "GBP未連携", icon: "unlink", className: "bg-[#F8F1ED] text-[#8A5340] border-[#ECD9CE]" },
   unclaimed: { label: "GBP未登録", icon: "alertTriangle", className: "bg-[#F8F1ED] text-[#A8705A] border-[#ECD9CE]" },
 };
@@ -80,28 +80,28 @@ function MeoStoreHeader({ data, storeId, unrepliedCount }: { data: MeoWorkspaceD
 
   return (
     <div className="space-y-4">
-      <Link href="/stores" className="inline-flex items-center gap-1.5 text-sm text-[#57544E] transition-colors hover:text-[#2E2D29]">
+      <Link href="/stores" className="inline-flex items-center gap-1.5 text-sm text-[#5B656D] transition-colors hover:text-[#22292E]">
         <Icon name="arrowLeft" />
         店舗一覧に戻る
       </Link>
 
-      <div className="rounded-2xl border border-[#E8E5E0] bg-white p-5 shadow-sm">
+      <div className="rounded-2xl border border-[#B8C0C6] bg-white p-5 shadow-sm">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="disp truncate text-xl font-bold text-[#2E2D29]">{store.name}</h1>
+              <h1 className="disp truncate text-xl font-bold text-[#22292E]">{store.name}</h1>
               <GbpStatusBadge status={store.gbpStatus} />
             </div>
             {store.address && (
-              <p className="flex items-center gap-1.5 text-sm text-[#6B6862]">
-                <Icon name="mapPin" className="h-4 w-4 shrink-0 text-[#A5A198]" />
+              <p className="flex items-center gap-1.5 text-sm text-[#5B656D]">
+                <Icon name="mapPin" className="h-4 w-4 shrink-0 text-[#8A949B]" />
                 <span className="truncate">{store.address}</span>
               </p>
             )}
-            {store.category && <p className="text-xs text-[#8B877F]">カテゴリ: {store.category}</p>}
+            {store.category && <p className="text-xs text-[#6F7981]">カテゴリ: {store.category}</p>}
 
             {/* どの店舗を記録しているかを常に見せる。チェーン店では機械が別の支店を拾っていることがある */}
-            <p className="flex flex-wrap items-center gap-2 text-xs text-[#8B877F]">
+            <p className="flex flex-wrap items-center gap-2 text-xs text-[#6F7981]">
               <span>
                 対象店舗:{" "}
                 {data.ownPlaceIdSource === "auto" ? <span className="text-[#8A5340]">自動で特定されました</span> : "選択済み"}
@@ -109,7 +109,7 @@ function MeoStoreHeader({ data, storeId, unrepliedCount }: { data: MeoWorkspaceD
               <button
                 type="button"
                 onClick={() => setDialogOpen(true)}
-                className="font-semibold text-[#2E2D29] underline underline-offset-2 transition-colors hover:text-[#8A5340]"
+                className="font-semibold text-[#22292E] underline underline-offset-2 transition-colors hover:text-[#8A5340]"
               >
                 変更する
               </button>
@@ -119,27 +119,27 @@ function MeoStoreHeader({ data, storeId, unrepliedCount }: { data: MeoWorkspaceD
           <div className="flex shrink-0 items-center gap-5">
             {store.meoScore != null && (
               <div className="text-right">
-                <p className="text-xs font-semibold tracking-wide text-[#8B877F]">MEOスコア</p>
-                <p className="disp text-2xl font-black text-[#2E2D29]">
+                <p className="text-xs font-semibold tracking-wide text-[#6F7981]">MEOスコア</p>
+                <p className="disp text-2xl font-black text-[#22292E]">
                   {store.meoScore}
-                  <span className="ml-0.5 text-xs font-normal text-[#A5A198]">/100</span>
+                  <span className="ml-0.5 text-xs font-normal text-[#8A949B]">/100</span>
                 </p>
               </div>
             )}
             {store.rating != null && (
               <div className="text-right">
-                <p className="text-xs font-semibold tracking-wide text-[#8B877F]">クチコミ</p>
-                <p className="disp flex items-center justify-end gap-1 text-2xl font-black text-[#2E2D29]">
+                <p className="text-xs font-semibold tracking-wide text-[#6F7981]">クチコミ</p>
+                <p className="disp flex items-center justify-end gap-1 text-2xl font-black text-[#22292E]">
                   <Icon name="star" filled className="h-4 w-4 text-[#B98A5E]" />
                   {store.rating.toFixed(1)}
-                  <span className="text-xs font-normal text-[#A5A198]">/ {store.reviewCount?.toLocaleString() ?? 0}件</span>
+                  <span className="text-xs font-normal text-[#8A949B]">/ {store.reviewCount?.toLocaleString() ?? 0}件</span>
                 </p>
               </div>
             )}
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[#F0EEEA] pt-3 text-xs text-[#8B877F]">
+        <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[#E4E8EB] pt-3 text-xs text-[#6F7981]">
           {unrepliedCount > 0 && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F8F1ED] px-2.5 py-1 font-semibold text-[#A8705A]">
               <Icon name="alert" className="h-3.5 w-3.5" />
@@ -195,7 +195,7 @@ function MeoTabNav({ storeId, badges }: { storeId: string; badges: Partial<Recor
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "-mb-0.5 flex items-center gap-2 whitespace-nowrap border-b-2 px-3.5 py-3 text-sm font-medium transition-colors",
-                  active ? "border-[#C9A84C] text-[#2E2D29]" : "border-transparent text-[#6B6862] hover:border-[#E8C97A] hover:text-[#2E2D29]"
+                  active ? "border-[#9A7119] text-[#22292E]" : "border-transparent text-[#5B656D] hover:border-[#E8C97A] hover:text-[#22292E]"
                 )}
               >
                 <Icon name={TAB_ICON[tab.key]} />
@@ -216,18 +216,18 @@ function MeoTabNav({ storeId, badges }: { storeId: string; badges: Partial<Recor
 function MeoStoreRequired({ storeId, storeName, candidates }: { storeId: string; storeName: string; candidates: StoreCandidate[] }) {
   return (
     <div className="mx-auto max-w-6xl space-y-5">
-      <Link href="/stores" className="inline-flex items-center gap-1.5 text-sm text-[#57544E] transition-colors hover:text-[#2E2D29]">
+      <Link href="/stores" className="inline-flex items-center gap-1.5 text-sm text-[#5B656D] transition-colors hover:text-[#22292E]">
         <Icon name="arrowLeft" />
         店舗一覧に戻る
       </Link>
-      <div className="mx-auto w-full max-w-xl rounded-2xl border border-[#E8E5E0] bg-white p-6 shadow-sm">
+      <div className="mx-auto w-full max-w-xl rounded-2xl border border-[#B8C0C6] bg-white p-6 shadow-sm">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F3F0]">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E4E8EB]">
             <Icon name="mapPin" className="h-5 w-5 text-[#8A5340]" />
           </div>
           <div className="min-w-0">
-            <h1 className="disp text-lg font-bold text-[#2E2D29]">対象の店舗を選んでください</h1>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#6B6862]">
+            <h1 className="disp text-lg font-bold text-[#22292E]">対象の店舗を選んでください</h1>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#5B656D]">
               {candidates.length > 0
                 ? `${storeName} には複数の店舗が見つかりました。`
                 : `${storeName} の店舗をGoogleマップ上で特定できませんでした。`}
@@ -238,7 +238,7 @@ function MeoStoreRequired({ storeId, storeName, candidates }: { storeId: string;
         <div className="mt-5">
           <StoreSelectPanel storeId={storeId} initialCandidates={candidates} />
         </div>
-        <p className="mt-4 text-xs leading-relaxed text-[#A5A198]">
+        <p className="mt-4 text-xs leading-relaxed text-[#8A949B]">
           選んだ後に変更することもできます。系列の別店舗に切り替えると、集計の対象も切り替わります。
         </p>
       </div>
@@ -324,13 +324,13 @@ function StoreSelectPanel({
 
       <div className="max-h-72 space-y-2 overflow-y-auto">
         {isSearching && (
-          <div className="flex items-center justify-center gap-2 py-8 text-sm text-[#8B877F]">
+          <div className="flex items-center justify-center gap-2 py-8 text-sm text-[#6F7981]">
             <Icon name="loader" />
             店舗を探しています...
           </div>
         )}
         {!isSearching && candidates.length === 0 && (
-          <p className="py-8 text-center text-sm text-[#8B877F]">候補が見つかりませんでした。店舗名や住所を入れて探してみてください。</p>
+          <p className="py-8 text-center text-sm text-[#6F7981]">候補が見つかりませんでした。店舗名や住所を入れて探してみてください。</p>
         )}
         {!isSearching &&
           candidates.map((c) => {
@@ -344,17 +344,17 @@ function StoreSelectPanel({
                 disabled={savingPlaceId !== null}
                 className={cn(
                   "flex w-full items-start gap-3 rounded-xl border p-3 text-left transition-colors disabled:opacity-60",
-                  isCurrent ? "border-[#2E2D29] bg-[#F4F3F0]" : "border-[#E8E5E0] bg-white hover:border-[#D8D4CC]"
+                  isCurrent ? "border-[#6F4F10] bg-[#E4E8EB]" : "border-[#B8C0C6] bg-white hover:border-[#B8C0C6]"
                 )}
               >
-                <Icon name="mapPin" className="mt-0.5 h-4 w-4 shrink-0 text-[#A5A198]" />
+                <Icon name="mapPin" className="mt-0.5 h-4 w-4 shrink-0 text-[#8A949B]" />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-[#2E2D29]">{c.name || "（名称なし）"}</span>
-                  {c.address && <span className="mt-0.5 block text-xs text-[#8B877F]">{c.address}</span>}
+                  <span className="block text-sm font-semibold text-[#22292E]">{c.name || "（名称なし）"}</span>
+                  {c.address && <span className="mt-0.5 block text-xs text-[#6F7981]">{c.address}</span>}
                 </span>
-                {isSaving && <Icon name="loader" className="h-4 w-4 shrink-0 text-[#8B877F]" />}
+                {isSaving && <Icon name="loader" className="h-4 w-4 shrink-0 text-[#6F7981]" />}
                 {!isSaving && isCurrent && (
-                  <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-[#2E2D29]">
+                  <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-[#22292E]">
                     <Icon name="check" className="h-3.5 w-3.5" />
                     選択中
                   </span>
@@ -372,12 +372,12 @@ export function MeoPageHeader({ icon, title, description, action }: { icon: stri
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#2E2D29] text-white">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6F4F10] text-white">
           <Icon name={icon} />
         </div>
         <div>
-          <h2 className="disp text-lg font-bold text-[#2E2D29]">{title}</h2>
-          {description && <p className="mt-0.5 text-sm text-[#8B877F]">{description}</p>}
+          <h2 className="disp text-lg font-bold text-[#22292E]">{title}</h2>
+          {description && <p className="mt-0.5 text-sm text-[#6F7981]">{description}</p>}
         </div>
       </div>
       {action && <div className="shrink-0">{action}</div>}
@@ -386,5 +386,5 @@ export function MeoPageHeader({ icon, title, description, action }: { icon: stri
 }
 
 export function SectionTitle({ children }: { children: ReactNode }) {
-  return <h3 className="disp text-sm font-bold text-[#2E2D29]">{children}</h3>;
+  return <h3 className="disp text-sm font-bold text-[#22292E]">{children}</h3>;
 }

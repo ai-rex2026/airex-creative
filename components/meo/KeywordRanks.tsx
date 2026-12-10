@@ -107,10 +107,10 @@ export function KeywordRanks({ storeId, data }: { storeId: string; data: MeoKeyw
           </div>
           {candidates.length > 0 && (
             <div className="mt-3">
-              <p className="text-xs text-[#8B877F]">AIの候補（押すと追加）</p>
+              <p className="text-xs text-[#6F7981]">AIの候補（押すと追加）</p>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {candidates.map((c) => (
-                  <button key={c} type="button" onClick={() => add(c)} disabled={adding} className="rounded-full border border-[#E0DBD1] bg-white px-3 py-1 text-xs text-[#2E2D29] hover:bg-[#FAF9F7]">
+                  <button key={c} type="button" onClick={() => add(c)} disabled={adding} className="rounded-full border border-[#B8C0C6] bg-white px-3 py-1 text-xs text-[#22292E] hover:bg-[#F7F8F9]">
                     ＋ {c}
                   </button>
                 ))}
@@ -120,9 +120,9 @@ export function KeywordRanks({ storeId, data }: { storeId: string; data: MeoKeyw
           {data.keywords.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {data.keywords.map((k) => (
-                <span key={k.id} className="inline-flex items-center gap-1 rounded-full bg-[#F4F3F0] px-3 py-1 text-xs text-[#2E2D29]">
+                <span key={k.id} className="inline-flex items-center gap-1 rounded-full bg-[#E4E8EB] px-3 py-1 text-xs text-[#22292E]">
                   {k.keyword}
-                  <button type="button" aria-label="削除" className="text-[#A5A198] hover:text-[#A8705A]" onClick={() => removeKeywordAction(storeId, k.id).then(() => router.refresh())}>
+                  <button type="button" aria-label="削除" className="text-[#8A949B] hover:text-[#A8705A]" onClick={() => removeKeywordAction(storeId, k.id).then(() => router.refresh())}>
                     ×
                   </button>
                 </span>
@@ -140,7 +140,7 @@ export function KeywordRanks({ storeId, data }: { storeId: string; data: MeoKeyw
           {measuring ? <Icon name="loader" /> : <Icon name="refresh" />}
           {measuring ? "測定中" : data.measuredToday ? "今日の分は測定済み" : "今すぐ全キーワードを測る"}
         </Btn>
-        <span className="text-xs text-[#8B877F]">毎月1日に自動で測ります。手動は1日1回まで（1キーワードにつき Google の検索1回分の費用）</span>
+        <span className="text-xs text-[#6F7981]">毎月1日に自動で測ります。手動は1日1回まで（1キーワードにつき Google の検索1回分の費用）</span>
       </div>
       {notice && <p className="text-sm text-[#2F6B4A]">{notice}</p>}
       {error && <ErrorNote>{error}</ErrorNote>}
@@ -149,12 +149,12 @@ export function KeywordRanks({ storeId, data }: { storeId: string; data: MeoKeyw
       <Card>
         <SectionTitle>順位の推移</SectionTitle>
         {data.keywords.length === 0 ? (
-          <p className="mt-3 text-sm text-[#8B877F]">キーワードを登録すると、ここに順位が並びます</p>
+          <p className="mt-3 text-sm text-[#6F7981]">キーワードを登録すると、ここに順位が並びます</p>
         ) : (
           <div className="mt-3 overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-xs text-[#8B877F]">
+                <tr className="text-left text-xs text-[#6F7981]">
                   <th className="py-2 pr-3 font-medium">キーワード</th>
                   <th className="py-2 pr-3 font-medium">今の順位</th>
                   <th className="py-2 pr-3 font-medium">前回</th>
@@ -171,15 +171,15 @@ export function KeywordRanks({ storeId, data }: { storeId: string; data: MeoKeyw
                   const delta = latest?.rank != null && prev?.rank != null ? prev.rank - latest.rank : null;
                   const isSel = selectedKw?.id === k.id;
                   return (
-                    <tr key={k.id} onClick={() => setSelected(k.id)} className={cn("cursor-pointer border-t border-[#F0EDE8]", isSel && "bg-[#FAF9F7]")}>
-                      <td className="py-2.5 pr-3 font-medium text-[#2E2D29]">{k.keyword}</td>
+                    <tr key={k.id} onClick={() => setSelected(k.id)} className={cn("cursor-pointer border-t border-[#E4E8EB]", isSel && "bg-[#F7F8F9]")}>
+                      <td className="py-2.5 pr-3 font-medium text-[#22292E]">{k.keyword}</td>
                       <td className="py-2.5 pr-3"><RankBadge rank={latest ? latest.rank : undefined} /></td>
-                      <td className="py-2.5 pr-3 text-[#6B6862]">{prev ? (prev.rank ?? "圏外") : "–"}</td>
+                      <td className="py-2.5 pr-3 text-[#5B656D]">{prev ? (prev.rank ?? "圏外") : "–"}</td>
                       <td className="py-2.5 pr-3">
-                        {delta == null ? <span className="text-[#A5A198]">–</span> : delta > 0 ? <span className="text-[#2F6B4A]">▲ {delta}</span> : delta < 0 ? <span className="text-[#A8705A]">▼ {-delta}</span> : <span className="text-[#A5A198]">→</span>}
+                        {delta == null ? <span className="text-[#8A949B]">–</span> : delta > 0 ? <span className="text-[#2F6B4A]">▲ {delta}</span> : delta < 0 ? <span className="text-[#A8705A]">▼ {-delta}</span> : <span className="text-[#8A949B]">→</span>}
                       </td>
                       <td className="py-2.5 pr-3"><Sparkline hist={hist} /></td>
-                      <td className="py-2.5 pr-3 text-xs text-[#8B877F]">{latest ? latest.measuredOn : "未測定"}</td>
+                      <td className="py-2.5 pr-3 text-xs text-[#6F7981]">{latest ? latest.measuredOn : "未測定"}</td>
                     </tr>
                   );
                 })}
@@ -194,7 +194,7 @@ export function KeywordRanks({ storeId, data }: { storeId: string; data: MeoKeyw
         <Card>
           <SectionTitle>「{selectedKw.keyword}」の上位 {selectedLatest.top.length} 店（{selectedLatest.measuredOn} 測定）</SectionTitle>
           <GapTable top={selectedLatest.top} ownPlaceId={ws.ownPlaceId} own={{ rating: ws.store.rating, reviewCount: ws.store.reviewCount, photoCount: ws.photos.ownCount }} />
-          <p className="mt-3 text-[11px] leading-relaxed text-[#A5A198]">※ Google の Places API（テキスト検索）で、設定した起点から半径{Math.round((selectedLatest.origin?.radiusMeters ?? DEFAULT_RADIUS_M) / 1000)}km に寄せて検索した並びです。地図アプリの表示と完全には一致しませんが、同じ条件で測るので推移は追えます。上位{RANK_LIMIT}件に無い場合は「圏外」です。</p>
+          <p className="mt-3 text-[11px] leading-relaxed text-[#8A949B]">※ Google の Places API（テキスト検索）で、設定した起点から半径{Math.round((selectedLatest.origin?.radiusMeters ?? DEFAULT_RADIUS_M) / 1000)}km に寄せて検索した並びです。地図アプリの表示と完全には一致しませんが、同じ条件で測るので推移は追えます。上位{RANK_LIMIT}件に無い場合は「圏外」です。</p>
         </Card>
       )}
     </div>
@@ -202,25 +202,25 @@ export function KeywordRanks({ storeId, data }: { storeId: string; data: MeoKeyw
 }
 
 function RankBadge({ rank }: { rank: number | null | undefined }) {
-  if (rank === undefined) return <span className="text-xs text-[#A5A198]">未測定</span>;
-  if (rank === null) return <span className="rounded-full bg-[#F4F3F0] px-2.5 py-0.5 text-xs text-[#8B877F]">圏外</span>;
-  const cls = rank <= 3 ? "bg-[#EAF3EE] text-[#2F6B4A]" : rank <= 10 ? "bg-[#FBF4E4] text-[#8A6A1E]" : "bg-[#F4F3F0] text-[#6B6862]";
+  if (rank === undefined) return <span className="text-xs text-[#8A949B]">未測定</span>;
+  if (rank === null) return <span className="rounded-full bg-[#E4E8EB] px-2.5 py-0.5 text-xs text-[#6F7981]">圏外</span>;
+  const cls = rank <= 3 ? "bg-[#EAF3EE] text-[#2F6B4A]" : rank <= 10 ? "bg-[#FBF4E4] text-[#6F4F10]" : "bg-[#E4E8EB] text-[#5B656D]";
   return <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-bold", cls)}>{rank}位</span>;
 }
 
 /** 小さな折れ線。上ほど良い順位（1位が上）。圏外は一番下に置く */
 function Sparkline({ hist }: { hist: MeoKeywordRank[] }) {
   const pts = hist.slice(-12);
-  if (pts.length < 2) return <span className="text-xs text-[#A5A198]">–</span>;
+  if (pts.length < 2) return <span className="text-xs text-[#8A949B]">–</span>;
   const w = 120;
   const h = 28;
   const y = (r: number | null) => (r == null ? h - 2 : 2 + ((Math.min(r, RANK_LIMIT) - 1) / (RANK_LIMIT - 1)) * (h - 4));
   const d = pts.map((p, i) => `${i === 0 ? "M" : "L"}${(i / (pts.length - 1)) * (w - 4) + 2},${y(p.rank).toFixed(1)}`).join(" ");
   return (
     <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden>
-      <path d={d} fill="none" stroke="#2E2D29" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d={d} fill="none" stroke="#6F4F10" strokeWidth="1.5" strokeLinejoin="round" />
       {pts.map((p, i) => (
-        <circle key={i} cx={(i / (pts.length - 1)) * (w - 4) + 2} cy={y(p.rank)} r="2" fill={p.rank == null ? "#C7C3BA" : "#C9A84C"} />
+        <circle key={i} cx={(i / (pts.length - 1)) * (w - 4) + 2} cy={y(p.rank)} r="2" fill={p.rank == null ? "#C7C3BA" : "#9A7119"} />
       ))}
     </svg>
   );
@@ -243,7 +243,7 @@ function GapTable({ top, ownPlaceId, own }: { top: MeoKeywordRank["top"]; ownPla
       <div className="mt-3 overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-xs text-[#8B877F]">
+            <tr className="text-left text-xs text-[#6F7981]">
               <th className="py-1.5 pr-3 font-medium">#</th>
               <th className="py-1.5 pr-3 font-medium">店名</th>
               <th className="py-1.5 pr-3 font-medium">評価</th>
@@ -255,9 +255,9 @@ function GapTable({ top, ownPlaceId, own }: { top: MeoKeywordRank["top"]; ownPla
             {top.map((p, i) => {
               const mine = p.placeId === ownPlaceId;
               return (
-                <tr key={p.placeId} className={cn("border-t border-[#F0EDE8]", mine && "bg-[#EAF3EE] font-semibold")}>
-                  <td className="py-1.5 pr-3 text-[#8B877F]">{i + 1}</td>
-                  <td className="py-1.5 pr-3 text-[#2E2D29]">{p.name}{mine && <span className="ml-2 rounded-full bg-[#2F6B4A] px-2 py-0.5 text-[10px] text-white">自店</span>}</td>
+                <tr key={p.placeId} className={cn("border-t border-[#E4E8EB]", mine && "bg-[#EAF3EE] font-semibold")}>
+                  <td className="py-1.5 pr-3 text-[#6F7981]">{i + 1}</td>
+                  <td className="py-1.5 pr-3 text-[#22292E]">{p.name}{mine && <span className="ml-2 rounded-full bg-[#2F6B4A] px-2 py-0.5 text-[10px] text-white">自店</span>}</td>
                   <td className="py-1.5 pr-3">{p.rating ?? "–"}</td>
                   <td className="py-1.5 pr-3">{p.reviewCount ?? "–"}</td>
                   <td className="py-1.5 pr-3">{p.photoCount ?? "–"}</td>
@@ -274,9 +274,9 @@ function GapTable({ top, ownPlaceId, own }: { top: MeoKeywordRank["top"]; ownPla
 function GapTile({ label, own, bench, fmt }: { label: string; own: number | null; bench: number | null; fmt: (v: number) => string }) {
   const diff = own != null && bench != null ? own - bench : null;
   return (
-    <div className="rounded-xl bg-[#FAF9F7] p-3">
-      <p className="text-[11px] text-[#8B877F]">{label}</p>
-      <p className="mt-0.5 text-sm text-[#2E2D29]">
+    <div className="rounded-xl bg-[#F7F8F9] p-3">
+      <p className="text-[11px] text-[#6F7981]">{label}</p>
+      <p className="mt-0.5 text-sm text-[#22292E]">
         自店 <b>{own != null ? fmt(own) : "–"}</b> ／ 上位 <b>{bench != null ? fmt(bench) : "–"}</b>
       </p>
       {diff != null && (
@@ -311,10 +311,10 @@ function OriginCard({ storeId, origin, storeOrigin }: { storeId: string; origin:
   return (
     <Card>
       <SectionTitle>測る起点</SectionTitle>
-      <p className="mt-1 text-xs leading-relaxed text-[#8B877F]">Googleマップの並びは「どこから検索したか」で変わります。手元の端末の位置ではなく、ここで決めた地点から毎回同じ条件で測ります</p>
+      <p className="mt-1 text-xs leading-relaxed text-[#6F7981]">Googleマップの並びは「どこから検索したか」で変わります。手元の端末の位置ではなく、ここで決めた地点から毎回同じ条件で測ります</p>
       {!custom ? (
         <div className="mt-3 space-y-2">
-          <p className="text-sm text-[#2E2D29]">
+          <p className="text-sm text-[#22292E]">
             {storeOrigin ? <>店舗の位置から半径 {DEFAULT_RADIUS_M / 1000}km</> : <span className="text-[#A8705A]">店舗の位置が取れていません。起点を手で設定してください</span>}
           </p>
           <Btn variant="outline" size="sm" onClick={() => setCustom(true)}>起点を変える</Btn>
@@ -339,7 +339,7 @@ function OriginCard({ storeId, origin, storeOrigin }: { storeId: string; origin:
             <Label htmlFor="org-r">半径（m）</Label>
             <Input id="org-r" className="mt-1" type="number" min={500} max={50000} step={500} value={f.radiusMeters} onChange={(e) => setF({ ...f, radiusMeters: Number(e.target.value) })} />
           </div>
-          <p className="text-[11px] text-[#A5A198]">緯度経度は Googleマップで地点を右クリックするとコピーできます</p>
+          <p className="text-[11px] text-[#8A949B]">緯度経度は Googleマップで地点を右クリックするとコピーできます</p>
           {err && <ErrorNote>{err}</ErrorNote>}
           <div className="flex justify-between gap-2">
             <Btn variant="ghost" size="sm" onClick={() => save(true)} disabled={saving}>店舗の位置に戻す</Btn>

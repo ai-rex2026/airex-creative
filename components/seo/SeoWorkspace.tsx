@@ -34,10 +34,10 @@ export function SeoWorkspace({ project, tab, children }: { project: AioProject; 
             <Btn variant="outline" size="sm" onClick={() => setEditing(true)}>
               対象の設定
             </Btn>
-            <Link href={`/aio/${project.id}`} className="inline-flex h-8 items-center rounded-lg px-3 text-xs text-[#6B6862] hover:bg-[#F4F3F0]">
+            <Link href={`/aio/${project.id}`} className="inline-flex h-8 items-center rounded-lg px-3 text-xs text-[#5B656D] hover:bg-[#E4E8EB]">
               AIOへ
             </Link>
-            <Link href="/seo" className="inline-flex h-8 items-center rounded-lg px-3 text-xs text-[#6B6862] hover:bg-[#F4F3F0]">
+            <Link href="/seo" className="inline-flex h-8 items-center rounded-lg px-3 text-xs text-[#5B656D] hover:bg-[#E4E8EB]">
               一覧へ
             </Link>
           </div>
@@ -48,16 +48,16 @@ export function SeoWorkspace({ project, tab, children }: { project: AioProject; 
           <AioProjectForm mode="edit" project={project} onSaved={() => setEditing(false)} />
         </Dialog>
       )}
-      <nav className="flex gap-1 overflow-x-auto border-b border-[#E8E5E0]">
+      <nav className="flex gap-1 overflow-x-auto border-b border-[#B8C0C6]">
         {SEO_TABS.map((t) => (
           <Link
             key={t.key}
             href={`/seo/${project.id}?tab=${t.key}`}
             scroll={false}
-            className={cn("shrink-0 border-b-2 px-3 pb-2 pt-1 text-sm", tab === t.key ? "border-[#2E2D29] font-semibold text-[#2E2D29]" : "border-transparent text-[#8B877F] hover:text-[#2E2D29]")}
+            className={cn("shrink-0 border-b-2 px-3 pb-2 pt-1 text-sm", tab === t.key ? "border-[#6F4F10] font-semibold text-[#22292E]" : "border-transparent text-[#6F7981] hover:text-[#22292E]")}
           >
             {t.label}
-            <span className="ml-1.5 hidden text-[10px] font-normal text-[#A5A198] lg:inline">{t.hint}</span>
+            <span className="ml-1.5 hidden text-[10px] font-normal text-[#8A949B] lg:inline">{t.hint}</span>
           </Link>
         ))}
       </nav>

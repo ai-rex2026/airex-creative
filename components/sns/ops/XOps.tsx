@@ -54,9 +54,9 @@ export function XOps({
   return (
     <div className="space-y-5">
       {setup && tab !== "settings" && (
-        <div className="flex items-center gap-3 rounded-2xl border border-[#E0D6C8] bg-[#FBF8F3] px-4 py-3 text-sm">
+        <div className="flex items-center gap-3 rounded-2xl border border-[#E0D6C8] bg-[#F7F8F9] px-4 py-3 text-sm">
           <Icon name="alert" className="h-5 w-5 shrink-0 text-[#8A5340]" />
-          <p className="flex-1 text-[#2E2D29]">
+          <p className="flex-1 text-[#22292E]">
             {!connected ? "X のアカウントを連携してください。" : !brandReady ? "アカウントの持ち主（事業内容）が未設定です。" : "参考にする「伸びているアカウント」を登録してください。"}
           </p>
           {!brandReady && connected ? (
@@ -66,13 +66,13 @@ export function XOps({
           )}
         </div>
       )}
-      <nav className="flex gap-1 overflow-x-auto border-b border-[#E8E5E0]">
+      <nav className="flex gap-1 overflow-x-auto border-b border-[#B8C0C6]">
         {TABS.map((t) => {
           const n = t.key === "posts" ? posts.filter((p) => p.kind === "post" && p.status === "draft").length : t.key === "engage" ? posts.filter((p) => ["reply", "quote", "repost"].includes(p.kind) && p.status === "draft").length : t.key === "dm" ? posts.filter((p) => p.kind === "dm" && p.status === "draft").length : 0;
           return (
-            <button key={t.key} type="button" onClick={() => setTab(t.key)} className={cn("shrink-0 border-b-2 px-3 pb-2 pt-1 text-sm", tab === t.key ? "border-[#2E2D29] font-semibold text-[#2E2D29]" : "border-transparent text-[#8B877F] hover:text-[#2E2D29]")}>
+            <button key={t.key} type="button" onClick={() => setTab(t.key)} className={cn("shrink-0 border-b-2 px-3 pb-2 pt-1 text-sm", tab === t.key ? "border-[#6F4F10] font-semibold text-[#22292E]" : "border-transparent text-[#6F7981] hover:text-[#22292E]")}>
               {t.label}
-              {n > 0 && <span className="ml-1 rounded-full bg-[#C9A84C] px-1.5 text-[10px] font-semibold text-[#2E2D29]">{n}</span>}
+              {n > 0 && <span className="ml-1 rounded-full bg-[#9A7119] px-1.5 text-[10px] font-semibold text-[#22292E]">{n}</span>}
             </button>
           );
         })}
@@ -151,16 +151,16 @@ export function ApprovalList({ items, empty }: { items: OpsPost[]; empty: string
   return (
     <div className="space-y-3">
       {drafts.length > 0 && (
-        <div className="sticky top-2 z-10 flex flex-wrap items-center gap-2 rounded-2xl border border-[#E8E5E0] bg-white/95 px-3 py-2 shadow-sm backdrop-blur">
-          <label className="flex items-center gap-1.5 text-xs text-[#2E2D29]">
-            <input type="checkbox" className="h-4 w-4 accent-[#2E2D29]" checked={sel.size > 0 && sel.size === selectable.length} onChange={(e) => setSel(e.target.checked ? new Set(selectable.map((p) => p.id)) : new Set())} />
+        <div className="sticky top-2 z-10 flex flex-wrap items-center gap-2 rounded-2xl border border-[#B8C0C6] bg-white/95 px-3 py-2 shadow-sm backdrop-blur">
+          <label className="flex items-center gap-1.5 text-xs text-[#22292E]">
+            <input type="checkbox" className="h-4 w-4 accent-[#6F4F10]" checked={sel.size > 0 && sel.size === selectable.length} onChange={(e) => setSel(e.target.checked ? new Set(selectable.map((p) => p.id)) : new Set())} />
             すべて選ぶ（{sel.size}/{drafts.length}）
           </label>
           <div className="ml-auto flex flex-wrap items-center gap-2">
             <Btn variant="ghost" size="sm" disabled={!sel.size || busy !== null} onClick={async () => { setBusy("skip"); await skipOpsPostsAction([...sel]); setSel(new Set()); setBusy(null); router.refresh(); }}>
               見送る
             </Btn>
-            <input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} className="h-8 rounded-lg border border-[#E0DBD1] px-2 text-xs" aria-label="予約の日時" />
+            <input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} className="h-8 rounded-lg border border-[#B8C0C6] px-2 text-xs" aria-label="予約の日時" />
             <Btn variant="outline" size="sm" disabled={!sel.size || busy !== null} onClick={() => approve(false)}>
               {busy === "later" ? <Icon name="loader" /> : <Icon name="calendar" className="h-3.5 w-3.5" />}
               {when ? "承認して予約" : "承認して自動で送る"}
@@ -174,8 +174,8 @@ export function ApprovalList({ items, empty }: { items: OpsPost[]; empty: string
       )}
       {error && <ErrorNote>{error}</ErrorNote>}
       {results.length > 0 && (
-        <div className="rounded-2xl border border-[#E8E5E0] bg-[#FAF9F7] p-3 text-xs">
-          <p className="font-semibold text-[#2E2D29]">
+        <div className="rounded-2xl border border-[#B8C0C6] bg-[#F7F8F9] p-3 text-xs">
+          <p className="font-semibold text-[#22292E]">
             送信 {results.filter((r) => r.result === "published").length}件・予約 {results.filter((r) => r.result === "scheduled").length}件・X の画面から送る {needsHuman.length}件・失敗 {results.filter((r) => r.result === "error").length}件
           </p>
           {results.filter((r) => r.result === "error").map((r) => (
@@ -183,8 +183,8 @@ export function ApprovalList({ items, empty }: { items: OpsPost[]; empty: string
           ))}
           {needsHuman.map((r) => (
             <div key={r.id} className="mt-2 flex flex-wrap items-center gap-2">
-              <span className="text-[#6B6862]">X の規約で API から送れない相手です。本文入りの X の画面を開いて「ポスト」を押してください →</span>
-              <a href={r.intentUrl} target="_blank" rel="noreferrer" className="inline-flex h-7 items-center gap-1 rounded-lg bg-[#2E2D29] px-2.5 text-white">
+              <span className="text-[#5B656D]">X の規約で API から送れない相手です。本文入りの X の画面を開いて「ポスト」を押してください →</span>
+              <a href={r.intentUrl} target="_blank" rel="noreferrer" className="inline-flex h-7 items-center gap-1 rounded-lg bg-[#6F4F10] px-2.5 text-white">
                 X で開く <Icon name="external" className="h-3 w-3" />
               </a>
               <button type="button" className="text-[#3E5C76] underline" onClick={async () => { await markHumanSentAction(r.id); setResults(results.filter((x) => x.id !== r.id)); router.refresh(); }}>
@@ -194,7 +194,7 @@ export function ApprovalList({ items, empty }: { items: OpsPost[]; empty: string
           ))}
         </div>
       )}
-      {drafts.length === 0 && waiting.length === 0 && done.length === 0 && <div className="rounded-2xl border border-dashed border-[#D8D4CC] p-8 text-center text-sm text-[#8B877F]">{empty}</div>}
+      {drafts.length === 0 && waiting.length === 0 && done.length === 0 && <div className="rounded-2xl border border-dashed border-[#B8C0C6] p-8 text-center text-sm text-[#6F7981]">{empty}</div>}
       {drafts.map((p) => (
         <OpsPostCard key={p.id} post={p} selected={sel.has(p.id)} onSelect={(v) => { const n = new Set(sel); if (v) n.add(p.id); else n.delete(p.id); setSel(n); }} />
       ))}
@@ -220,7 +220,7 @@ function PostsTab({ posts, hasReport }: { posts: OpsPost[]; hasReport: boolean }
     <div className="space-y-5">
       <Card>
         <SectionTitle>投稿案を作る（型・画像・スレッドつき）</SectionTitle>
-        <p className="mt-1 text-xs text-[#8B877F]">伸びている型と自分の投稿の結果から、案を作ります。画像（文字は入れません）と、続きをリプライに書くスレッドも作ります。{hasReport ? "" : "先に「伸びている型・結果」で型を分析しておくと、精度が上がります。"}</p>
+        <p className="mt-1 text-xs text-[#6F7981]">伸びている型と自分の投稿の結果から、案を作ります。画像（文字は入れません）と、続きをリプライに書くスレッドも作ります。{hasReport ? "" : "先に「伸びている型・結果」で型を分析しておくと、精度が上がります。"}</p>
         <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end">
           <div className="flex-1">
             <Label>テーマ（任意）</Label>
@@ -250,7 +250,7 @@ function EngageTab({ posts }: { posts: OpsPost[] }) {
     <div className="space-y-5">
       <Card>
         <SectionTitle>他の投稿へのリプライ・引用・リポスト</SectionTitle>
-        <p className="mt-1 text-xs leading-relaxed text-[#8B877F]">
+        <p className="mt-1 text-xs leading-relaxed text-[#6F7981]">
           集めた話題の投稿・伸びているアカウントの投稿から、反応すると良いものと反応の仕方を AI が勧めます。選んでまとめて承認できます。
           X の規約（2026年2月〜）で、他の人へのリプライ・引用を API で送れるのは、相手がこちらをメンション・引用したときだけです。それ以外は承認すると本文入りの X の画面を開くので、そこで「ポスト」を押してください。リポストは API で送ります。
         </p>
@@ -283,8 +283,8 @@ function DmTab({ posts, inbox, canDm }: { posts: OpsPost[]; inbox: InboxMessage[
     <div className="space-y-5">
       <Card>
         <SectionTitle>DM への返信</SectionTitle>
-        <p className="mt-1 text-xs text-[#8B877F]">DM を読み込み、返していない会話に AI が返信案を作ります。クレーム・営業・法的な話は「人の判断が要る」と印を付けます。承認したものだけ送ります。</p>
-        {!canDm && <p className="mt-2 rounded-xl bg-[#FBF8F3] px-3 py-2 text-xs text-[#8A5340]">今の連携には DM の権限がありません。設定から X を連携し直してください。</p>}
+        <p className="mt-1 text-xs text-[#6F7981]">DM を読み込み、返していない会話に AI が返信案を作ります。クレーム・営業・法的な話は「人の判断が要る」と印を付けます。承認したものだけ送ります。</p>
+        {!canDm && <p className="mt-2 rounded-xl bg-[#F7F8F9] px-3 py-2 text-xs text-[#8A5340]">今の連携には DM の権限がありません。設定から X を連携し直してください。</p>}
         <div className="mt-3">
           <Btn disabled={busy !== null || !canDm} onClick={() => run("dms", () => runXStepAction("dms"))}>
             {busy === "dms" ? <Icon name="loader" /> : <Icon name="message" className="h-4 w-4" />}
@@ -295,15 +295,15 @@ function DmTab({ posts, inbox, canDm }: { posts: OpsPost[]; inbox: InboxMessage[
       </Card>
       <ApprovalList items={posts} empty="返信が要る DM はありません" />
       {convs.length > 0 && (
-        <details className="rounded-2xl border border-[#E8E5E0] bg-white p-4">
-          <summary className="cursor-pointer text-sm font-semibold text-[#2E2D29]">受信箱（{convs.length}件の会話）</summary>
+        <details className="rounded-2xl border border-[#B8C0C6] bg-white p-4">
+          <summary className="cursor-pointer text-sm font-semibold text-[#22292E]">受信箱（{convs.length}件の会話）</summary>
           <div className="mt-3 space-y-3">
             {convs.slice(0, 30).map(([id, list]) => (
-              <div key={id} className="rounded-xl bg-[#FAF9F7] p-3">
-                <p className="text-xs font-semibold text-[#2E2D29]">{list.find((m) => !m.fromMe)?.senderName ?? id}</p>
+              <div key={id} className="rounded-xl bg-[#F7F8F9] p-3">
+                <p className="text-xs font-semibold text-[#22292E]">{list.find((m) => !m.fromMe)?.senderName ?? id}</p>
                 <div className="mt-1 space-y-1">
                   {list.slice(-5).map((m) => (
-                    <p key={m.id} className={cn("whitespace-pre-wrap rounded-lg px-2 py-1 text-xs", m.fromMe ? "ml-8 bg-[#EEF3F8] text-[#2E2D29]" : "mr-8 bg-white text-[#2E2D29]")}>
+                    <p key={m.id} className={cn("whitespace-pre-wrap rounded-lg px-2 py-1 text-xs", m.fromMe ? "ml-8 bg-[#EEF3F8] text-[#22292E]" : "mr-8 bg-white text-[#22292E]")}>
                       {m.text}
                     </p>
                   ))}
@@ -330,7 +330,7 @@ function AnalysisTab({ report, observed }: { report: PatternReport | null; obser
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <SectionTitle>伸びている型</SectionTitle>
-            <p className="mt-1 text-xs text-[#8B877F]">伸びているアカウント・話題の投稿と、自分の投稿の結果から、再現できる型を取り出します（毎日の自動でも更新します）</p>
+            <p className="mt-1 text-xs text-[#6F7981]">伸びているアカウント・話題の投稿と、自分の投稿の結果から、再現できる型を取り出します（毎日の自動でも更新します）</p>
           </div>
           <div className="flex shrink-0 gap-2">
             <Btn variant="outline" size="sm" disabled={busy !== null} onClick={() => run("collect", async () => { const a = await runXStepAction("collect"); const b = await runXStepAction("own").catch((e) => `自分の投稿：${e instanceof Error ? e.message : e}`); return `${a}／${b}`; })}>
@@ -344,13 +344,13 @@ function AnalysisTab({ report, observed }: { report: PatternReport | null; obser
         <Notes error={error} info={info} />
         {report ? (
           <div className="mt-4 space-y-3">
-            <p className="rounded-xl bg-[#FBF8F3] p-3 text-sm leading-relaxed text-[#2E2D29]">{report.summary}</p>
+            <p className="rounded-xl bg-[#F7F8F9] p-3 text-sm leading-relaxed text-[#22292E]">{report.summary}</p>
             <div className="grid gap-3 sm:grid-cols-2">
               {report.patterns.map((p) => (
-                <div key={p.name} className="rounded-xl border border-[#E8E5E0] p-3">
-                  <p className="text-sm font-semibold text-[#2E2D29]">{p.name}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#2E2D29]">{p.howTo}</p>
-                  <p className="mt-1 text-xs text-[#6B6862]">なぜ：{p.why}</p>
+                <div key={p.name} className="rounded-xl border border-[#B8C0C6] p-3">
+                  <p className="text-sm font-semibold text-[#22292E]">{p.name}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#22292E]">{p.howTo}</p>
+                  <p className="mt-1 text-xs text-[#5B656D]">なぜ：{p.why}</p>
                   <p className="mt-1 text-xs text-[#8A5340]">自社なら：{p.fit}</p>
                   {p.examples.length > 0 && (
                     <div className="mt-1 flex flex-wrap gap-1">
@@ -366,18 +366,18 @@ function AnalysisTab({ report, observed }: { report: PatternReport | null; obser
             </div>
             {report.ownLearnings.length > 0 && (
               <div>
-                <p className="text-xs font-semibold text-[#2E2D29]">自分の投稿から分かったこと（次の案に使います）</p>
+                <p className="text-xs font-semibold text-[#22292E]">自分の投稿から分かったこと（次の案に使います）</p>
                 <ul className="mt-1 space-y-1">
                   {report.ownLearnings.map((l, i) => (
-                    <li key={i} className="text-xs text-[#2E2D29]">・{l.finding}<span className="text-[#8B877F]">（{l.evidence}）</span> → {l.next}</li>
+                    <li key={i} className="text-xs text-[#22292E]">・{l.finding}<span className="text-[#6F7981]">（{l.evidence}）</span> → {l.next}</li>
                   ))}
                 </ul>
               </div>
             )}
-            <p className="text-[11px] text-[#A5A198]">分析：{new Date(report.createdAt).toLocaleString("ja-JP")}。「なぜ」は見立てで、伸びることを保証するものではありません。</p>
+            <p className="text-[11px] text-[#8A949B]">分析：{new Date(report.createdAt).toLocaleString("ja-JP")}。「なぜ」は見立てで、伸びることを保証するものではありません。</p>
           </div>
         ) : (
-          <p className="mt-4 text-xs text-[#8B877F]">まだ分析していません</p>
+          <p className="mt-4 text-xs text-[#6F7981]">まだ分析していません</p>
         )}
       </Card>
 
@@ -395,7 +395,7 @@ export function ObservedTable({ title, items }: { title: string; items: Observed
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[640px] text-xs">
           <thead>
-            <tr className="border-b border-[#E8E5E0] text-left text-[10px] text-[#8B877F]">
+            <tr className="border-b border-[#B8C0C6] text-left text-[10px] text-[#6F7981]">
               <th className="py-1.5 pr-2 font-normal">投稿</th>
               <th className="px-2 text-right font-normal">表示</th>
               <th className="px-2 text-right font-normal">いいね</th>
@@ -406,11 +406,11 @@ export function ObservedTable({ title, items }: { title: string; items: Observed
           </thead>
           <tbody>
             {items.map((o) => (
-              <tr key={o.id} className="border-b border-[#F4F3F0] align-top">
+              <tr key={o.id} className="border-b border-[#E4E8EB] align-top">
                 <td className="max-w-[420px] py-1.5 pr-2">
                   <a href={o.url} target="_blank" rel="noreferrer" className="text-[10px] text-[#3E5C76] underline">@{o.author}</a>
-                  {o.media.length > 0 && <span className="ml-1 text-[10px] text-[#A5A198]">画像/動画{o.media.length}</span>}
-                  <p className="line-clamp-2 text-[#2E2D29]">{o.text}</p>
+                  {o.media.length > 0 && <span className="ml-1 text-[10px] text-[#8A949B]">画像/動画{o.media.length}</span>}
+                  <p className="line-clamp-2 text-[#22292E]">{o.text}</p>
                 </td>
                 <td className="px-2 text-right">{o.views ?? "–"}</td>
                 <td className="px-2 text-right">{o.likes ?? "–"}</td>
@@ -466,12 +466,12 @@ function SettingsTab({ enabled, config, keysCard, todaySteps }: { enabled: boole
             <Textarea rows={3} value={rules} onChange={(e) => setRules(e.target.value)} placeholder="例：絵文字は1つまで、価格は書かない、敬語で" />
           </div>
         </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#FAF9F7] px-3 py-2">
-          <label className="flex items-center gap-2 text-sm text-[#2E2D29]">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#F7F8F9] px-3 py-2">
+          <label className="flex items-center gap-2 text-sm text-[#22292E]">
             <Switch checked={on} onChange={setOn} />
             毎日の自動（集める・型の分析・投稿案・画像・反応の候補・DM の返信案）
           </label>
-          <span className="text-[11px] text-[#8B877F]">自動で作るのは案まで。送るのは承認したものだけです</span>
+          <span className="text-[11px] text-[#6F7981]">自動で作るのは案まで。送るのは承認したものだけです</span>
         </div>
         <div className="mt-3 flex justify-end">
           <Btn
@@ -487,7 +487,7 @@ function SettingsTab({ enabled, config, keysCard, todaySteps }: { enabled: boole
           </Btn>
         </div>
         <Notes error={error} info={info} />
-        <p className="mt-3 text-[11px] leading-relaxed text-[#A5A198]">
+        <p className="mt-3 text-[11px] leading-relaxed text-[#8A949B]">
           ※ 伸びているアカウント・話題の投稿の収集は Apify を使います（1日6回まで）。自分の投稿の数字・投稿・DM は X の公式 API（従量課金）を使います。
         </p>
       </Card>

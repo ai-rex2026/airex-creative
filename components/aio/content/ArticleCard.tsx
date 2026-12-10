@@ -17,7 +17,7 @@ import type { AioArticle, AioArticleImage, AioWpInfo } from "@/lib/aio/content-t
 
 const LEVEL: Record<string, [string, string]> = {
   red: ["要修正", "bg-[#FBEDE9] text-[#A8705A]"],
-  yellow: ["要確認", "bg-[#FBF4E4] text-[#8A6A1E]"],
+  yellow: ["要確認", "bg-[#FBF4E4] text-[#6F4F10]"],
   green: ["問題なし", "bg-[#EAF3EE] text-[#2F6B4A]"],
 };
 
@@ -49,7 +49,7 @@ export function ArticleCard({ article, wp }: { article: AioArticle; wp: AioWpInf
   const [approving, setApproving] = useState(false);
   const [posting, setPosting] = useState(false);
 
-  const [levelText, levelCls] = article.guard ? (LEVEL[article.guard.level] ?? LEVEL.green) : ["チェック前", "bg-[#F4F3F0] text-[#6B6862]"];
+  const [levelText, levelCls] = article.guard ? (LEVEL[article.guard.level] ?? LEVEL.green) : ["チェック前", "bg-[#E4E8EB] text-[#5B656D]"];
   const eye = article.images.find((i) => i.role === "eyecatch");
   const inlineImgs = article.images.filter((i) => i.role === "inline");
   const missing = !article.guard || article.images.some((i) => !i.path && !i.hasText);
@@ -101,12 +101,12 @@ export function ArticleCard({ article, wp }: { article: AioArticle; wp: AioWpInf
         {article.status === "published" ? (
           <span className="rounded-full bg-[#EAF3EE] px-2.5 py-0.5 text-[11px] font-semibold text-[#2F6B4A]">公開済み</span>
         ) : article.wpPostId ? (
-          <span className="rounded-full bg-[#F4F3F0] px-2.5 py-0.5 text-[11px] text-[#6B6862]">WordPress に下書きあり</span>
+          <span className="rounded-full bg-[#E4E8EB] px-2.5 py-0.5 text-[11px] text-[#5B656D]">WordPress に下書きあり</span>
         ) : (
-          <span className="rounded-full bg-[#F4F3F0] px-2.5 py-0.5 text-[11px] text-[#6B6862]">下書き</span>
+          <span className="rounded-full bg-[#E4E8EB] px-2.5 py-0.5 text-[11px] text-[#5B656D]">下書き</span>
         )}
-        <span className="text-[11px] text-[#A5A198]">{bodyChars(article.bodyMd).toLocaleString()}字</span>
-        <span className="ml-auto text-[11px] text-[#A5A198]">{new Date(article.createdAt).toLocaleDateString("ja-JP")}</span>
+        <span className="text-[11px] text-[#8A949B]">{bodyChars(article.bodyMd).toLocaleString()}字</span>
+        <span className="ml-auto text-[11px] text-[#8A949B]">{new Date(article.createdAt).toLocaleDateString("ja-JP")}</span>
       </div>
 
       <div className="mt-3 flex gap-4">
@@ -114,17 +114,17 @@ export function ArticleCard({ article, wp }: { article: AioArticle; wp: AioWpInf
           // eslint-disable-next-line @next/next/no-img-element
           <img src={eye.signedUrl} alt={eye.alt} className="hidden h-24 w-40 shrink-0 rounded-lg object-cover sm:block" />
         ) : (
-          <div className="hidden h-24 w-40 shrink-0 items-center justify-center rounded-lg bg-[#F4F3F0] sm:flex">
+          <div className="hidden h-24 w-40 shrink-0 items-center justify-center rounded-lg bg-[#E4E8EB] sm:flex">
             <Icon name="image" className="h-6 w-6 text-[#C9C5BC]" />
           </div>
         )}
         <div className="min-w-0 flex-1">
-          <p className="text-base font-semibold leading-snug text-[#2E2D29]">{article.title}</p>
-          {article.metaDescription && <p className="mt-1 text-xs leading-relaxed text-[#6B6862]">{article.metaDescription}</p>}
+          <p className="text-base font-semibold leading-snug text-[#22292E]">{article.title}</p>
+          {article.metaDescription && <p className="mt-1 text-xs leading-relaxed text-[#5B656D]">{article.metaDescription}</p>}
           <div className="mt-1.5 flex flex-wrap gap-1">
-            {article.target && <span className="rounded-full bg-[#FBF8F3] px-2 py-0.5 text-[10px] text-[#8A5340]">答える問い：{article.target}</span>}
+            {article.target && <span className="rounded-full bg-[#F7F8F9] px-2 py-0.5 text-[10px] text-[#8A5340]">答える問い：{article.target}</span>}
             {article.keywords.map((k) => (
-              <span key={k} className="rounded-full bg-[#F4F3F0] px-2 py-0.5 text-[10px] text-[#6B6862]">{k}</span>
+              <span key={k} className="rounded-full bg-[#E4E8EB] px-2 py-0.5 text-[10px] text-[#5B656D]">{k}</span>
             ))}
             {isNote && article.hashtags.map((h) => <span key={h} className="rounded-full bg-[#EEF3F8] px-2 py-0.5 text-[10px] text-[#3E5C76]">#{h}</span>)}
           </div>
@@ -156,7 +156,7 @@ export function ArticleCard({ article, wp }: { article: AioArticle; wp: AioWpInf
       </div>
 
       {missing && (
-        <div className="mt-3 flex items-center gap-3 rounded-xl bg-[#FBF8F3] px-3 py-2">
+        <div className="mt-3 flex items-center gap-3 rounded-xl bg-[#F7F8F9] px-3 py-2">
           <p className="flex-1 text-xs text-[#8A5340]">{!article.guard ? "表現チェックと画像がまだです。" : "まだ作れていない画像があります。"}</p>
           <Btn size="sm" variant="gold" disabled={busy !== null} onClick={() => run("finish", () => finishAioArticleAction(article.id), "仕上げました")}>
             {busy === "finish" ? <Icon name="loader" /> : <Icon name="sparkles" className="h-3.5 w-3.5" />}
@@ -166,17 +166,17 @@ export function ArticleCard({ article, wp }: { article: AioArticle; wp: AioWpInf
       )}
 
       {/* プレビュー */}
-      <button type="button" className="mt-3 flex items-center gap-1 text-xs text-[#6B6862] underline" onClick={() => setOpen((v) => !v)}>
+      <button type="button" className="mt-3 flex items-center gap-1 text-xs text-[#5B656D] underline" onClick={() => setOpen((v) => !v)}>
         <Icon name={open ? "chevronUp" : "chevronDown"} className="h-3.5 w-3.5" />
         {open ? "プレビューを閉じる" : "ページのプレビューを見る"}
       </button>
       {open && (
-        <article className="mt-2 rounded-xl border border-[#F0EDE8] bg-white p-5 text-sm leading-relaxed text-[#2E2D29] [&_a]:text-[#3E5C76] [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-[#E8E5E0] [&_blockquote]:pl-3 [&_blockquote]:text-[#6B6862] [&_figure]:my-4 [&_h2]:mb-2 [&_h2]:mt-6 [&_h2]:border-b [&_h2]:border-[#E8E5E0] [&_h2]:pb-1 [&_h2]:text-lg [&_h2]:font-bold [&_h3]:mb-1 [&_h3]:mt-4 [&_h3]:font-bold [&_img]:rounded-lg [&_li]:my-0.5 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-2 [&_table]:my-3 [&_table]:w-full [&_table]:text-xs [&_td]:border [&_td]:border-[#E8E5E0] [&_td]:p-1.5 [&_th]:border [&_th]:border-[#E8E5E0] [&_th]:bg-[#FAF9F7] [&_th]:p-1.5 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5">
+        <article className="mt-2 rounded-xl border border-[#E4E8EB] bg-white p-5 text-sm leading-relaxed text-[#22292E] [&_a]:text-[#3E5C76] [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-[#B8C0C6] [&_blockquote]:pl-3 [&_blockquote]:text-[#5B656D] [&_figure]:my-4 [&_h2]:mb-2 [&_h2]:mt-6 [&_h2]:border-b [&_h2]:border-[#B8C0C6] [&_h2]:pb-1 [&_h2]:text-lg [&_h2]:font-bold [&_h3]:mb-1 [&_h3]:mt-4 [&_h3]:font-bold [&_img]:rounded-lg [&_li]:my-0.5 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-2 [&_table]:my-3 [&_table]:w-full [&_table]:text-xs [&_td]:border [&_td]:border-[#B8C0C6] [&_td]:p-1.5 [&_th]:border [&_th]:border-[#B8C0C6] [&_th]:bg-[#F7F8F9] [&_th]:p-1.5 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5">
           {eye?.signedUrl && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={eye.signedUrl} alt={eye.alt} className="mb-4 w-full rounded-lg" />
           )}
-          <h1 className="mb-4 text-xl font-bold leading-snug text-[#2E2D29]">{article.title}</h1>
+          <h1 className="mb-4 text-xl font-bold leading-snug text-[#22292E]">{article.title}</h1>
           <div dangerouslySetInnerHTML={{ __html: previewHtml }} />
         </article>
       )}
@@ -189,7 +189,7 @@ export function ArticleCard({ article, wp }: { article: AioArticle; wp: AioWpInf
       {done && <p className="mt-3 rounded-xl bg-[#EAF3EE] px-3 py-2 text-xs text-[#2F6B4A]">{done}</p>}
 
       {/* 操作 */}
-      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#F0EDE8] pt-3">
+      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#E4E8EB] pt-3">
         <Btn variant="outline" size="sm" disabled={busy !== null} onClick={() => setEditing(true)}>
           <Icon name="file" className="h-3.5 w-3.5" /> 直す
         </Btn>
@@ -212,7 +212,7 @@ export function ArticleCard({ article, wp }: { article: AioArticle; wp: AioWpInf
                 ハッシュタグをコピー
               </Btn>
             )}
-            <a href="https://note.com/notes/new" target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#E0DBD1] bg-white px-3 text-xs text-[#2E2D29] hover:bg-[#FAF9F7]">
+            <a href="https://note.com/notes/new" target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#B8C0C6] bg-white px-3 text-xs text-[#22292E] hover:bg-[#F7F8F9]">
               note の編集画面を開く <Icon name="external" className="h-3 w-3" />
             </a>
           </>
@@ -251,7 +251,7 @@ export function ArticleCard({ article, wp }: { article: AioArticle; wp: AioWpInf
               {article.status === "published" ? "承認して更新" : "承認して公開"}
             </Btn>
           ) : (
-            <span className="self-center text-[11px] text-[#A5A198]">WordPress と連携すると、承認ボタンで公開できます</span>
+            <span className="self-center text-[11px] text-[#8A949B]">WordPress と連携すると、承認ボタンで公開できます</span>
           )}
         </div>
       </div>
@@ -277,30 +277,30 @@ function ImageTile({ img, label, busy, disabled, onRegenerate }: { img: AioArtic
   const [edit, setEdit] = useState(false);
   const [prompt, setPrompt] = useState(img.prompt);
   return (
-    <div className="rounded-lg border border-[#F0EDE8] p-1.5">
-      <div className="relative aspect-video overflow-hidden rounded-md bg-[#F4F3F0]">
+    <div className="rounded-lg border border-[#E4E8EB] p-1.5">
+      <div className="relative aspect-video overflow-hidden rounded-md bg-[#E4E8EB]">
         {img.signedUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={img.signedUrl} alt={img.alt} className="h-full w-full object-cover" />
         ) : (
-          <div className="flex h-full items-center justify-center p-2 text-center text-[10px] text-[#A5A198]">{busy ? "作っています…" : img.error ? img.error : "未作成"}</div>
+          <div className="flex h-full items-center justify-center p-2 text-center text-[10px] text-[#8A949B]">{busy ? "作っています…" : img.error ? img.error : "未作成"}</div>
         )}
       </div>
-      <p className="mt-1 truncate text-[10px] text-[#6B6862]">{label}</p>
+      <p className="mt-1 truncate text-[10px] text-[#5B656D]">{label}</p>
       <div className="mt-1 flex flex-wrap gap-1">
         {img.signedUrl && (
           <a href={`${img.signedUrl}&download=${img.key}.png`} className="text-[10px] text-[#3E5C76] underline">
             保存
           </a>
         )}
-        <button type="button" disabled={disabled} className="text-[10px] text-[#6B6862] underline disabled:opacity-40" onClick={() => setEdit((v) => !v)}>
+        <button type="button" disabled={disabled} className="text-[10px] text-[#5B656D] underline disabled:opacity-40" onClick={() => setEdit((v) => !v)}>
           {busy ? "作り直し中…" : "作り直す"}
         </button>
       </div>
       {edit && (
         <div className="mt-1 space-y-1">
           <Textarea rows={3} value={prompt} onChange={(e) => setPrompt(e.target.value)} className="text-[11px]" />
-          <p className="text-[10px] text-[#A5A198]">英語で場面を説明します（文字は描かせません）</p>
+          <p className="text-[10px] text-[#8A949B]">英語で場面を説明します（文字は描かせません）</p>
           <Btn size="sm" variant="outline" disabled={disabled} onClick={() => { setEdit(false); onRegenerate(prompt); }}>
             この説明で作り直す
           </Btn>
@@ -357,7 +357,7 @@ function EditDialog({ article, onClose, onSaved }: { article: AioArticle; onClos
         <div>
           <Label>本文（Markdown。## が見出し）</Label>
           <Textarea rows={18} value={body} onChange={(e) => setBody(e.target.value)} className="font-mono text-xs" />
-          <p className="mt-1 text-[11px] text-[#A5A198]">{bodyChars(body).toLocaleString()}字</p>
+          <p className="mt-1 text-[11px] text-[#8A949B]">{bodyChars(body).toLocaleString()}字</p>
         </div>
         {error && <ErrorNote>{error}</ErrorNote>}
         <div className="flex justify-end gap-2">
@@ -378,14 +378,14 @@ function ApproveDialog({ article, wp, onClose, onApprove }: { article: AioArticl
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()} title={article.status === "published" ? "WordPress の記事を更新しますか？" : "WordPress で公開しますか？"} description="承認するとすぐにサイトに反映されます">
       <div className="space-y-3 text-sm">
-        <dl className="space-y-1 rounded-xl bg-[#FAF9F7] p-3 text-xs">
-          <div className="flex gap-2"><dt className="w-20 shrink-0 text-[#8B877F]">サイト</dt><dd className="text-[#2E2D29]">{wp.siteName || wp.baseUrl}</dd></div>
-          <div className="flex gap-2"><dt className="w-20 shrink-0 text-[#8B877F]">タイトル</dt><dd className="text-[#2E2D29]">{article.title}</dd></div>
-          <div className="flex gap-2"><dt className="w-20 shrink-0 text-[#8B877F]">スラッグ</dt><dd className="text-[#2E2D29]">{article.slug || "（WordPress の既定）"}</dd></div>
-          <div className="flex gap-2"><dt className="w-20 shrink-0 text-[#8B877F]">画像</dt><dd className="text-[#2E2D29]">{article.images.filter((i) => i.path).length}枚（アイキャッチ・本文中）</dd></div>
+        <dl className="space-y-1 rounded-xl bg-[#F7F8F9] p-3 text-xs">
+          <div className="flex gap-2"><dt className="w-20 shrink-0 text-[#6F7981]">サイト</dt><dd className="text-[#22292E]">{wp.siteName || wp.baseUrl}</dd></div>
+          <div className="flex gap-2"><dt className="w-20 shrink-0 text-[#6F7981]">タイトル</dt><dd className="text-[#22292E]">{article.title}</dd></div>
+          <div className="flex gap-2"><dt className="w-20 shrink-0 text-[#6F7981]">スラッグ</dt><dd className="text-[#22292E]">{article.slug || "（WordPress の既定）"}</dd></div>
+          <div className="flex gap-2"><dt className="w-20 shrink-0 text-[#6F7981]">画像</dt><dd className="text-[#22292E]">{article.images.filter((i) => i.path).length}枚（アイキャッチ・本文中）</dd></div>
         </dl>
-        {yellow && <p className="rounded-xl bg-[#FBF4E4] px-3 py-2 text-xs text-[#8A6A1E]">表現チェックで「要確認」の箇所があります。内容を確かめてから承認してください。</p>}
-        <label className="flex items-start gap-2 text-xs text-[#2E2D29]">
+        {yellow && <p className="rounded-xl bg-[#FBF4E4] px-3 py-2 text-xs text-[#6F4F10]">表現チェックで「要確認」の箇所があります。内容を確かめてから承認してください。</p>}
+        <label className="flex items-start gap-2 text-xs text-[#22292E]">
           <Checkbox checked={ok} onChange={setOk} />
           <span>本文・画像・表現チェックの指摘を確認し、公開して問題ないことを確かめました</span>
         </label>

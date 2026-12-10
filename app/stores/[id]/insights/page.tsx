@@ -44,19 +44,19 @@ function GbpMetricsPanel({ storeId }: { storeId: string }) {
       {error ? (
         <p className="rounded-2xl border border-[#ECD9CE] bg-[#F8F1ED] p-4 text-sm text-[#A8705A]">{error}</p>
       ) : !m ? (
-        <p className="text-sm text-[#8B877F]">読み込み中…</p>
+        <p className="text-sm text-[#6F7981]">読み込み中…</p>
       ) : (
         <>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {tiles.map((t) => (
-              <div key={t.label} className="rounded-2xl border border-[#E8E5E0] bg-white p-4">
-                <p className="text-xs text-[#8B877F]">{t.label}</p>
-                <p className="mt-1 text-2xl font-semibold text-[#2E2D29]">{nf.format(t.value)}</p>
-                {t.sub && <p className="mt-1 text-xs text-[#A5A198]">{t.sub}</p>}
+              <div key={t.label} className="rounded-2xl border border-[#B8C0C6] bg-white p-4">
+                <p className="text-xs text-[#6F7981]">{t.label}</p>
+                <p className="mt-1 text-2xl font-semibold text-[#22292E]">{nf.format(t.value)}</p>
+                {t.sub && <p className="mt-1 text-xs text-[#8A949B]">{t.sub}</p>}
               </div>
             ))}
           </div>
-          <p className="text-xs text-[#A5A198]">直近の2日分は集計が確定していないため含めていません。Googleが返した数値をそのまま表示しています。</p>
+          <p className="text-xs text-[#8A949B]">直近の2日分は集計が確定していないため含めていません。Googleが返した数値をそのまま表示しています。</p>
         </>
       )}
     </section>
@@ -82,13 +82,13 @@ export default function MeoInsightsPage() {
         title="分析"
         description="運用の実施状況と、クチコミから見える現場の傾向を確認します"
         action={
-          <div className="flex rounded-xl border border-[#E8E5E0] bg-white p-1">
+          <div className="flex rounded-xl border border-[#B8C0C6] bg-white p-1">
             {(Object.keys(COMPARE_LABEL) as Compare[]).map((k) => (
               <button
                 key={k}
                 type="button"
                 onClick={() => setPeriod(k)}
-                className={cn("rounded-lg px-3 py-1.5 text-sm font-medium transition-colors", period === k ? "bg-[#2E2D29] text-white" : "text-[#57544E]")}
+                className={cn("rounded-lg px-3 py-1.5 text-sm font-medium transition-colors", period === k ? "bg-[#6F4F10] text-white" : "text-[#5B656D]")}
               >
                 {COMPARE_LABEL[k]}
               </button>
@@ -107,7 +107,7 @@ export default function MeoInsightsPage() {
           ))}
         </div>
         {data.metricsPeriod == null && (
-          <p className="text-xs text-[#8B877F]">
+          <p className="text-xs text-[#6F7981]">
             {data.gbpLocationName
               ? "今月の指標はまだ集計されていません。月がかわるタイミングで自動的に集計されます。"
               : "指標はGoogleビジネスプロフィールと連携すると、月ごとに集計されます（「設定」タブ）。"}
@@ -118,7 +118,7 @@ export default function MeoInsightsPage() {
       <section className="space-y-3">
         <SectionTitle>現場分析</SectionTitle>
         {data.fieldTopics.length === 0 ? (
-          <p className="rounded-2xl border border-[#E8E5E0] bg-white p-5 text-sm text-[#6B6862]">
+          <p className="rounded-2xl border border-[#B8C0C6] bg-white p-5 text-sm text-[#5B656D]">
             クチコミが取り込まれると、評価されている点と改善が求められている点をここにまとめます。
           </p>
         ) : (
@@ -127,24 +127,24 @@ export default function MeoInsightsPage() {
               { title: "評価されている点", topics: positive, positive: true },
               { title: "改善が求められている点", topics: negative, positive: false },
             ].map((col) => (
-              <div key={col.title} className="rounded-2xl border border-[#E8E5E0] bg-white p-5">
-                <p className="flex items-center gap-2 text-sm font-semibold text-[#2E2D29]">
-                  <Icon name="thumbsUp" className={cn("h-4 w-4", col.positive ? "text-[#26251F]" : "rotate-180 text-[#A8705A]")} />
+              <div key={col.title} className="rounded-2xl border border-[#B8C0C6] bg-white p-5">
+                <p className="flex items-center gap-2 text-sm font-semibold text-[#22292E]">
+                  <Icon name="thumbsUp" className={cn("h-4 w-4", col.positive ? "text-[#22292E]" : "rotate-180 text-[#A8705A]")} />
                   {col.title}
                 </p>
                 <ul className="mt-4 space-y-4">
                   {col.topics.map((t) => (
                     <li key={t.id}>
                       <div className="flex items-center justify-between text-sm">
-                        <span className="font-medium text-[#2E2D29]">{t.label}</span>
-                        <span className="text-xs text-[#8B877F]">{t.count}件</span>
+                        <span className="font-medium text-[#22292E]">{t.label}</span>
+                        <span className="text-xs text-[#6F7981]">{t.count}件</span>
                       </div>
-                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#F0EEEA]">
-                        <div className={cn("h-full rounded-full", col.positive ? "bg-[#2E2D29]" : "bg-[#A8705A]")} style={{ width: `${(t.count / maxCount) * 100}%` }} />
+                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E4E8EB]">
+                        <div className={cn("h-full rounded-full", col.positive ? "bg-[#6F4F10]" : "bg-[#A8705A]")} style={{ width: `${(t.count / maxCount) * 100}%` }} />
                       </div>
                       <ul className="mt-2 space-y-1">
                         {t.quotes.map((q) => (
-                          <li key={q} className="text-xs leading-relaxed text-[#8B877F]">
+                          <li key={q} className="text-xs leading-relaxed text-[#6F7981]">
                             「{q}」
                           </li>
                         ))}
@@ -161,7 +161,7 @@ export default function MeoInsightsPage() {
       <section className="space-y-3">
         <SectionTitle>AIからの改善提案</SectionTitle>
         {data.suggestions.length === 0 ? (
-          <p className="rounded-2xl border border-[#E8E5E0] bg-white p-5 text-sm text-[#6B6862]">月次の集計がそろうと、次にやるとよいことをここに出します。</p>
+          <p className="rounded-2xl border border-[#B8C0C6] bg-white p-5 text-sm text-[#5B656D]">月次の集計がそろうと、次にやるとよいことをここに出します。</p>
         ) : (
           <div className="grid gap-3 lg:grid-cols-2">
             {data.suggestions.map((s) => (
@@ -171,7 +171,7 @@ export default function MeoInsightsPage() {
         )}
       </section>
 
-      <p className="text-xs text-[#A5A198]">※ 指標はGoogleビジネスプロフィール連携後に実データへ更新されます。</p>
+      <p className="text-xs text-[#8A949B]">※ 指標はGoogleビジネスプロフィール連携後に実データへ更新されます。</p>
     </div>
   );
 }

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { NavProgress } from "@/components/NavProgress";
-import { Noto_Sans_JP } from "next/font/google";
+import { Zen_Maru_Gothic } from "next/font/google";
 import "./globals.css";
 
-// C案1（基本形）: 書体は Noto Sans JP だけ
-const jp = Noto_Sans_JP({ variable: "--font-jp", subsets: ["latin"], weight: ["400", "500", "700"] });
+// 2026-12-10: 書体は Zen Maru Gothic だけ（オルコネ調）
+const jp = Zen_Maru_Gothic({ variable: "--font-jp", subsets: ["latin"], weight: ["400", "500", "700", "900"] });
 
 export const metadata: Metadata = {
   title: "AI-REX Studio",

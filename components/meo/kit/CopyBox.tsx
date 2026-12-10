@@ -50,16 +50,16 @@ export function CopyBox({ c, storeId, onChange, note }: { c: Copy; storeId: stri
   return (
     <div className="space-y-2">
       <div className="flex items-baseline justify-between gap-2 text-xs">
-        <span className="font-semibold text-[#2E2D29]">
+        <span className="font-semibold text-[#22292E]">
           {c.field}
-          {note && <span className="ml-1 font-normal text-[#A5A198]">（{note}）</span>}
+          {note && <span className="ml-1 font-normal text-[#8A949B]">（{note}）</span>}
         </span>
-        <span className={cn("tabular-nums", c.over ? "font-bold text-[#B5523B]" : "text-[#8B877F]")}>
+        <span className={cn("tabular-nums", c.over ? "font-bold text-[#B5523B]" : "text-[#6F7981]")}>
           {c.count ?? 0}
           {c.limit ? ` / ${c.limit}` : ""}文字{c.over ? "　上限超過" : ""}
         </span>
       </div>
-      <div className="whitespace-pre-wrap rounded-xl border border-[#E8E5E0] bg-[#FAF9F7] p-3 text-sm leading-relaxed text-[#2E2D29]">{c.text || "（空）"}</div>
+      <div className="whitespace-pre-wrap rounded-xl border border-[#B8C0C6] bg-[#F7F8F9] p-3 text-sm leading-relaxed text-[#22292E]">{c.text || "（空）"}</div>
       <GuardNotes hits={hits} />
       {error && <p className="text-xs text-[#B5523B]">{error}</p>}
       <div className="flex flex-wrap gap-2">
@@ -79,10 +79,10 @@ export function CopyBox({ c, storeId, onChange, note }: { c: Copy; storeId: stri
 /** 今 → こう変える → なぜ */
 export function BeforeAfter({ c, storeId, onChange, beforeLabel = "今" }: { c: Copy; storeId: string; onChange?: (c: Copy) => void; beforeLabel?: string }) {
   return (
-    <div className="space-y-3 rounded-xl border border-[#F0EDE8] p-3">
+    <div className="space-y-3 rounded-xl border border-[#E4E8EB] p-3">
       <div>
-        <p className="text-[11px] font-semibold text-[#8B877F]">{beforeLabel}</p>
-        <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#6B6862]">{c.before?.trim() ? c.before : "（今の文言は読み取れませんでした）"}</p>
+        <p className="text-[11px] font-semibold text-[#6F7981]">{beforeLabel}</p>
+        <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#5B656D]">{c.before?.trim() ? c.before : "（今の文言は読み取れませんでした）"}</p>
       </div>
       <div className="flex items-center gap-1 text-[11px] font-semibold text-[#8A5340]">
         <Icon name="arrowRight" className="h-3.5 w-3.5" />
@@ -90,8 +90,8 @@ export function BeforeAfter({ c, storeId, onChange, beforeLabel = "今" }: { c: 
       </div>
       <CopyBox c={c} storeId={storeId} onChange={onChange} />
       {c.why && (
-        <p className="rounded-lg bg-[#F4F3F0] px-3 py-2 text-xs leading-relaxed text-[#6B6862]">
-          <span className="font-semibold text-[#2E2D29]">なぜ：</span>
+        <p className="rounded-lg bg-[#E4E8EB] px-3 py-2 text-xs leading-relaxed text-[#5B656D]">
+          <span className="font-semibold text-[#22292E]">なぜ：</span>
           {c.why}
         </p>
       )}

@@ -19,9 +19,9 @@ export function Qr({ value, label }: { value: string; label: string }) {
     a.click();
   };
   return (
-    <div className="flex flex-col items-center gap-2 rounded-xl border border-[#E8E5E0] bg-white p-3">
+    <div className="flex flex-col items-center gap-2 rounded-xl border border-[#B8C0C6] bg-white p-3">
       <canvas ref={ref} width={168} height={168} />
-      <p className="text-xs font-semibold text-[#2E2D29]">{label}</p>
+      <p className="text-xs font-semibold text-[#22292E]">{label}</p>
       <Btn variant="outline" size="sm" onClick={download}>
         <Icon name="save" className="h-3.5 w-3.5" />
         画像を保存

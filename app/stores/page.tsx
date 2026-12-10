@@ -81,7 +81,7 @@ export default async function StoresPage() {
                       {" ／ "}口コミ：{r.meo_store?.reviewCount != null ? `${r.meo_store.reviewCount}件` : "—"}
                       {r.meo_store?.rating != null ? `（★${Number(r.meo_store.rating).toFixed(1)}）` : ""}
                       {" ／ "}未返信：{unrepliedOf.get(r.id) ?? 0}件
-                      {(pendingOf.get(r.id) ?? 0) > 0 && <b style={{ marginLeft: 6, color: "#8A6A1E" }}>確認待ち {pendingOf.get(r.id)}件</b>}
+                      {(pendingOf.get(r.id) ?? 0) > 0 && <b style={{ marginLeft: 6, color: "#6F4F10" }}>確認待ち {pendingOf.get(r.id)}件</b>}
                     </small>
                   </div>
                   <Link className="btn ghost sm" href={`/stores/${r.id}`}>運用画面を開く</Link>

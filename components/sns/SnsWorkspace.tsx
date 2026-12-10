@@ -34,7 +34,7 @@ const FILTERS: { key: Filter; label: string }[] = [
 
 const LEVEL_LABEL: Record<string, [string, string]> = {
   red: ["要修正", "bg-[#FBEDE9] text-[#A8705A]"],
-  yellow: ["要確認", "bg-[#FBF4E4] text-[#8A6A1E]"],
+  yellow: ["要確認", "bg-[#FBF4E4] text-[#6F4F10]"],
   green: ["問題なし", "bg-[#EAF3EE] text-[#2F6B4A]"],
 };
 
@@ -95,14 +95,14 @@ export function SnsWorkspace({ accounts, posts, settings }: { accounts: SnsAccou
       <Card>
         <div className="flex items-center justify-between gap-3">
           <SectionTitle>連携しているアカウント</SectionTitle>
-          <Link href="/settings" className="text-xs text-[#6B6862] underline">
+          <Link href="/settings" className="text-xs text-[#5B656D] underline">
             設定で連携を変える
           </Link>
         </div>
         {accounts.length === 0 ? (
-          <div className="mt-3 rounded-xl border border-dashed border-[#D8D4CC] bg-[#FAF9F7] p-5 text-center">
-            <p className="text-sm font-medium text-[#2E2D29]">公式SNSアカウントがまだ連携されていません</p>
-            <p className="mt-1 text-sm text-[#8B877F]">X・Instagram・TikTok のうち運用するアカウントを設定画面で連携すると、ここから投稿案を作れます</p>
+          <div className="mt-3 rounded-xl border border-dashed border-[#B8C0C6] bg-[#F7F8F9] p-5 text-center">
+            <p className="text-sm font-medium text-[#22292E]">公式SNSアカウントがまだ連携されていません</p>
+            <p className="mt-1 text-sm text-[#6F7981]">X・Instagram・TikTok のうち運用するアカウントを設定画面で連携すると、ここから投稿案を作れます</p>
             <Link href="/settings" className="btn sm" style={{ marginTop: 14 }}>
               設定で連携する<span className="arw">→</span>
             </Link>
@@ -112,20 +112,20 @@ export function SnsWorkspace({ accounts, posts, settings }: { accounts: SnsAccou
             {SNS_PLATFORMS.map((def) => {
               const a = byPlatform.get(def.id);
               return (
-                <li key={def.id} className={cn("rounded-xl border p-3", a ? "border-[#E8E5E0] bg-white" : "border-dashed border-[#D8D4CC] bg-[#FAF9F7]")}>
-                  <p className="text-sm font-semibold text-[#2E2D29]">{def.name}</p>
+                <li key={def.id} className={cn("rounded-xl border p-3", a ? "border-[#B8C0C6] bg-white" : "border-dashed border-[#B8C0C6] bg-[#F7F8F9]")}>
+                  <p className="text-sm font-semibold text-[#22292E]">{def.name}</p>
                   {a ? (
                     <>
-                      <p className="mt-0.5 text-xs text-[#6B6862]">
+                      <p className="mt-0.5 text-xs text-[#5B656D]">
                         {a.label ? `@${a.label}` : "連携済み"}
                         {a.followers != null ? `・フォロワー ${a.followers.toLocaleString("ja-JP")}` : ""}
                       </p>
-                      <p className={cn("mt-1.5 text-[11px] leading-relaxed", a.canPublishViaApi ? "text-[#2F6B4A]" : "text-[#8B877F]")}>
+                      <p className={cn("mt-1.5 text-[11px] leading-relaxed", a.canPublishViaApi ? "text-[#2F6B4A]" : "text-[#6F7981]")}>
                         {a.canPublishViaApi ? "ここから直接投稿できます" : a.publishNote}
                       </p>
                     </>
                   ) : (
-                    <p className="mt-0.5 text-xs text-[#A5A198]">
+                    <p className="mt-0.5 text-xs text-[#8A949B]">
                       未連携 ・ <Link href="/settings" className="underline">設定で連携</Link>
                     </p>
                   )}
@@ -139,7 +139,7 @@ export function SnsWorkspace({ accounts, posts, settings }: { accounts: SnsAccou
       {/* 投稿案を作る */}
       <Card>
         <SectionTitle>投稿案を作る</SectionTitle>
-        <p className="mt-1 text-xs text-[#8B877F]">テーマを1つ書くと、選んだ媒体ごとに体裁と長さを変えた案を作ります（同じ文章の使い回しはしません）。文面は作成と同時に表現チェックを通します</p>
+        <p className="mt-1 text-xs text-[#6F7981]">テーマを1つ書くと、選んだ媒体ごとに体裁と長さを変えた案を作ります（同じ文章の使い回しはしません）。文面は作成と同時に表現チェックを通します</p>
         <div className="mt-3 space-y-3">
           <Textarea
             rows={3}
@@ -150,7 +150,7 @@ export function SnsWorkspace({ accounts, posts, settings }: { accounts: SnsAccou
           />
           <div className="flex flex-wrap items-center gap-4">
             {accounts.map((a) => (
-              <label key={a.platform} className="flex items-center gap-2 text-sm text-[#2E2D29]">
+              <label key={a.platform} className="flex items-center gap-2 text-sm text-[#22292E]">
                 <Checkbox checked={targets.includes(a.platform)} onChange={(v) => setTargets((t) => (v ? [...new Set([...t, a.platform])] : t.filter((x) => x !== a.platform)))} />
                 {PLATFORM_STYLE[a.platform].name}
               </label>
@@ -173,9 +173,9 @@ export function SnsWorkspace({ accounts, posts, settings }: { accounts: SnsAccou
           <FilterPills items={FILTERS} value={filter} counts={counts} onChange={setFilter} />
         </div>
         {visible.length === 0 ? (
-          <div className="rounded-2xl border border-[#E8E5E0] bg-white p-10 text-center">
-            <p className="text-sm font-medium text-[#2E2D29]">{filter === "draft" ? "確認待ちの投稿案はありません" : "投稿案がありません"}</p>
-            <p className="mt-1 text-sm text-[#8B877F]">上の「投稿案を作る」からテーマを入れるか、自動運用をオンにすると週1で案が届きます</p>
+          <div className="rounded-2xl border border-[#B8C0C6] bg-white p-10 text-center">
+            <p className="text-sm font-medium text-[#22292E]">{filter === "draft" ? "確認待ちの投稿案はありません" : "投稿案がありません"}</p>
+            <p className="mt-1 text-sm text-[#6F7981]">上の「投稿案を作る」からテーマを入れるか、自動運用をオンにすると週1で案が届きます</p>
           </div>
         ) : (
           <div className="grid gap-3 lg:grid-cols-2">
@@ -269,24 +269,24 @@ function SnsPostCard({
   return (
     <Card className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-[#2E2D29] px-2.5 py-0.5 text-[11px] font-semibold text-white">{style.name}</span>
+        <span className="rounded-full bg-[#6F4F10] px-2.5 py-0.5 text-[11px] font-semibold text-white">{style.name}</span>
         <span className={cn("rounded-full px-2.5 py-0.5 text-[11px] font-semibold", levelCls)}>表現チェック：{levelText}</span>
-        {post.source === "auto" && <span className="rounded-full bg-[#F4F3F0] px-2.5 py-0.5 text-[11px] text-[#6B6862]">自動運用</span>}
+        {post.source === "auto" && <span className="rounded-full bg-[#E4E8EB] px-2.5 py-0.5 text-[11px] text-[#5B656D]">自動運用</span>}
         {post.status === "published" && (
           <span className="rounded-full bg-[#EAF3EE] px-2.5 py-0.5 text-[11px] font-semibold text-[#2F6B4A]">
             投稿済み{post.publishedVia === "api" ? "（APIで送信）" : "（コピーして投稿）"}
           </span>
         )}
-        {post.status === "skipped" && <span className="rounded-full bg-[#F4F3F0] px-2.5 py-0.5 text-[11px] text-[#8B877F]">使わない</span>}
-        <span className="ml-auto text-[11px] text-[#A5A198]">{new Date(post.createdAt).toLocaleDateString("ja-JP")}</span>
+        {post.status === "skipped" && <span className="rounded-full bg-[#E4E8EB] px-2.5 py-0.5 text-[11px] text-[#6F7981]">使わない</span>}
+        <span className="ml-auto text-[11px] text-[#8A949B]">{new Date(post.createdAt).toLocaleDateString("ja-JP")}</span>
       </div>
 
-      <p className="text-xs text-[#8B877F]">テーマ：{post.topic}</p>
+      <p className="text-xs text-[#6F7981]">テーマ：{post.topic}</p>
 
       {editing ? (
         <div className="space-y-2">
           <Textarea rows={6} value={body} onChange={(e) => setBody(e.target.value)} />
-          <p className={cn("text-right text-[11px]", body.length > style.maxChars ? "text-[#A8705A]" : "text-[#A5A198]")}>
+          <p className={cn("text-right text-[11px]", body.length > style.maxChars ? "text-[#A8705A]" : "text-[#8A949B]")}>
             {body.length} / {style.maxChars}字
           </p>
           <TagInput id={`tags-${post.id}`} values={tags} placeholder="ハッシュタグ（Enterで追加）" onChange={setTags} />
@@ -301,7 +301,7 @@ function SnsPostCard({
           </div>
         </div>
       ) : (
-        <div className="whitespace-pre-wrap rounded-xl bg-[#FAF9F7] p-3 text-sm leading-relaxed text-[#2E2D29]">{full}</div>
+        <div className="whitespace-pre-wrap rounded-xl bg-[#F7F8F9] p-3 text-sm leading-relaxed text-[#22292E]">{full}</div>
       )}
 
       {!editing && over && <p className="text-xs text-[#A8705A]">本文が{style.maxChars}字を超えています。編集で短くしてください</p>}
@@ -310,7 +310,7 @@ function SnsPostCard({
       {localError && <ErrorNote>{localError}</ErrorNote>}
 
       {post.status === "draft" && !editing && (
-        <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-[#F0EDE8] pt-3">
+        <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-[#E4E8EB] pt-3">
           <Btn variant="outline" size="sm" onClick={() => setEditing(true)} disabled={busy}>
             編集
           </Btn>
@@ -337,9 +337,9 @@ function SnsPostCard({
         </div>
       )}
       {post.status !== "draft" && (
-        <div className="mt-auto flex items-center gap-2 border-t border-[#F0EDE8] pt-3">
+        <div className="mt-auto flex items-center gap-2 border-t border-[#E4E8EB] pt-3">
           {post.status === "published" && post.externalId && post.platform === "x" && (
-            <a className="text-xs text-[#6B6862] underline" href={`https://x.com/i/web/status/${post.externalId}`} target="_blank" rel="noreferrer">
+            <a className="text-xs text-[#5B656D] underline" href={`https://x.com/i/web/status/${post.externalId}`} target="_blank" rel="noreferrer">
               Xで開く
             </a>
           )}
@@ -350,7 +350,7 @@ function SnsPostCard({
       )}
 
       <Dialog open={confirming} onOpenChange={setConfirming} title={`${style.name} に投稿しますか？`} description="この文面がそのまま公式アカウントから投稿されます。取り消しは各媒体の画面から行います">
-        <div className="whitespace-pre-wrap rounded-xl bg-[#FAF9F7] p-3 text-sm leading-relaxed text-[#2E2D29]">{full}</div>
+        <div className="whitespace-pre-wrap rounded-xl bg-[#F7F8F9] p-3 text-sm leading-relaxed text-[#22292E]">{full}</div>
         <div className="mt-4 flex justify-end gap-2">
           <Btn variant="ghost" onClick={() => setConfirming(false)} disabled={busy}>
             やめる
@@ -400,7 +400,7 @@ function SnsSettingsCard({ settings, hasAccounts }: { settings: SnsSettings; has
       <div className="flex items-center justify-between gap-3">
         <div>
           <SectionTitle>自動運用</SectionTitle>
-          <p className="mt-1 text-xs text-[#8B877F]">オンにすると、毎週決めた曜日の朝に AI がテーマを決めて媒体ごとの投稿案を作り、「確認待ち」に入れます。投稿は人が確認して押します（自動では投稿しません）</p>
+          <p className="mt-1 text-xs text-[#6F7981]">オンにすると、毎週決めた曜日の朝に AI がテーマを決めて媒体ごとの投稿案を作り、「確認待ち」に入れます。投稿は人が確認して押します（自動では投稿しません）</p>
         </div>
         <Switch checked={s.autoEnabled} onChange={(v) => setS({ ...s, autoEnabled: v })} />
       </div>

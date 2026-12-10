@@ -9,17 +9,17 @@ import { uploadLarge } from "@/components/sns/ops/upload";
 import { FORMAT_SPEC, VOICES, sceneReady, sceneSeconds, totalSeconds, type Material, type SnsVideo, type VideoScene } from "@/lib/sns-ops/video-types";
 
 const STATUS: Record<SnsVideo["status"], [string, string]> = {
-  draft: ["台本", "bg-[#F4F3F0] text-[#6B6862]"],
-  ready: ["書き出し前", "bg-[#FBF4E4] text-[#8A6A1E]"],
+  draft: ["台本", "bg-[#E4E8EB] text-[#5B656D]"],
+  ready: ["書き出し前", "bg-[#FBF4E4] text-[#6F4F10]"],
   rendered: ["承認待ち", "bg-[#EEF3F8] text-[#3E5C76]"],
   approved: ["承認済み・送信中", "bg-[#EEF3F8] text-[#3E5C76]"],
   published: ["公開済み", "bg-[#EAF3EE] text-[#2F6B4A]"],
-  skipped: ["見送り", "bg-[#F4F3F0] text-[#A5A198]"],
+  skipped: ["見送り", "bg-[#E4E8EB] text-[#8A949B]"],
   failed: ["失敗", "bg-[#FBEDE9] text-[#A8705A]"],
 };
 const LEVEL: Record<string, [string, string]> = {
   red: ["要修正", "bg-[#FBEDE9] text-[#A8705A]"],
-  yellow: ["要確認", "bg-[#FBF4E4] text-[#8A6A1E]"],
+  yellow: ["要確認", "bg-[#FBF4E4] text-[#6F4F10]"],
   green: ["問題なし", "bg-[#EAF3EE] text-[#2F6B4A]"],
 };
 
@@ -56,7 +56,7 @@ export function VideoCard({ video, materials }: { video: SnsVideo; materials: Ma
   const total = totalSeconds(video.scenes);
   const ready = video.scenes.length > 0 && video.scenes.every(sceneReady);
   const [st, stCls] = STATUS[video.status];
-  const [lv, lvCls] = video.guard ? (LEVEL[video.guard.level] ?? LEVEL.green) : ["チェック前", "bg-[#F4F3F0] text-[#6B6862]"];
+  const [lv, lvCls] = video.guard ? (LEVEL[video.guard.level] ?? LEVEL.green) : ["チェック前", "bg-[#E4E8EB] text-[#5B656D]"];
   const editable = !["approved", "published"].includes(video.status);
   const chapters = video.outline ?? [];
 
@@ -115,21 +115,21 @@ export function VideoCard({ video, materials }: { video: SnsVideo; materials: Ma
     });
 
   return (
-    <div className={cn("rounded-2xl border bg-white p-4", video.status === "skipped" ? "border-[#E8E5E0] opacity-60" : "border-[#E8E5E0]")}>
+    <div className={cn("rounded-2xl border bg-white p-4", video.status === "skipped" ? "border-[#B8C0C6] opacity-60" : "border-[#B8C0C6]")}>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-[#2E2D29] px-2 py-0.5 text-[10px] font-semibold text-white">{spec.label}</span>
+        <span className="rounded-full bg-[#6F4F10] px-2 py-0.5 text-[10px] font-semibold text-white">{spec.label}</span>
         <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold", stCls)}>{st}</span>
         <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold", lvCls)}>表現チェック：{lv}</span>
-        {video.pattern && <span className="rounded-full bg-[#FBF8F3] px-2 py-0.5 text-[10px] text-[#8A5340]">型：{video.pattern}</span>}
-        <span className="text-[10px] text-[#8B877F]">
+        {video.pattern && <span className="rounded-full bg-[#F7F8F9] px-2 py-0.5 text-[10px] text-[#8A5340]">型：{video.pattern}</span>}
+        <span className="text-[10px] text-[#6F7981]">
           {video.scenes.length}場面・約{fmtSec(total)}
           {video.format === "short" && total > 0 && (total < spec.minSec || total > spec.maxSec) ? `（目安 ${spec.minSec}〜${spec.maxSec}秒）` : ""}
         </span>
-        <span className="ml-auto text-[10px] text-[#A5A198]">{new Date(video.createdAt).toLocaleDateString("ja-JP")}</span>
+        <span className="ml-auto text-[10px] text-[#8A949B]">{new Date(video.createdAt).toLocaleDateString("ja-JP")}</span>
       </div>
       <button type="button" className="mt-2 block text-left" onClick={() => setOpen((v) => !v)}>
-        <p className="text-base font-semibold text-[#2E2D29]">{video.title || "（無題）"}</p>
-        {video.reason && <p className="mt-0.5 text-xs text-[#8B877F]">AI のねらい：{video.reason}</p>}
+        <p className="text-base font-semibold text-[#22292E]">{video.title || "（無題）"}</p>
+        {video.reason && <p className="mt-0.5 text-xs text-[#6F7981]">AI のねらい：{video.reason}</p>}
       </button>
 
       {video.videoUrl && (
@@ -141,15 +141,15 @@ export function VideoCard({ video, materials }: { video: SnsVideo; materials: Ma
           公開した動画を見る <Icon name="external" className="h-3 w-3" />
         </a>
       )}
-      {video.metrics && <p className="mt-1 text-xs text-[#2E2D29]">結果：再生 {video.metrics.views ?? "–"}・いいね {video.metrics.likes ?? "–"}・コメント {video.metrics.comments ?? "–"}{video.metrics.shares !== undefined ? `・シェア ${video.metrics.shares ?? "–"}` : ""}</p>}
+      {video.metrics && <p className="mt-1 text-xs text-[#22292E]">結果：再生 {video.metrics.views ?? "–"}・いいね {video.metrics.likes ?? "–"}・コメント {video.metrics.comments ?? "–"}{video.metrics.shares !== undefined ? `・シェア ${video.metrics.shares ?? "–"}` : ""}</p>}
 
       {open && (
         <div className="mt-3 space-y-3">
           {video.guard && video.guard.hits.length > 0 && <GuardNotes hits={video.guard.hits.filter((h) => h.text || h.reason)} />}
           {video.format === "long" && chapters.length > 0 && (
-            <div className="rounded-xl bg-[#FAF9F7] p-3 text-xs">
-              <p className="font-semibold text-[#2E2D29]">章立て</p>
-              <ol className="mt-1 list-decimal space-y-0.5 pl-5 text-[#6B6862]">
+            <div className="rounded-xl bg-[#F7F8F9] p-3 text-xs">
+              <p className="font-semibold text-[#22292E]">章立て</p>
+              <ol className="mt-1 list-decimal space-y-0.5 pl-5 text-[#5B656D]">
                 {chapters.map((c, i) => (
                   <li key={i}>
                     {c.title}（{c.minutes}分）{video.scenes.some((s) => s.chapter === i) ? "" : " … 台本はまだ"}
@@ -161,21 +161,21 @@ export function VideoCard({ video, materials }: { video: SnsVideo; materials: Ma
           <SceneStrip scenes={video.scenes} chapters={chapters.map((c) => c.title)} />
           {video.description && (
             <details className="text-xs">
-              <summary className="cursor-pointer text-[#6B6862]">説明文・ハッシュタグ</summary>
-              <p className="mt-1 whitespace-pre-wrap text-[#2E2D29]">{video.description}</p>
+              <summary className="cursor-pointer text-[#5B656D]">説明文・ハッシュタグ</summary>
+              <p className="mt-1 whitespace-pre-wrap text-[#22292E]">{video.description}</p>
               {video.hashtags.length > 0 && <p className="mt-1 text-[#3E5C76]">{video.hashtags.map((h) => `#${h}`).join(" ")}</p>}
             </details>
           )}
         </div>
       )}
 
-      {progress && <p className="mt-3 text-xs text-[#6B6862]">{progress}</p>}
+      {progress && <p className="mt-3 text-xs text-[#5B656D]">{progress}</p>}
       {error && <div className="mt-3"><ErrorNote>{error}</ErrorNote></div>}
       {video.errorMessage && !error && video.status !== "published" && <div className="mt-3"><ErrorNote>前回の送信で止まりました：{video.errorMessage}</ErrorNote></div>}
       {info && <p className="mt-3 rounded-xl bg-[#EAF3EE] px-3 py-2 text-xs text-[#2F6B4A]">{info}</p>}
 
       {editable && video.status !== "skipped" && (
-        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#F0EDE8] pt-3">
+        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#E4E8EB] pt-3">
           <Btn variant="outline" size="sm" disabled={busy !== null} onClick={() => setEditing(true)}>台本を直す</Btn>
           <div className="w-44">
             <Select value={video.voice} onChange={(v) => run("voice", async () => { await changeVideoVoiceAction(video.id, v); return "声を変えました。「準備する」でナレーションを作り直します"; })} options={VOICES.map((v) => ({ value: v.id, label: `声：${v.label}` }))} />
@@ -202,7 +202,7 @@ export function VideoCard({ video, materials }: { video: SnsVideo; materials: Ma
         </div>
       )}
       {video.status === "approved" && (
-        <div className="mt-3 flex items-center gap-2 border-t border-[#F0EDE8] pt-3">
+        <div className="mt-3 flex items-center gap-2 border-t border-[#E4E8EB] pt-3">
           <p className="flex-1 text-xs text-[#3E5C76]">承認済みです。媒体側の処理が終わりしだい公開されます（30分おきに確認します）</p>
           <Btn variant="ghost" size="sm" disabled={busy !== null} onClick={() => run("un", () => unapproveVideoAction(video.id))}>承認を取り消す</Btn>
         </div>
@@ -236,22 +236,22 @@ function SceneStrip({ scenes, chapters }: { scenes: VideoScene[]; chapters: stri
           const showChapter = chapters.length > 0 && (i === 0 || list[i - 1]?.chapter !== s.chapter);
           const thumb = s.materialUrl && s.materialType === "image" ? s.materialUrl : s.imageUrl;
           return (
-            <div key={s.key} className="flex gap-2 rounded-lg border border-[#F0EDE8] p-2">
-              <div className="h-16 w-16 shrink-0 overflow-hidden rounded bg-[#F4F3F0]">
+            <div key={s.key} className="flex gap-2 rounded-lg border border-[#E4E8EB] p-2">
+              <div className="h-16 w-16 shrink-0 overflow-hidden rounded bg-[#E4E8EB]">
                 {thumb ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={thumb} alt="" className="h-full w-full object-cover" />
                 ) : s.materialType === "video" ? (
-                  <div className="flex h-full items-center justify-center text-[10px] text-[#6B6862]">動画</div>
+                  <div className="flex h-full items-center justify-center text-[10px] text-[#5B656D]">動画</div>
                 ) : (
-                  <div className="flex h-full items-center justify-center p-1 text-center text-[9px] text-[#A5A198]">{s.error ?? "画像は準備で作ります"}</div>
+                  <div className="flex h-full items-center justify-center p-1 text-center text-[9px] text-[#8A949B]">{s.error ?? "画像は準備で作ります"}</div>
                 )}
               </div>
               <div className="min-w-0 flex-1 text-xs">
                 {showChapter && <p className="text-[10px] font-semibold text-[#8A5340]">{chapters[s.chapter]}</p>}
-                <p className="font-semibold text-[#2E2D29]">{s.caption || "（テロップなし）"}</p>
-                <p className="line-clamp-2 text-[#6B6862]">{s.narration}</p>
-                <div className="mt-0.5 flex items-center gap-2 text-[10px] text-[#A5A198]">
+                <p className="font-semibold text-[#22292E]">{s.caption || "（テロップなし）"}</p>
+                <p className="line-clamp-2 text-[#5B656D]">{s.narration}</p>
+                <div className="mt-0.5 flex items-center gap-2 text-[10px] text-[#8A949B]">
                   <span>{sceneSeconds(s)}秒</span>
                   {s.audioUrl ? <audio src={s.audioUrl} controls className="h-6 w-36" /> : <span>ナレーションは準備で作ります</span>}
                 </div>
@@ -261,7 +261,7 @@ function SceneStrip({ scenes, chapters }: { scenes: VideoScene[]; chapters: stri
         })}
       </div>
       {scenes.length > 8 && (
-        <button type="button" className="mt-2 text-xs text-[#6B6862] underline" onClick={() => setAll((v) => !v)}>
+        <button type="button" className="mt-2 text-xs text-[#5B656D] underline" onClick={() => setAll((v) => !v)}>
           {all ? "閉じる" : `残り${scenes.length - 8}場面も見る`}
         </button>
       )}
@@ -295,9 +295,9 @@ function ScriptEditor({ video, materials, onClose, onSaved }: { video: SnsVideo;
           <Input value={tags} onChange={(e) => setTags(e.target.value)} />
         </div>
         {scenes.map((s, i) => (
-          <div key={s.key} className="rounded-xl border border-[#F0EDE8] p-3">
+          <div key={s.key} className="rounded-xl border border-[#E4E8EB] p-3">
             <div className="flex items-center gap-2">
-              <span className="text-[10px] text-[#A5A198]">場面{i + 1}</span>
+              <span className="text-[10px] text-[#8A949B]">場面{i + 1}</span>
               <button type="button" className="ml-auto text-[10px] text-[#A8705A] underline" onClick={() => setScenes(scenes.filter((_, k) => k !== i))}>
                 この場面を消す
               </button>
@@ -343,9 +343,9 @@ function ApproveVideoDialog({ video, onClose, onApprove }: { video: SnsVideo; on
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()} title={`${name}に投稿しますか？`} description="承認すると、選んだ公開範囲で投稿します">
       <div className="space-y-3 text-sm">
-        <dl className="space-y-1 rounded-xl bg-[#FAF9F7] p-3 text-xs">
-          <div className="flex gap-2"><dt className="w-16 shrink-0 text-[#8B877F]">タイトル</dt><dd className="text-[#2E2D29]">{video.title}</dd></div>
-          <div className="flex gap-2"><dt className="w-16 shrink-0 text-[#8B877F]">長さ</dt><dd className="text-[#2E2D29]">{video.durationSec ? fmtSec(video.durationSec) : "–"}</dd></div>
+        <dl className="space-y-1 rounded-xl bg-[#F7F8F9] p-3 text-xs">
+          <div className="flex gap-2"><dt className="w-16 shrink-0 text-[#6F7981]">タイトル</dt><dd className="text-[#22292E]">{video.title}</dd></div>
+          <div className="flex gap-2"><dt className="w-16 shrink-0 text-[#6F7981]">長さ</dt><dd className="text-[#22292E]">{video.durationSec ? fmtSec(video.durationSec) : "–"}</dd></div>
         </dl>
         {opts.length > 1 && (
           <div>
@@ -353,9 +353,9 @@ function ApproveVideoDialog({ video, onClose, onApprove }: { video: SnsVideo; on
             <Select value={privacy} onChange={setPrivacy} options={opts} />
           </div>
         )}
-        {video.guard?.level === "yellow" && <p className="rounded-xl bg-[#FBF4E4] px-3 py-2 text-xs text-[#8A6A1E]">表現チェックで「要確認」の箇所があります。内容を確かめてから承認してください。</p>}
-        <p className="text-[11px] leading-relaxed text-[#8B877F]">AI で作った画像・音声を含む動画です。{video.platform === "youtube" ? "YouTube には「改変・合成されたコンテンツ」として申告します。" : video.platform === "tiktok" ? "TikTok には「AI 生成コンテンツ」として申告します。" : ""}</p>
-        <label className="flex items-start gap-2 text-xs text-[#2E2D29]">
+        {video.guard?.level === "yellow" && <p className="rounded-xl bg-[#FBF4E4] px-3 py-2 text-xs text-[#6F4F10]">表現チェックで「要確認」の箇所があります。内容を確かめてから承認してください。</p>}
+        <p className="text-[11px] leading-relaxed text-[#6F7981]">AI で作った画像・音声を含む動画です。{video.platform === "youtube" ? "YouTube には「改変・合成されたコンテンツ」として申告します。" : video.platform === "tiktok" ? "TikTok には「AI 生成コンテンツ」として申告します。" : ""}</p>
+        <label className="flex items-start gap-2 text-xs text-[#22292E]">
           <Checkbox checked={ok} onChange={setOk} />
           <span>動画・台本・表現チェックの指摘を確認し、この内容と公開範囲で投稿して問題ないことを確かめました{video.platform === "tiktok" ? "（TikTok の音楽の利用に関する確認にも同意します）" : ""}</span>
         </label>

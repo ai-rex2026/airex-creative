@@ -10,8 +10,8 @@ import type { CitationCheck, CitationSource } from "@/lib/meo-ops/citations";
 const STATUS: Record<CitationSource["status"], [string, string]> = {
   match: ["一致", "bg-[#EAF3EE] text-[#2F6B4A]"],
   mismatch: ["ずれあり", "bg-[#FBEDE9] text-[#A8705A]"],
-  partial: ["一部のみ", "bg-[#FBF4E4] text-[#8A6A1E]"],
-  missing: ["未掲載", "bg-[#F4F3F0] text-[#8B877F]"],
+  partial: ["一部のみ", "bg-[#FBF4E4] text-[#6F4F10]"],
+  missing: ["未掲載", "bg-[#E4E8EB] text-[#6F7981]"],
 };
 
 /**
@@ -51,10 +51,10 @@ export function CitationCheckView({ storeId, checks, remaining, limit }: { store
           <div>
             <SectionTitle>基準（Googleビジネスプロフィール）</SectionTitle>
             <dl className="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
-              <div><dt className="inline text-[#8B877F]">店名：</dt><dd className="inline text-[#2E2D29]">{data.store.name}</dd></div>
-              <div><dt className="inline text-[#8B877F]">電話：</dt><dd className="inline text-[#2E2D29]">{data.store.phoneNumber ?? "（未取得）"}</dd></div>
-              <div className="sm:col-span-2"><dt className="inline text-[#8B877F]">住所：</dt><dd className="inline text-[#2E2D29]">{data.store.address ?? "（未取得）"}</dd></div>
-              <div className="sm:col-span-2"><dt className="inline text-[#8B877F]">公式サイト：</dt><dd className="inline text-[#2E2D29]">{data.store.websiteUrl ?? "（未取得）"}</dd></div>
+              <div><dt className="inline text-[#6F7981]">店名：</dt><dd className="inline text-[#22292E]">{data.store.name}</dd></div>
+              <div><dt className="inline text-[#6F7981]">電話：</dt><dd className="inline text-[#22292E]">{data.store.phoneNumber ?? "（未取得）"}</dd></div>
+              <div className="sm:col-span-2"><dt className="inline text-[#6F7981]">住所：</dt><dd className="inline text-[#22292E]">{data.store.address ?? "（未取得）"}</dd></div>
+              <div className="sm:col-span-2"><dt className="inline text-[#6F7981]">公式サイト：</dt><dd className="inline text-[#22292E]">{data.store.websiteUrl ?? "（未取得）"}</dd></div>
             </dl>
           </div>
           <div className="flex shrink-0 flex-col items-end gap-1">
@@ -62,7 +62,7 @@ export function CitationCheckView({ storeId, checks, remaining, limit }: { store
               {running ? <Icon name="loader" /> : <Icon name="search" />}
               {running ? "確認中（2〜3分）" : "各媒体の掲載を確認する"}
             </Btn>
-            <span className="text-[11px] text-[#8B877F]">今月あと {remaining} / {limit} 回（web検索つきのAI問い合わせ）</span>
+            <span className="text-[11px] text-[#6F7981]">今月あと {remaining} / {limit} 回（web検索つきのAI問い合わせ）</span>
           </div>
         </div>
         {error && <div className="mt-3"><ErrorNote>{error}</ErrorNote></div>}
@@ -77,12 +77,12 @@ export function CitationCheckView({ storeId, checks, remaining, limit }: { store
             <Tile label="未掲載の媒体" value={`${missing.length} 件`} tone={missing.length ? "warn" : "ok"} />
           </div>
           <Card>
-            <p className="text-xs text-[#8B877F]">{new Date(latest.createdAt).toLocaleString("ja-JP")} 確認（{latest.engine}）</p>
-            {latest.summary && <p className="mt-1 text-sm leading-relaxed text-[#2E2D29]">{latest.summary}</p>}
+            <p className="text-xs text-[#6F7981]">{new Date(latest.createdAt).toLocaleString("ja-JP")} 確認（{latest.engine}）</p>
+            {latest.summary && <p className="mt-1 text-sm leading-relaxed text-[#22292E]">{latest.summary}</p>}
             <div className="mt-3 overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-xs text-[#8B877F]">
+                  <tr className="text-left text-xs text-[#6F7981]">
                     <th className="py-2 pr-3 font-medium">媒体</th>
                     <th className="py-2 pr-3 font-medium">判定</th>
                     <th className="py-2 pr-3 font-medium">住所</th>
@@ -95,15 +95,15 @@ export function CitationCheckView({ storeId, checks, remaining, limit }: { store
                   {latest.sources.map((s, i) => {
                     const [t, cls] = STATUS[s.status];
                     return (
-                      <tr key={i} className="border-t border-[#F0EDE8] align-top">
+                      <tr key={i} className="border-t border-[#E4E8EB] align-top">
                         <td className="py-2 pr-3 whitespace-nowrap">
-                          {s.url ? <a href={s.url} target="_blank" rel="noreferrer" className="text-[#2E2D29] underline">{s.name}</a> : <span className="text-[#2E2D29]">{s.name}</span>}
+                          {s.url ? <a href={s.url} target="_blank" rel="noreferrer" className="text-[#22292E] underline">{s.name}</a> : <span className="text-[#22292E]">{s.name}</span>}
                         </td>
                         <td className="py-2 pr-3"><span className={cn("whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold", cls)}>{t}</span></td>
-                        <td className="py-2 pr-3 text-xs text-[#6B6862]">{s.address ?? "–"}</td>
-                        <td className="py-2 pr-3 text-xs text-[#6B6862] whitespace-nowrap">{s.phone ?? "–"}</td>
-                        <td className="py-2 pr-3 text-xs text-[#6B6862]">{s.hours ?? "–"}</td>
-                        <td className="py-2 pr-3 text-xs text-[#2E2D29]">
+                        <td className="py-2 pr-3 text-xs text-[#5B656D]">{s.address ?? "–"}</td>
+                        <td className="py-2 pr-3 text-xs text-[#5B656D] whitespace-nowrap">{s.phone ?? "–"}</td>
+                        <td className="py-2 pr-3 text-xs text-[#5B656D]">{s.hours ?? "–"}</td>
+                        <td className="py-2 pr-3 text-xs text-[#22292E]">
                           {s.issues.length ? <ul className="list-disc pl-4">{s.issues.map((x, j) => <li key={j}>{x}</li>)}</ul> : s.status === "missing" ? "登録を検討（この媒体の管理画面から）" : "–"}
                         </td>
                       </tr>
@@ -112,10 +112,10 @@ export function CitationCheckView({ storeId, checks, remaining, limit }: { store
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-[11px] leading-relaxed text-[#A5A198]">※ web 検索つきの AI が集めた掲載内容をもとに照合しています。見落としや読み違いがあり得るので、修正の前に各媒体のページで実際の表示を確認してください。修正は各媒体の管理画面から行います（このツールからは書き換えません）。</p>
+            <p className="mt-3 text-[11px] leading-relaxed text-[#8A949B]">※ web 検索つきの AI が集めた掲載内容をもとに照合しています。見落としや読み違いがあり得るので、修正の前に各媒体のページで実際の表示を確認してください。修正は各媒体の管理画面から行います（このツールからは書き換えません）。</p>
           </Card>
           {checks.filter((c) => c.status === "completed").length > 1 && (
-            <p className="text-xs text-[#8B877F]">
+            <p className="text-xs text-[#6F7981]">
               これまでの確認：{checks.filter((c) => c.status === "completed").map((c) => `${new Date(c.createdAt).toLocaleDateString("ja-JP")}（ずれ ${c.sources.filter((s) => s.status === "mismatch" || s.status === "partial").length}件）`).join("、")}
             </p>
           )}
@@ -124,8 +124,8 @@ export function CitationCheckView({ storeId, checks, remaining, limit }: { store
         !lastFailed && (
           <Card className="border-dashed text-center">
             <Icon name="checkCircle" className="mx-auto h-8 w-8 text-[#C7C3BA]" />
-            <p className="mt-3 text-sm font-medium text-[#2E2D29]">まだ確認していません</p>
-            <p className="mt-1 text-sm text-[#8B877F]">上のボタンから、各媒体の掲載情報を集めて Google の情報と照合します</p>
+            <p className="mt-3 text-sm font-medium text-[#22292E]">まだ確認していません</p>
+            <p className="mt-1 text-sm text-[#6F7981]">上のボタンから、各媒体の掲載情報を集めて Google の情報と照合します</p>
           </Card>
         )
       )}
@@ -135,9 +135,9 @@ export function CitationCheckView({ storeId, checks, remaining, limit }: { store
 
 function Tile({ label, value, tone }: { label: string; value: string; tone?: "ok" | "ng" | "warn" }) {
   return (
-    <div className="rounded-2xl border border-[#E8E5E0] bg-white p-4">
-      <p className="text-[11px] text-[#8B877F]">{label}</p>
-      <p className={cn("mt-0.5 text-xl font-black", tone === "ok" ? "text-[#2F6B4A]" : tone === "ng" ? "text-[#A8705A]" : tone === "warn" ? "text-[#8A6A1E]" : "text-[#2E2D29]")}>{value}</p>
+    <div className="rounded-2xl border border-[#B8C0C6] bg-white p-4">
+      <p className="text-[11px] text-[#6F7981]">{label}</p>
+      <p className={cn("mt-0.5 text-xl font-black", tone === "ok" ? "text-[#2F6B4A]" : tone === "ng" ? "text-[#A8705A]" : tone === "warn" ? "text-[#6F4F10]" : "text-[#22292E]")}>{value}</p>
     </div>
   );
 }

@@ -115,7 +115,7 @@ export function GbpLink({ storeId, connected, linkedLocationName }: { storeId: s
       router.refresh();
     });
 
-  const box = "rounded-xl border border-[#E8E5E0] bg-[#F4F3F0] p-3 text-sm text-[#2E2D29]";
+  const box = "rounded-xl border border-[#B8C0C6] bg-[#E4E8EB] p-3 text-sm text-[#22292E]";
 
   return (
     <div className="space-y-3">
@@ -124,13 +124,13 @@ export function GbpLink({ storeId, connected, linkedLocationName }: { storeId: s
 
       {!connected ? (
         <div className="space-y-3">
-          <p className="rounded-xl border border-dashed border-[#D8D4CC] bg-[#FAF9F7] p-3 text-sm leading-relaxed text-[#6B6862]">
+          <p className="rounded-xl border border-dashed border-[#B8C0C6] bg-[#F7F8F9] p-3 text-sm leading-relaxed text-[#5B656D]">
             店舗を管理しているGoogleアカウントで連携すると、店舗の基本情報・クチコミ・表示回数などを読み取れます（この段階では読み取りのみで、Google側の情報は書き換えません）。連携するまでは、Googleマップの公開データ（星・クチコミ件数・写真枚数・近隣競合）で運用状況を記録します。
           </p>
           <a href={startUrl}>
             <Btn>Googleで連携する</Btn>
           </a>
-          <p className="text-xs text-[#8B877F]">現在テスト運用中のため、事前に登録したアカウントのみ連携できます。</p>
+          <p className="text-xs text-[#6F7981]">現在テスト運用中のため、事前に登録したアカウントのみ連携できます。</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -141,10 +141,10 @@ export function GbpLink({ storeId, connected, linkedLocationName }: { storeId: s
           {overview?.error && <ErrorNote>{overview.error}</ErrorNote>}
 
           {linkedLocationName ? (
-            <div className="space-y-2 rounded-xl border border-[#E8E5E0] bg-white p-3 text-sm text-[#2E2D29]">
+            <div className="space-y-2 rounded-xl border border-[#B8C0C6] bg-white p-3 text-sm text-[#22292E]">
               <p className="font-semibold">{overview?.location?.title || "紐付け済みの店舗"}</p>
               {overview?.location && (
-                <dl className="space-y-1 text-xs text-[#6B6862]">
+                <dl className="space-y-1 text-xs text-[#5B656D]">
                   {overview.location.address && <div>住所：{overview.location.address}</div>}
                   {overview.location.phone && <div>電話：{overview.location.phone}</div>}
                   {overview.location.website && <div className="break-all">サイト：{overview.location.website}</div>}
@@ -152,7 +152,7 @@ export function GbpLink({ storeId, connected, linkedLocationName }: { storeId: s
                   <div>営業時間：{overview.location.hasHours ? "登録あり" : "未登録"}</div>
                 </dl>
               )}
-              {overview && <p className="text-xs text-[#8B877F]">取り込み済みのクチコミ：{overview.reviewCount}件</p>}
+              {overview && <p className="text-xs text-[#6F7981]">取り込み済みのクチコミ：{overview.reviewCount}件</p>}
               <div className="flex flex-wrap gap-2 pt-1">
                 <Btn size="sm" variant="outline" onClick={sync} disabled={busy !== null}>
                   {busy === "sync" ? "取り込み中…" : "クチコミを取り込む"}
@@ -169,12 +169,12 @@ export function GbpLink({ storeId, connected, linkedLocationName }: { storeId: s
               </Btn>
               {listErrors.length > 0 && <ErrorNote>{listErrors.join(" / ")}</ErrorNote>}
               {locations && locations.length > 0 && (
-                <ul className="divide-y divide-[#F0EEEA] rounded-xl border border-[#E8E5E0] bg-white">
+                <ul className="divide-y divide-[#E4E8EB] rounded-xl border border-[#B8C0C6] bg-white">
                   {locations.map((l) => (
                     <li key={`${l.account}/${l.name}`} className="flex items-center justify-between gap-3 p-3">
                       <div className="min-w-0 text-sm">
-                        <p className="truncate font-semibold text-[#2E2D29]">{l.title || l.name}</p>
-                        {l.address && <p className="truncate text-xs text-[#8B877F]">{l.address}</p>}
+                        <p className="truncate font-semibold text-[#22292E]">{l.title || l.name}</p>
+                        {l.address && <p className="truncate text-xs text-[#6F7981]">{l.address}</p>}
                       </div>
                       <Btn size="sm" onClick={() => link(l)} disabled={busy !== null}>
                         {busy === `link:${l.name}` ? "紐付け中…" : "この店舗にする"}
@@ -187,7 +187,7 @@ export function GbpLink({ storeId, connected, linkedLocationName }: { storeId: s
           )}
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <a href={startUrl} className="text-xs text-[#6B6862] underline">
+            <a href={startUrl} className="text-xs text-[#5B656D] underline">
               別のGoogleアカウントで連携し直す
             </a>
             <button type="button" onClick={disconnect} disabled={busy !== null} className="text-xs text-[#A8705A] underline disabled:opacity-50">

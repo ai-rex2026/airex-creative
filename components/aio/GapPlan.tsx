@@ -81,7 +81,7 @@ export function GapPlan({ project, gap, plans, hasResults }: { project: AioProje
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <SectionTitle>ギャップ分析と月次コンテンツ計画</SectionTitle>
-          <p className="mt-1 text-xs leading-relaxed text-[#8B877F]">実測の結果から「競合にはあって自社にはない情報」を特定し、来月に作るコンテンツ（PR／自社サイト記事／note／アンケート記事 など）を計画します。公開は人が行います</p>
+          <p className="mt-1 text-xs leading-relaxed text-[#6F7981]">実測の結果から「競合にはあって自社にはない情報」を特定し、来月に作るコンテンツ（PR／自社サイト記事／note／アンケート記事 など）を計画します。公開は人が行います</p>
         </div>
         <div className="flex shrink-0 gap-2">
           <Btn variant="outline" size="sm" onClick={analyze} disabled={analyzing || !hasResults} title={!hasResults ? "先に実測してください" : undefined}>
@@ -95,33 +95,33 @@ export function GapPlan({ project, gap, plans, hasResults }: { project: AioProje
         </div>
       </div>
       {error && <div className="mt-3"><ErrorNote>{error}</ErrorNote></div>}
-      {(analyzing || planning) && <p className="mt-2 text-xs text-[#6B6862]">AI が考えています（1分ほど）</p>}
+      {(analyzing || planning) && <p className="mt-2 text-xs text-[#5B656D]">AI が考えています（1分ほど）</p>}
 
       {gap && (
-        <div className="mt-4 rounded-xl bg-[#FAF9F7] p-4">
-          <p className="text-xs text-[#8B877F]">ギャップ分析（{gap.period} の実測より・{new Date(gap.createdAt).toLocaleDateString("ja-JP")}）</p>
-          <p className="mt-1 text-sm leading-relaxed text-[#2E2D29]">{gap.summary}</p>
+        <div className="mt-4 rounded-xl bg-[#F7F8F9] p-4">
+          <p className="text-xs text-[#6F7981]">ギャップ分析（{gap.period} の実測より・{new Date(gap.createdAt).toLocaleDateString("ja-JP")}）</p>
+          <p className="mt-1 text-sm leading-relaxed text-[#22292E]">{gap.summary}</p>
           <div className="mt-3 grid gap-3 lg:grid-cols-2">
             <div>
-              <p className="text-xs font-semibold text-[#2E2D29]">競合にあって自社にない情報</p>
+              <p className="text-xs font-semibold text-[#22292E]">競合にあって自社にない情報</p>
               <ul className="mt-1.5 space-y-2">
                 {gap.gaps.map((g, i) => (
-                  <li key={i} className="rounded-lg border border-[#E8E5E0] bg-white p-2.5">
-                    <p className="text-sm font-semibold text-[#2E2D29]">{g.topic}</p>
-                    <p className="mt-0.5 text-[11px] leading-relaxed text-[#6B6862]">{g.evidence}</p>
-                    <p className="mt-1 text-xs text-[#2E2D29]">→ {g.idea}<span className="ml-1 rounded-full bg-[#F4F3F0] px-1.5 py-0.5 text-[10px] text-[#6B6862]">{g.media}</span></p>
+                  <li key={i} className="rounded-lg border border-[#B8C0C6] bg-white p-2.5">
+                    <p className="text-sm font-semibold text-[#22292E]">{g.topic}</p>
+                    <p className="mt-0.5 text-[11px] leading-relaxed text-[#5B656D]">{g.evidence}</p>
+                    <p className="mt-1 text-xs text-[#22292E]">→ {g.idea}<span className="ml-1 rounded-full bg-[#E4E8EB] px-1.5 py-0.5 text-[10px] text-[#5B656D]">{g.media}</span></p>
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <p className="text-xs font-semibold text-[#2E2D29]">アプローチする媒体</p>
+              <p className="text-xs font-semibold text-[#22292E]">アプローチする媒体</p>
               <ul className="mt-1.5 space-y-2">
                 {gap.mediaTargets.map((m, i) => (
-                  <li key={i} className="rounded-lg border border-[#E8E5E0] bg-white p-2.5">
-                    <p className="text-sm font-semibold text-[#2E2D29]">{m.domain}</p>
-                    <p className="mt-0.5 text-[11px] text-[#6B6862]">{m.reason}</p>
-                    <p className="mt-1 text-xs text-[#2E2D29]">→ {m.action}</p>
+                  <li key={i} className="rounded-lg border border-[#B8C0C6] bg-white p-2.5">
+                    <p className="text-sm font-semibold text-[#22292E]">{m.domain}</p>
+                    <p className="mt-0.5 text-[11px] text-[#5B656D]">{m.reason}</p>
+                    <p className="mt-1 text-xs text-[#22292E]">→ {m.action}</p>
                   </li>
                 ))}
               </ul>
@@ -133,20 +133,20 @@ export function GapPlan({ project, gap, plans, hasResults }: { project: AioProje
       {plans.length > 0 && plan && (
         <div className="mt-4">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm font-semibold text-[#2E2D29]">コンテンツ計画</p>
+            <p className="text-sm font-semibold text-[#22292E]">コンテンツ計画</p>
             {plans.map((p, i) => (
-              <button key={p.id} type="button" onClick={() => setPlanIdx(i)} className={cn("rounded-full px-3 py-1 text-xs", i === planIdx ? "bg-[#2E2D29] text-white" : "bg-[#F4F3F0] text-[#6B6862]")}>
+              <button key={p.id} type="button" onClick={() => setPlanIdx(i)} className={cn("rounded-full px-3 py-1 text-xs", i === planIdx ? "bg-[#6F4F10] text-white" : "bg-[#E4E8EB] text-[#5B656D]")}>
                 {p.month}
               </button>
             ))}
-            <span className="ml-auto text-[11px] text-[#A5A198]">
+            <span className="ml-auto text-[11px] text-[#8A949B]">
               {plan.items.filter((i) => i.status !== "planned").length} / {plan.items.length} 本 着手
             </span>
           </div>
           <div className="mt-2 overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-xs text-[#8B877F]">
+                <tr className="text-left text-xs text-[#6F7981]">
                   <th className="py-2 pr-3 font-medium">週</th>
                   <th className="py-2 pr-3 font-medium">種類</th>
                   <th className="py-2 pr-3 font-medium">タイトル／答える問い</th>
@@ -156,16 +156,16 @@ export function GapPlan({ project, gap, plans, hasResults }: { project: AioProje
               </thead>
               <tbody>
                 {plan.items.map((it) => (
-                  <tr key={it.id} className={cn("border-t border-[#F0EDE8] align-top", it.status === "done" && "opacity-60")}>
-                    <td className="py-2 pr-3 text-xs text-[#6B6862]">第{it.week}週</td>
-                    <td className="py-2 pr-3"><span className="whitespace-nowrap rounded-full bg-[#F4F3F0] px-2 py-0.5 text-[10px] text-[#6B6862]">{label(it.kind)}</span></td>
+                  <tr key={it.id} className={cn("border-t border-[#E4E8EB] align-top", it.status === "done" && "opacity-60")}>
+                    <td className="py-2 pr-3 text-xs text-[#5B656D]">第{it.week}週</td>
+                    <td className="py-2 pr-3"><span className="whitespace-nowrap rounded-full bg-[#E4E8EB] px-2 py-0.5 text-[10px] text-[#5B656D]">{label(it.kind)}</span></td>
                     <td className="py-2 pr-3">
-                      <p className="font-medium text-[#2E2D29]">{it.title}</p>
-                      <p className="text-[11px] text-[#8B877F]">問い: {it.target}</p>
-                      <p className="text-[11px] text-[#A5A198]">{it.outline}</p>
+                      <p className="font-medium text-[#22292E]">{it.title}</p>
+                      <p className="text-[11px] text-[#6F7981]">問い: {it.target}</p>
+                      <p className="text-[11px] text-[#8A949B]">{it.outline}</p>
                     </td>
                     <td className="py-2 pr-3 text-xs whitespace-nowrap">
-                      {it.status === "planned" ? <span className="text-[#A5A198]">未着手</span> : it.status === "drafted" ? <span className="text-[#8A6A1E]">下書きあり</span> : <span className="text-[#2F6B4A]">掲載済み</span>}
+                      {it.status === "planned" ? <span className="text-[#8A949B]">未着手</span> : it.status === "drafted" ? <span className="text-[#6F4F10]">下書きあり</span> : <span className="text-[#2F6B4A]">掲載済み</span>}
                     </td>
                     <td className="py-2 pr-0 text-right whitespace-nowrap">
                       {it.status === "planned" ? (
@@ -178,11 +178,11 @@ export function GapPlan({ project, gap, plans, hasResults }: { project: AioProje
                           掲載した
                         </button>
                       ) : (
-                        <button type="button" className="text-xs text-[#6B6862] underline" onClick={() => updateAioPlanItemAction(project.id, plan.id, it.id, { status: "drafted" }).then(() => router.refresh())}>
+                        <button type="button" className="text-xs text-[#5B656D] underline" onClick={() => updateAioPlanItemAction(project.id, plan.id, it.id, { status: "drafted" }).then(() => router.refresh())}>
                           戻す
                         </button>
                       )}
-                      <button type="button" className="ml-2 text-xs text-[#A5A198] underline" onClick={() => removeAioPlanItemAction(project.id, plan.id, it.id).then(() => router.refresh())}>
+                      <button type="button" className="ml-2 text-xs text-[#8A949B] underline" onClick={() => removeAioPlanItemAction(project.id, plan.id, it.id).then(() => router.refresh())}>
                         外す
                       </button>
                     </td>
@@ -191,7 +191,7 @@ export function GapPlan({ project, gap, plans, hasResults }: { project: AioProje
               </tbody>
             </table>
           </div>
-          <p className="mt-2 text-[11px] text-[#A5A198]">「下書きを作る」で作った文章は下の「下書き」に並びます。アンケート記事は設問から先に作り、回収した結果を人が入れて完成させます（結果の数字は AI が作りません）</p>
+          <p className="mt-2 text-[11px] text-[#8A949B]">「下書きを作る」で作った文章は下の「下書き」に並びます。アンケート記事は設問から先に作り、回収した結果を人が入れて完成させます（結果の数字は AI が作りません）</p>
         </div>
       )}
     </Card>

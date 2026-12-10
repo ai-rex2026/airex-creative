@@ -57,21 +57,21 @@ export default function MeoSettingsPage() {
       />
       {saveError && <ErrorNote>{saveError}</ErrorNote>}
 
-      <section className="space-y-4 rounded-2xl border border-[#E8E5E0] bg-white p-5">
+      <section className="space-y-4 rounded-2xl border border-[#B8C0C6] bg-white p-5">
         <div>
-          <p className="flex items-center gap-2 text-sm font-semibold text-[#2E2D29]">
+          <p className="flex items-center gap-2 text-sm font-semibold text-[#22292E]">
             Googleビジネスプロフィール連携
             <GbpStatusBadge status={data.store.gbpStatus} />
           </p>
-          <p className="mt-1 text-xs text-[#8B877F]">連携すると、クチコミの取得・返信の送信・投稿の配信がこの画面から行えます。</p>
+          <p className="mt-1 text-xs text-[#6F7981]">連携すると、クチコミの取得・返信の送信・投稿の配信がこの画面から行えます。</p>
         </div>
         <GbpLink storeId={storeId} connected={data.gbpConnected} linkedLocationName={data.gbpLocationName} />
       </section>
 
-      <section className="space-y-4 rounded-2xl border border-[#E8E5E0] bg-white p-5">
+      <section className="space-y-4 rounded-2xl border border-[#B8C0C6] bg-white p-5">
         <div>
-          <p className="text-sm font-semibold text-[#2E2D29]">AI返信の設定</p>
-          <p className="mt-0.5 text-xs text-[#8B877F]">クチコミ返信をAIが下書きする際の、トーンと語彙を指定します</p>
+          <p className="text-sm font-semibold text-[#22292E]">AI返信の設定</p>
+          <p className="mt-0.5 text-xs text-[#6F7981]">クチコミ返信をAIが下書きする際の、トーンと語彙を指定します</p>
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="reply-tone">返信のトーン</Label>
@@ -85,7 +85,7 @@ export default function MeoSettingsPage() {
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="reply-keywords">返信に含めたい言葉</Label>
-          <p className="text-xs text-[#8B877F]">店舗の強みやサービス名を入れておくと、返信に自然に反映されます</p>
+          <p className="text-xs text-[#6F7981]">店舗の強みやサービス名を入れておくと、返信に自然に反映されます</p>
           <TagInput id="reply-keywords" values={settings.keywords} placeholder="例: 丁寧なカウンセリング（Enterで追加）" onChange={(keywords) => setSettings((p) => ({ ...p, keywords }))} />
         </div>
         <div className="space-y-1.5">
@@ -102,19 +102,19 @@ export default function MeoSettingsPage() {
         </div>
       </section>
 
-      <section className="space-y-3 rounded-2xl border border-[#E8E5E0] bg-white p-5">
+      <section className="space-y-3 rounded-2xl border border-[#B8C0C6] bg-white p-5">
         <div>
-          <p className="text-sm font-semibold text-[#2E2D29]">LINE通知</p>
-          <p className="mt-0.5 text-xs text-[#8B877F]">連携済みのLINEアカウントへ、運用に必要な通知を届けます（LINE連携は準備中です。設定は先に保存できます）</p>
+          <p className="text-sm font-semibold text-[#22292E]">LINE通知</p>
+          <p className="mt-0.5 text-xs text-[#6F7981]">連携済みのLINEアカウントへ、運用に必要な通知を届けます（LINE連携は準備中です。設定は先に保存できます）</p>
         </div>
         <ul className="space-y-1">
           {NOTIFICATIONS.map((n) => (
-            <li key={n.key} className="flex items-center justify-between gap-4 rounded-xl px-3 py-3 transition-colors hover:bg-[#FAF9F7]">
+            <li key={n.key} className="flex items-center justify-between gap-4 rounded-xl px-3 py-3 transition-colors hover:bg-[#F7F8F9]">
               <div>
                 <Label htmlFor={`notify-${n.key}`} className="cursor-pointer">
                   {n.label}
                 </Label>
-                <p className="mt-0.5 text-xs text-[#8B877F]">{n.description}</p>
+                <p className="mt-0.5 text-xs text-[#6F7981]">{n.description}</p>
               </div>
               <Switch id={`notify-${n.key}`} checked={notifications[n.key]} onChange={(v) => setNotifications((p) => ({ ...p, [n.key]: v }))} />
             </li>

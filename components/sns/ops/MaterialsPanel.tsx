@@ -67,7 +67,7 @@ export function MaterialsPanel({ materials }: { materials: Material[] }) {
     <div className="space-y-5">
       <Card>
         <SectionTitle>素材を集める</SectionTitle>
-        <p className="mt-1 text-xs leading-relaxed text-[#8B877F]">
+        <p className="mt-1 text-xs leading-relaxed text-[#6F7981]">
           動画・投稿の台本は、ここにある写真・動画・メモから AI が選んで組み立てます。説明（何の写真か）を書いておくと、合う場面に使われます。Google マップの写真は、自社がビジネスプロフィールに載せたものだけを取り込みます（お客様が投稿した写真は著作権と Google の規約上、使いません）。
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -83,14 +83,14 @@ export function MaterialsPanel({ materials }: { materials: Material[] }) {
               {label}から取り込む
             </Btn>
           ))}
-          <label className={cn("inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg bg-[#2E2D29] px-3 text-xs font-semibold text-white", busy !== null && "pointer-events-none opacity-50")}>
+          <label className={cn("inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg bg-[#6F4F10] px-3 text-xs font-semibold text-white", busy !== null && "pointer-events-none opacity-50")}>
             {busy === "upload" ? <Icon name="loader" /> : <Icon name="imagePlus" className="h-3.5 w-3.5" />} 写真・動画をアップロード
             <input type="file" multiple accept="image/png,image/jpeg,image/webp,video/mp4,video/quicktime" className="hidden" onChange={(e) => e.target.files?.length && upload(e.target.files)} />
           </label>
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <div className="space-y-2 rounded-xl bg-[#FAF9F7] p-3">
-            <p className="text-xs font-semibold text-[#2E2D29]">事実・データのメモ（台本の根拠になります）</p>
+          <div className="space-y-2 rounded-xl bg-[#F7F8F9] p-3">
+            <p className="text-xs font-semibold text-[#22292E]">事実・データのメモ（台本の根拠になります）</p>
             <Input value={note.title} onChange={(e) => setNote({ ...note, title: e.target.value })} placeholder="見出し（例：料金、こだわり、よくある質問）" />
             <Textarea rows={3} value={note.body} onChange={(e) => setNote({ ...note, body: e.target.value })} placeholder="事実・数字・話したいこと（ここに無い事実は台本で使いません）" />
             <div className="flex justify-end">
@@ -99,8 +99,8 @@ export function MaterialsPanel({ materials }: { materials: Material[] }) {
               </Btn>
             </div>
           </div>
-          <div className="space-y-2 rounded-xl bg-[#FAF9F7] p-3">
-            <p className="text-xs font-semibold text-[#2E2D29]">AI で写真を作る（文字は入れません）</p>
+          <div className="space-y-2 rounded-xl bg-[#F7F8F9] p-3">
+            <p className="text-xs font-semibold text-[#22292E]">AI で写真を作る（文字は入れません）</p>
             <Textarea rows={3} value={ai.prompt} onChange={(e) => setAi({ ...ai, prompt: e.target.value })} placeholder="どんな写真か（例：木のカウンターに並んだ焼き菓子、朝の柔らかい光）" />
             <div className="flex items-center justify-between gap-2">
               <div className="w-40">
@@ -124,7 +124,7 @@ export function MaterialsPanel({ materials }: { materials: Material[] }) {
           </div>
         </div>
         {list.length === 0 ? (
-          <p className="mt-3 text-xs text-[#8B877F]">まだ素材がありません</p>
+          <p className="mt-3 text-xs text-[#6F7981]">まだ素材がありません</p>
         ) : (
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {list.map((m) => (
@@ -143,31 +143,31 @@ function MaterialTile({ m }: { m: Material }) {
   const [title, setTitle] = useState(m.title);
   const [body, setBody] = useState(m.body);
   return (
-    <div className="rounded-xl border border-[#F0EDE8] p-2 text-xs">
-      <div className="aspect-square overflow-hidden rounded-lg bg-[#F4F3F0]">
+    <div className="rounded-xl border border-[#E4E8EB] p-2 text-xs">
+      <div className="aspect-square overflow-hidden rounded-lg bg-[#E4E8EB]">
         {m.kind === "image" && m.url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={m.url} alt={m.title} className="h-full w-full object-cover" />
         ) : m.kind === "video" && m.url ? (
           <video src={m.url} muted className="h-full w-full object-cover" />
         ) : (
-          <p className="line-clamp-6 p-2 text-[11px] leading-relaxed text-[#2E2D29]">{m.body}</p>
+          <p className="line-clamp-6 p-2 text-[11px] leading-relaxed text-[#22292E]">{m.body}</p>
         )}
       </div>
-      <p className="mt-1 truncate font-semibold text-[#2E2D29]">{m.title || "（説明なし）"}</p>
-      <p className="text-[10px] text-[#A5A198]">{SOURCE[m.source]}{m.kind === "video" && m.meta.durationSec ? `・${m.meta.durationSec}秒` : ""}</p>
+      <p className="mt-1 truncate font-semibold text-[#22292E]">{m.title || "（説明なし）"}</p>
+      <p className="text-[10px] text-[#8A949B]">{SOURCE[m.source]}{m.kind === "video" && m.meta.durationSec ? `・${m.meta.durationSec}秒` : ""}</p>
       {edit ? (
         <div className="mt-1 space-y-1">
           <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="何の写真・動画か" />
           <Textarea rows={2} value={body} onChange={(e) => setBody(e.target.value)} placeholder="説明（場面選びに使います）" />
           <div className="flex gap-2">
             <button type="button" className="text-[#3E5C76] underline" onClick={async () => { await updateMaterialAction(m.id, title, body); setEdit(false); router.refresh(); }}>保存</button>
-            <button type="button" className="text-[#6B6862] underline" onClick={() => setEdit(false)}>やめる</button>
+            <button type="button" className="text-[#5B656D] underline" onClick={() => setEdit(false)}>やめる</button>
           </div>
         </div>
       ) : (
         <div className="mt-1 flex gap-2 text-[10px]">
-          <button type="button" className="text-[#6B6862] underline" onClick={() => setEdit(true)}>説明を書く</button>
+          <button type="button" className="text-[#5B656D] underline" onClick={() => setEdit(true)}>説明を書く</button>
           <button type="button" className="text-[#A8705A] underline" onClick={async () => { if (confirm("この素材を消しますか？")) { await deleteMaterialAction(m.id); router.refresh(); } }}>消す</button>
         </div>
       )}

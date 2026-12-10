@@ -86,16 +86,16 @@ export default async function SeoProjectPage({ params, searchParams }: { params:
     const ranked = sortKeywords(keywords).filter((k) => k.gsc.length > 0).slice(0, 30);
     body = (
       <div className="space-y-6">
-        <section className="rounded-2xl border border-[#E8E5E0] bg-white p-5">
-          <h3 className="text-sm font-semibold text-[#2E2D29]">対策キーワードの順位（Search Console・直近28日）</h3>
-          <p className="mt-1 text-xs text-[#8B877F]">数字の反映と、伸び悩む語の見立ては「対策キーワード」タブで行います。</p>
+        <section className="rounded-2xl border border-[#B8C0C6] bg-white p-5">
+          <h3 className="text-sm font-semibold text-[#22292E]">対策キーワードの順位（Search Console・直近28日）</h3>
+          <p className="mt-1 text-xs text-[#6F7981]">数字の反映と、伸び悩む語の見立ては「対策キーワード」タブで行います。</p>
           {ranked.length === 0 ? (
-            <p className="mt-3 rounded-xl border border-dashed border-[#D8D4CC] p-5 text-center text-xs text-[#8B877F]">まだ数字がありません（「対策キーワード」タブの「Search Console を反映」で入ります）</p>
+            <p className="mt-3 rounded-xl border border-dashed border-[#B8C0C6] p-5 text-center text-xs text-[#6F7981]">まだ数字がありません（「対策キーワード」タブの「Search Console を反映」で入ります）</p>
           ) : (
             <div className="mt-3 overflow-x-auto">
               <table className="w-full min-w-[560px] text-xs">
                 <thead>
-                  <tr className="border-b border-[#E8E5E0] text-left text-[10px] text-[#8B877F]">
+                  <tr className="border-b border-[#B8C0C6] text-left text-[10px] text-[#6F7981]">
                     <th className="py-1.5 pr-2 font-normal">キーワード</th>
                     <th className="px-2 font-normal">書く先</th>
                     <th className="px-2 text-right font-normal">表示</th>
@@ -109,13 +109,13 @@ export default async function SeoProjectPage({ params, searchParams }: { params:
                     const [a, b] = k.gsc;
                     const diff = b ? +(b.position - a.position).toFixed(1) : null;
                     return (
-                      <tr key={k.id} className="border-b border-[#F4F3F0]">
-                        <td className="py-1.5 pr-2 text-[#2E2D29]">{k.keyword}</td>
-                        <td className="px-2 text-[#6B6862]">{TARGET_LABEL[k.target]}</td>
+                      <tr key={k.id} className="border-b border-[#E4E8EB]">
+                        <td className="py-1.5 pr-2 text-[#22292E]">{k.keyword}</td>
+                        <td className="px-2 text-[#5B656D]">{TARGET_LABEL[k.target]}</td>
                         <td className="px-2 text-right">{a.impressions}</td>
                         <td className="px-2 text-right">{a.clicks}</td>
                         <td className="px-2 text-right">{a.position}</td>
-                        <td className={`pl-2 text-right ${diff === null ? "text-[#A5A198]" : diff > 0 ? "text-[#2F6B4A]" : diff < 0 ? "text-[#A0472F]" : ""}`}>{diff === null ? "–" : diff > 0 ? `↑${diff}` : diff < 0 ? `↓${-diff}` : "→"}</td>
+                        <td className={`pl-2 text-right ${diff === null ? "text-[#8A949B]" : diff > 0 ? "text-[#2F6B4A]" : diff < 0 ? "text-[#A0472F]" : ""}`}>{diff === null ? "–" : diff > 0 ? `↑${diff}` : diff < 0 ? `↓${-diff}` : "→"}</td>
                       </tr>
                     );
                   })}
