@@ -317,3 +317,5 @@ This version has breaking changes — APIs, conventions, and file structure may 
 ## ノウハウ更新案の範囲（2026-11-30）
 
 - 施策の立案に関係しない案（業者・ツールの料金や見積額・相場、体制・人員・採用・教育、経営の一般論、紹介だけのツール・ニュース）が出ていた。`SCOPE_RULE`（`lib/knowhow-judge.ts`）を、公式ページからの案（`lib/knowhow-run.ts` の DRAFT/FULL）と第三者の案（`lib/knowhow-web-run.ts`）の生成指示に入れ、第三者の案は判定（`JUDGE_SYSTEM` の off_topic）でも除く（理由「施策の立案に関係しない」）。判定に失敗したときは除かずに通す（従来どおり）
+
+- 2026-12-10：`SCOPE_RULE` の対象外に「営業・提案・社内説明の場面だけで使う内容（提案書に何を明記するか、顧客への説明の仕方など）」を足した（MEO の「ホワイトハット手法のみを提案書に明記する」案を却下したため）。`SCOPE_RULE` は公式ページ・第三者・判定の3か所で共通なので、ここだけの変更で全部に効く。承認済み・却下済みの案にはさかのぼらない
