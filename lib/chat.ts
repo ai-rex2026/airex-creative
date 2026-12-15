@@ -18,7 +18,7 @@ export type { RebuildProposal } from "./report-sections";
  * 実測値は書き換え対象に含めない。
  */
 
-const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5";
+const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
 
 /** レポートの要点だけを渡す。全部渡すと毎回の入力が膨らんで費用が跳ねる */
 export function buildContext(a: Analysis): string {

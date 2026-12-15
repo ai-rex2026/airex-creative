@@ -6,7 +6,7 @@ import { geminiOrFallback } from "./gemini";
  * 判断・生成が要る処理は品質側、機械的な抽出・分類は低コスト側に振る。
  * （airex-recruiting で実測した使い分けをそのまま踏襲）
  */
-const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5";
+const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
 export const MODEL_FAST = process.env.ANTHROPIC_MODEL_FAST || "claude-haiku-4-5";
 
 export function hasAnthropic() {

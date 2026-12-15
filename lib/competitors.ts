@@ -28,7 +28,7 @@ export type CompetitorScan = {
   analysisError?: string;
 };
 
-const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5";
+const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
 
 export async function findCompetitors(d: Diagnosis, ownUrl: string | null): Promise<CompetitorScan> {
   const own = ownUrl ? new URL(ownUrl).host.replace(/^www\./, "") : "";

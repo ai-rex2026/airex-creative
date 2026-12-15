@@ -326,3 +326,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 - オルコネ調に変更（`Docs/DESIGN.md` の先頭参照）。色は `app/globals.css` の `:root` のトークンを使い、コンポーネントに色を直書きしない（Tailwind の任意値も、既存の置き換え後の値 #6F4F10・#22292E・#5B656D・#6F7981・#B8C0C6 に合わせる）。構成（要素の順序・数）は変えず、色・書体・角・罫線だけを変えた
 - 書体は Zen Maru Gothic（`app/layout.tsx`）。角は丸めない（`[class*="rounded-"]` は globals.css で 0 にそろえる。丸い印の `rounded-full` だけ残す）
+
+## Claude のモデル（2026-12-15）
+
+- Claude Sonnet 4.5（`claude-sonnet-4-5`）は 2026-11-30 に API で廃止され、呼ぶと 404 not_found_error になる（アフィリエイトの案件作成などで発生）。既定のモデルを `claude-sonnet-5-5` に変えた（`process.env.ANTHROPIC_MODEL || ...` の既定値。Vercel に ANTHROPIC_MODEL は設定していない）。軽いモデル（MODEL_FAST）は `claude-haiku-4-5` のまま。モデルを足すときは https://platform.claude.com/docs/en/about-claude/model-deprecations で廃止予定を確認する

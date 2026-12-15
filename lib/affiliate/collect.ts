@@ -13,7 +13,7 @@ import { meterTo, type MeterInput } from "./usage";
  * 続けて記事本文を読んで「掲載枠（記事内の商品と順位）」を抽出する（runEnrichEntry）。
  */
 
-const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5";
+const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
 
 export type SB = SupabaseClient;
 

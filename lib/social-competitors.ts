@@ -27,7 +27,7 @@ export type SocialCompetitorScan = {
   searchedAt: string;
 };
 
-const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5";
+const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
 
 export async function findSocialCompetitors(
   d: Diagnosis,

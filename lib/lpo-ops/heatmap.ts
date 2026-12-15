@@ -47,7 +47,7 @@ export type HeatmapDeps = {
 };
 
 /** 画像は細部を読ませるため品質側のモデルにする */
-const VISION_MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5";
+const VISION_MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
 
 export const defaultHeatmapDeps = (): HeatmapDeps => ({
   ask: (s, u) => askJson(s, u, { maxTokens: 3500, timeoutMs: 120_000 }),

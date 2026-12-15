@@ -22,7 +22,7 @@ export const AI_SEARCH_MONTHLY_LIMIT = 10;
 const MAX_HISTORY = 24;
 const MAX_CITED_SOURCES = 30;
 
-const ANSWER_MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5";
+const ANSWER_MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
 /** 検索回数の上限。ここを緩めると入力トークン（＝費用）がそのまま跳ねる */
 const MAX_SEARCHES = 3;
 /** pause_turn で続きを投げる回数の上限 */

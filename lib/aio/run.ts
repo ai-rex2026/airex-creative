@@ -12,7 +12,7 @@ import { AIO_MONTHLY_LIMIT, type AioProject } from "./types";
  * 「この施策をすれば AI に出る」という因果は主張しない。結果はそのまま見せる。
  */
 
-const ANSWER_MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5";
+const ANSWER_MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
 /** 実測に使ってよい合計時間（関数ごと切られて running のまま残らないよう、手前で自分から失敗させる） */
 const MEASURE_BUDGET_MS = 200_000;
 const MAX_CITED = 30;
