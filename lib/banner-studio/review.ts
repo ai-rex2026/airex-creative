@@ -1,3 +1,4 @@
+import { CLAUDE_MODEL } from "@/lib/ai-models";
 import { askJsonWithImages } from "../anthropic";
 import type { BannerReview } from "./types";
 
@@ -26,7 +27,7 @@ fixes は直し方を最大4つ、具体的に（例：「見出しを1行に縮
 
 export type ReviewDeps = { askImage: (system: string, user: string, image: { media: string; base64: string }) => Promise<unknown> };
 
-const VISION_MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
+const VISION_MODEL = CLAUDE_MODEL;
 
 export const defaultReviewDeps = (): ReviewDeps => ({
   askImage: (s, u, im) => askJsonWithImages(s, u, [im], { maxTokens: 1500, timeoutMs: 90_000, model: VISION_MODEL, forceAnthropic: true }),

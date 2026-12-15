@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { Shell } from "@/components/Shell";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getTier } from "@/lib/tier";
-import { checkKnowhowConflictsAction, decideKnowhowAction, markKnowhowImplAction, restoreDuplicateAction, sweepDuplicatesAction } from "@/app/knowhow-actions";
+import { checkKnowhowConflictsAction, decideKnowhowAction, markKnowhowImplAction, resolveModelAlertAction, restoreDuplicateAction, sweepDuplicatesAction } from "@/app/knowhow-actions";
+import { openModelAlerts } from "@/lib/model-alerts";
 import { MAX_NOTES, MAX_NOTE_CHARS, TASKS, TASK_KEYS, forTask, pickNotes } from "@/lib/knowhow";
 import { PendingButton } from "@/components/admin/PendingButton";
 
@@ -41,7 +42,7 @@ type Item = {
 const AREA: Record<string, string> = { meo: "MEO", seo: "SEO", aio: "AIO", lpo: "LPO", image: "画像生成", legal: "法令", ads: "広告" };
 const KIND: Record<string, string> = { add: "追加", change: "変更", nochange: "変更なし" };
 const EVIDENCE: Record<string, string> = { official: "公式の根拠", vendor: "事業者・解説の報告", opinion: "意見・分析" };
-const DONE: Record<string, string> = { approve: "承認しました。反映中です", hold: "保留にしました", reject: "却下しました", reset: "判断待ちに戻しました", impl_done: "実装済みにしました", impl_todo: "実装待ちに戻しました" };
+const DONE: Record<string, string> = { approve: "承認しました。反映中です", hold: "保留にしました", reject: "却下しました", reset: "判断待ちに戻しました", impl_done: "実装済みにしました", impl_todo: "実装待ちに戻しました", alert: "知らせを対応済みにしました" };
 const FORM: Record<string, string> = { note: "AIへの指示", legal_rule: "法令の辞書", code: "コード" };
 const STATUS_LABEL: Record<string, string> = { approved: "承認", held: "保留", rejected: "却下" };
 /** 日本時間で「2026/11/18 19:59」の形に */
@@ -118,6 +119,8 @@ export default async function KnowhowInbox({ searchParams }: { searchParams: Pro
     if (r.status === "approved" && r.form === "code" && r.impl_status === "todo") n.set("impl", (n.get("impl") ?? 0) + 1);
   }
   const filterOn = !!(area || from || to);
+  const alerts = await openModelAlerts();
+  const ALERT_KIND: Record<string, string> = { fallback: "代わりのモデルで動作中", missing: "使えない", deprecated: "廃止予定" };
 
   return (
     <Shell active="admin">
@@ -131,6 +134,30 @@ export default async function KnowhowInbox({ searchParams }: { searchParams: Pro
           {" ／ "}
           <Link href="/admin/knowhow/web" style={{ textDecoration: "underline" }}>第三者の情報から集める（ウェブ・X）</Link>
         </p>
+        {alerts.length > 0 && (
+          <section style={{ marginTop: 14, border: "1px solid var(--ng, #d33)", borderRadius: 8, padding: "10px 14px" }}>
+            <h3 style={{ fontSize: 15, color: "var(--ng, #d33)" }}>AI モデルの知らせ（{alerts.length}件）</h3>
+            <p style={{ fontSize: 12, color: "var(--muted)", marginTop: 4, lineHeight: 1.8 }}>
+              使っている AI モデルが廃止予定・使えない・代わりのモデルで動いている、を自動で見つけたものです（週1回の確認と、実際の呼び出しの失敗から）。モデル名は lib/ai-models.ts か Vercel の環境変数で変えます。直したら「対応済みにする」を押してください。
+            </p>
+            {alerts.map((a) => (
+              <div key={a.key} style={{ borderTop: "1px solid var(--line)", marginTop: 10, paddingTop: 10 }}>
+                <div style={{ fontSize: 13.5, fontWeight: 600 }}>
+                  <span className="tag" style={{ marginRight: 6 }}>{ALERT_KIND[a.kind] ?? a.kind}</span>
+                  {a.title}
+                </div>
+                <div style={{ fontSize: 12.5, whiteSpace: "pre-wrap", marginTop: 4, lineHeight: 1.8 }}>{a.detail}</div>
+                <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 4 }}>
+                  初回 {fmt(a.first_seen)} ／ 最新 {fmt(a.last_seen)} ／ {a.count}回
+                </div>
+                <form action={resolveModelAlertAction} style={{ marginTop: 6 }}>
+                  <input type="hidden" name="key" value={a.key} />
+                  <button className="btn sm ghost" type="submit">対応済みにする</button>
+                </form>
+              </div>
+            ))}
+          </section>
+        )}
         {sp.err && <p style={{ marginTop: 12, fontSize: 13, color: "var(--ng)" }}>{sp.err}</p>}
         {sp.done === "dedupe" && (
           <p className="tag ok" style={{ marginTop: 12 }}>似ている判断待ちの案を {sp.n ?? 0} 件、一覧から除きました（下の「除いた案」から戻せます）</p>

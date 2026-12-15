@@ -1,4 +1,4 @@
-import Anthropic from "@anthropic-ai/sdk";
+import { anthropicClient, CLAUDE_MODEL } from "@/lib/ai-models";
 import { currentProvider, recordAiCall } from "./ai-context";
 import { geminiOrFallback } from "./gemini";
 import type { Diagnosis } from "./types";
@@ -27,7 +27,7 @@ export type SocialCompetitorScan = {
   searchedAt: string;
 };
 
-const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
+const MODEL = CLAUDE_MODEL;
 
 export async function findSocialCompetitors(
   d: Diagnosis,
@@ -103,7 +103,7 @@ ${own ? `自社サイト: ${own}（この運営元のアカウントは競合に
 }
 
 async function searchClaude(prompt: string): Promise<string> {
-  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  const client = anthropicClient();
   const res = await client.messages.create({
     model: MODEL,
     max_tokens: 1500,

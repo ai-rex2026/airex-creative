@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getTier } from "@/lib/tier";
+import { openModelAlerts } from "@/lib/model-alerts";
 import { IconArrowRight } from "./Chrome";
 import { MobileNav } from "./MobileNav";
 
@@ -35,6 +36,8 @@ export async function Shell({
   // 管理者だけ、左メニューの下に「更新案の確認」を出す（2026-11-18）
   const tier = user && !user.is_anonymous ? (await getTier()).tier : "guest";
   const isAdmin = tier === "admin";
+  // AI モデルの廃止・切り替えの知らせ（2026-12-15）。未対応の件数を「更新案の確認」に出す
+  const alertCount = isAdmin ? (await openModelAlerts()).length : 0;
   // 運用メニューは有料だけ。無料の人にはメニュー自体を出さない
   const hideOps = tier === "free";
 
@@ -82,6 +85,11 @@ export async function Shell({
         {isAdmin && (
           <Link href="/admin/knowhow" className={`item${active === "admin" ? " on" : ""}`} style={{ marginTop: "auto", fontSize: 13 }}>
             更新案の確認
+            {alertCount > 0 && (
+              <span title="AI モデルの廃止・切り替えの知らせ" style={{ marginLeft: 6, background: "var(--ng, #d33)", color: "#fff", borderRadius: 9, padding: "0 6px", fontSize: 11 }}>
+                {alertCount}
+              </span>
+            )}
           </Link>
         )}
         <Link href="/settings" className={`user${active === "settings" ? " on" : ""}`} style={{ textDecoration: "none", ...(isAdmin ? { marginTop: 6 } : {}) }}>

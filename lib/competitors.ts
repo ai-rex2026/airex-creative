@@ -1,4 +1,4 @@
-import Anthropic from "@anthropic-ai/sdk";
+import { anthropicClient, CLAUDE_MODEL } from "@/lib/ai-models";
 import { currentProvider, recordAiCall } from "./ai-context";
 import { geminiOrFallback } from "./gemini";
 import type { Diagnosis } from "./types";
@@ -28,7 +28,7 @@ export type CompetitorScan = {
   analysisError?: string;
 };
 
-const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
+const MODEL = CLAUDE_MODEL;
 
 export async function findCompetitors(d: Diagnosis, ownUrl: string | null): Promise<CompetitorScan> {
   const own = ownUrl ? new URL(ownUrl).host.replace(/^www\./, "") : "";
@@ -67,7 +67,7 @@ ${own ? `自社サイト: ${own}（これは競合に含めない）` : ""}
 }
 
 async function searchClaude(prompt: string): Promise<string> {
-  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  const client = anthropicClient();
   const res = await client.messages.create({
     model: MODEL,
     max_tokens: 3000,

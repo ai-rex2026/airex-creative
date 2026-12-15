@@ -1,3 +1,4 @@
+import { CLAUDE_MODEL } from "@/lib/ai-models";
 import { askJson as rawAskJson, askJsonWithImages as rawAskJsonWithImages } from "../anthropic";
 import { withKnowhow } from "../knowhow";
 
@@ -47,7 +48,7 @@ export type HeatmapDeps = {
 };
 
 /** 画像は細部を読ませるため品質側のモデルにする */
-const VISION_MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
+const VISION_MODEL = CLAUDE_MODEL;
 
 export const defaultHeatmapDeps = (): HeatmapDeps => ({
   ask: (s, u) => askJson(s, u, { maxTokens: 3500, timeoutMs: 120_000 }),

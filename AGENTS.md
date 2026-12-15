@@ -330,3 +330,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 ## Claude のモデル（2026-12-15）
 
 - Claude Sonnet 4.5（`claude-sonnet-4-5`）は 2026-11-30 に API で廃止され、呼ぶと 404 not_found_error になる（アフィリエイトの案件作成などで発生）。既定のモデルを `claude-sonnet-5-5` に変えた（`process.env.ANTHROPIC_MODEL || ...` の既定値。Vercel に ANTHROPIC_MODEL は設定していない）。軽いモデル（MODEL_FAST）は `claude-haiku-4-5` のまま。モデルを足すときは https://platform.claude.com/docs/en/about-claude/model-deprecations で廃止予定を確認する
+
+## AI モデルの廃止への備え（2026-12-15）
+
+- **モデル名は `lib/ai-models.ts` の1か所だけ**に書く（Claude：`CLAUDE_MODEL`・`CLAUDE_FAST_MODEL`・代わり `CLAUDE_BACKUP_MODELS`／Gemini：文章・代わり・画像・TTS）。各ファイルに `"claude-..."` や `"gemini-..."` を直書きしない。環境変数（ANTHROPIC_MODEL・ANTHROPIC_MODEL_FAST・ANTHROPIC_MODEL_BACKUP・GEMINI_MODEL・GEMINI_MODEL_BACKUP・GEMINI_IMAGE_MODEL・GEMINI_TTS_MODEL・GEMINI_TTS_LEGACY_MODEL）で上書きできる
+- **Anthropic のクライアントは `anthropicClient()`**（`lib/ai-models.ts`）で作る。`new Anthropic(...)` を直接使わない。`messages.create` が 404（モデルが見つからない）なら、代わりのモデルで1回だけやり直し（haiku は軽い順、それ以外は品質側の順）、同じサーバーでは以後最初から代わりを使う。知らせ（`system_alerts`、kind=fallback）を残す。`messages.stream` 等は包んでいない（現状は未使用）
+- Gemini の文章（`lib/gemini.ts`）は、指定モデルと `-preview` が 404 なら `GEMINI_BACKUP_MODEL` を試し、使えたら知らせを残す。どれも使えないときも知らせる（その後は従来どおり Claude で代わりに作る）
+- **週1回の確認**：`/api/cron/model-watch`（月曜 9:10 JST）。各社のモデル一覧 API（AI の利用料はかからない）に使っているモデルがあるか、廃止予定のページ（Anthropic・Google）に廃止日が載っていないかを見る（`lib/model-watch.ts`）。ページを読めなかったときも「確かめられなかった」として知らせる
+- 知らせは `system_alerts`（`Docs/sql/2026-12-15-system-alerts.sql`、RLS 有効・ポリシーなし＝service role だけ）。管理者の「更新案の確認」に件数を出し、`/admin/knowhow` の上に一覧と「対応済みにする」。対応済みにしても、内容（detail）が変わってまた見つかれば開き直す

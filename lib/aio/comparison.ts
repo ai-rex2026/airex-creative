@@ -1,3 +1,4 @@
+import { anthropicClient } from "@/lib/ai-models";
 import Anthropic from "@anthropic-ai/sdk";
 import { askJson, MODEL_FAST } from "../anthropic";
 import { GeminiUnavailableError, geminiGenerate, hasGemini } from "../gemini";
@@ -33,7 +34,7 @@ type SearchFn = (system: string, question: string) => Promise<{ text: string; so
 
 /** Claude Haiku の Web 検索。回答の引用（citations）を出典にする */
 export async function claudeSearch(system: string, question: string) {
-  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  const client = anthropicClient();
   const res = (await client.messages.create(
     {
       model: MODEL_FAST,

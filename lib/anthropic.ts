@@ -1,4 +1,4 @@
-import Anthropic from "@anthropic-ai/sdk";
+import { anthropicClient, CLAUDE_FAST_MODEL, CLAUDE_MODEL } from "./ai-models";
 import { currentProvider, recordAiCall } from "./ai-context";
 import { geminiOrFallback } from "./gemini";
 
@@ -6,15 +6,15 @@ import { geminiOrFallback } from "./gemini";
  * 判断・生成が要る処理は品質側、機械的な抽出・分類は低コスト側に振る。
  * （airex-recruiting で実測した使い分けをそのまま踏襲）
  */
-const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
-export const MODEL_FAST = process.env.ANTHROPIC_MODEL_FAST || "claude-haiku-4-5";
+const MODEL = CLAUDE_MODEL;
+export const MODEL_FAST = CLAUDE_FAST_MODEL;
 
 export function hasAnthropic() {
   return !!process.env.ANTHROPIC_API_KEY;
 }
 
 function client() {
-  return new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  return anthropicClient();
 }
 
 export type AiUsage = { model: string; input_tokens: number; output_tokens: number };

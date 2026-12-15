@@ -1,3 +1,4 @@
+import { anthropicClient, CLAUDE_MODEL } from "@/lib/ai-models";
 import Anthropic from "@anthropic-ai/sdk";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { askJson, MODEL_FAST } from "../anthropic";
@@ -22,7 +23,7 @@ export const AI_SEARCH_MONTHLY_LIMIT = 10;
 const MAX_HISTORY = 24;
 const MAX_CITED_SOURCES = 30;
 
-const ANSWER_MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
+const ANSWER_MODEL = CLAUDE_MODEL;
 /** 検索回数の上限。ここを緩めると入力トークン（＝費用）がそのまま跳ねる */
 const MAX_SEARCHES = 3;
 /** pause_turn で続きを投げる回数の上限 */
@@ -190,7 +191,7 @@ export async function createCheck(sb: SupabaseClient, storeId: string, area: str
 type Block = { type: string; [k: string]: unknown };
 
 function client() {
-  return new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  return anthropicClient();
 }
 
 /** Claude（Anthropic の web 検索）に定型の質問を投げ、回答全文・引用元・検索語を返す */

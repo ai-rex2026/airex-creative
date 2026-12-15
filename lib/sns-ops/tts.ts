@@ -1,3 +1,4 @@
+import { GEMINI_TTS_LEGACY_MODEL, GEMINI_TTS_MODEL } from "@/lib/ai-models";
 import { recordAiCall } from "../ai-context";
 
 /**
@@ -5,8 +6,8 @@ import { recordAiCall } from "../ai-context";
  * 新しい Interactions API を使い、使えなければ従来の generateContent（音声の出力）で作る。
  */
 
-export const TTS_MODEL = process.env.GEMINI_TTS_MODEL || "gemini-3.8-flash-tts";
-const LEGACY_TTS_MODEL = process.env.GEMINI_TTS_LEGACY_MODEL || "gemini-2.5-flash-preview-tts";
+export const TTS_MODEL = GEMINI_TTS_MODEL;
+const LEGACY_TTS_MODEL = GEMINI_TTS_LEGACY_MODEL;
 
 export { VOICES } from "./video-types";
 import { VOICES } from "./video-types";

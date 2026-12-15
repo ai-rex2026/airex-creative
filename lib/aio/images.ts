@@ -1,3 +1,4 @@
+import { GEMINI_IMAGE_MODEL } from "@/lib/ai-models";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { askJsonWithImages, MODEL_FAST } from "../anthropic";
 import { geminiGenerate, hasGemini } from "../gemini";
@@ -12,7 +13,7 @@ import { recordAiCall } from "../ai-context";
  */
 
 export const IMAGE_BUCKET = "aio-images";
-export const IMAGE_MODEL = process.env.GEMINI_IMAGE_MODEL || "gemini-2.5-flash-image";
+export const IMAGE_MODEL = GEMINI_IMAGE_MODEL;
 
 const NO_TEXT =
   "Absolutely no text of any kind: no letters, no words, no numbers, no captions, no logos, no watermarks, no signage, no labels, no user-interface screenshots. " +

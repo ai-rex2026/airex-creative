@@ -1,5 +1,5 @@
+import { anthropicClient, CLAUDE_MODEL } from "@/lib/ai-models";
 import { revalidatePath } from "next/cache";
-import Anthropic from "@anthropic-ai/sdk";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { askJson, hasAnthropic, MODEL_FAST } from "@/lib/anthropic";
 import { fetchSerp, hasDataForSeo, type SerpItem } from "./dataforseo";
@@ -13,7 +13,7 @@ import { meterTo, type MeterInput } from "./usage";
  * 続けて記事本文を読んで「掲載枠（記事内の商品と順位）」を抽出する（runEnrichEntry）。
  */
 
-const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
+const MODEL = CLAUDE_MODEL;
 
 export type SB = SupabaseClient;
 
@@ -156,7 +156,7 @@ async function searchViaWebSearchTool(
 {"sites":[{"rank":1,"title":"...","url":"https://...","site_name":"...","is_ranking_article":true,"reason":"判定理由を20字程度で","listed_services":[{"position":1,"name":"..."}],"own_listed":false,"own_position":null}]}`;
 
   try {
-    const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+    const anthropic = anthropicClient();
     // Web検索が長引いても黙って死なないよう、約120秒で打ち切ってジョブに error を記録する
     const WATCHDOG_MS = 120 * 1000;
     let timer: ReturnType<typeof setTimeout> | undefined;

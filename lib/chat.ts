@@ -1,3 +1,4 @@
+import { anthropicClient, CLAUDE_MODEL } from "@/lib/ai-models";
 import Anthropic from "@anthropic-ai/sdk";
 import { checkGuardDict } from "./guardrail";
 import { applyEdit, editables, type EditResult } from "./edits";
@@ -18,7 +19,7 @@ export type { RebuildProposal } from "./report-sections";
  * 実測値は書き換え対象に含めない。
  */
 
-const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
+const MODEL = CLAUDE_MODEL;
 
 /** レポートの要点だけを渡す。全部渡すと毎回の入力が膨らんで費用が跳ねる */
 export function buildContext(a: Analysis): string {
@@ -221,7 +222,7 @@ export async function askAboutReport(
   history: { role: "user" | "assistant"; content: string }[],
   question: string
 ): Promise<ChatAnswer> {
-  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  const client = anthropicClient();
   const system = `${SYSTEM}\n\n---\n以下がレポートの内容です。\n\n${buildContext(a)}`;
 
   const msgs: Anthropic.MessageParam[] = [

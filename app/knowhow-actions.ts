@@ -13,6 +13,7 @@ import { conflictPass, runKnowhowFullIngest, runKnowhowSources } from "@/lib/kno
 import { runWebScan } from "@/lib/knowhow-web-run";
 import { WEB_AREAS, type WebArea } from "@/lib/knowhow-web";
 import { getTier } from "@/lib/tier";
+import { resolveModelAlert } from "@/lib/model-alerts";
 
 /**
  * ノウハウ更新案の判断（2026-11-18）。管理者だけ。画面を隠すだけでは Action を直接呼ばれるので、ここでも毎回ランクを確認する。
@@ -250,4 +251,14 @@ export async function discoverSkillsAction(fd: FormData): Promise<void> {
   revalidatePath("/admin/knowhow/web");
   revalidatePath("/admin/knowhow/sources");
   redirect(`/admin/knowhow/web?${q}`);
+}
+
+/** AI モデルの廃止・切り替えの知らせを「対応済み」にする（2026-12-15）。内容が変わってまた見つかれば、また出る */
+export async function resolveModelAlertAction(fd: FormData): Promise<void> {
+  const { tier } = await getTier();
+  if (tier !== "admin") throw new Error("権限がありません");
+  const key = String(fd.get("key") ?? "");
+  if (key) await resolveModelAlert(key);
+  revalidatePath("/admin/knowhow");
+  redirect(`/admin/knowhow?done=alert&t=${Date.now()}`);
 }

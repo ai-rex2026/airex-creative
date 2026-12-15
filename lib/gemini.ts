@@ -1,4 +1,6 @@
 import { fallbackToAnthropic, recordAiCall } from "./ai-context";
+import { GEMINI_BACKUP_MODEL, GEMINI_TEXT_MODEL } from "./ai-models";
+import { reportModelIssue } from "./model-alerts";
 
 /**
  * Gemini API（REST）の最小クライアント。
@@ -7,7 +9,7 @@ import { fallbackToAnthropic, recordAiCall } from "./ai-context";
  * 連携がひとつも無いレポートは精度より費用を優先し、全工程をこのモデルで作る。
  */
 
-export const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
+export const GEMINI_MODEL = GEMINI_TEXT_MODEL;
 
 export function hasGemini() {
   return !!process.env.GEMINI_API_KEY;
@@ -37,8 +39,9 @@ export type GeminiResult = {
 let resolvedModel: string | null = null;
 let thinkingSupported = true;
 
+// 2026-12-15：指定のモデルが廃止されていたら（2つとも 404）、代わりのモデル（GEMINI_BACKUP_MODEL）で続け、管理者に知らせる
 function candidates(model: string) {
-  return resolvedModel ? [resolvedModel] : [model, `${model}-preview`];
+  return resolvedModel ? [resolvedModel] : [...new Set([model, `${model}-preview`, GEMINI_BACKUP_MODEL])];
 }
 
 export async function geminiGenerate(opts: {
@@ -100,6 +103,14 @@ export async function geminiGenerate(opts: {
         throw new Error(`Gemini ${res.status}: ${t}`);
       }
 
+      if (model === GEMINI_BACKUP_MODEL && GEMINI_BACKUP_MODEL !== GEMINI_MODEL && resolvedModel !== model) {
+        void reportModelIssue({
+          key: `gemini-missing:${GEMINI_MODEL}`,
+          kind: "fallback",
+          title: `Gemini のモデル ${GEMINI_MODEL} が使えません（${GEMINI_BACKUP_MODEL} に切り替えて続行）`,
+          detail: "API が 404（モデルが見つからない）を返しました。廃止された可能性があります。lib/ai-models.ts の既定値か Vercel の環境変数 GEMINI_MODEL を、使えるモデルに変えてください。",
+        });
+      }
       resolvedModel = model;
       const j = (await res.json()) as {
         candidates?: {
@@ -139,6 +150,14 @@ export async function geminiGenerate(opts: {
         },
       };
     }
+  }
+  if (/not found/.test(lastErr)) {
+    void reportModelIssue({
+      key: `gemini-missing:${GEMINI_MODEL}`,
+      kind: "missing",
+      title: `Gemini のモデル ${GEMINI_MODEL} と代わりの ${GEMINI_BACKUP_MODEL} が使えません（Claude で代わりに作っています）`,
+      detail: "API が 404（モデルが見つからない）を返しました。lib/ai-models.ts の既定値か Vercel の環境変数 GEMINI_MODEL・GEMINI_MODEL_BACKUP を、使えるモデルに変えてください。",
+    });
   }
   throw new GeminiUnavailableError(`Gemini: 利用できるモデルが見つかりません（${lastErr}）`);
 }
