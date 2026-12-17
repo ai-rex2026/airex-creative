@@ -35,6 +35,14 @@ export function InfoForm({ id, brief }: { id: string; brief: CampaignBrief }) {
 
   return (
     <div className="panel">
+      {/* 2026-12-17：案件情報・KW の Excel（案件情報・キーワード一覧・KW候補の3シート）・CSV */}
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+        <h2>案件情報</h2>
+        <span style={{ display: "inline-flex", gap: 6 }}>
+          <a className="btn sm" href={`/api/affiliate/export?campaignId=${id}&kind=info&format=xlsx`}>Excel</a>
+          <a className="btn ghost sm" href={`/api/affiliate/export?campaignId=${id}&kind=info&format=csv`}>CSV</a>
+        </span>
+      </div>
       {Field({ k: "name", label: "案件名" })}
       {Field({ k: "clientName", label: "クライアント名" })}
       {Field({ k: "productName", label: "商材名" })}

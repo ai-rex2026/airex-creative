@@ -11,9 +11,10 @@ const TONE: Record<string, string> = {
   "bg-slate-100 text-slate-700": "#f1f5f9",
 };
 
-export function BoardView({ campaignId, grouped, keywords }: { campaignId: string; grouped: Grouped; keywords: BoardKeyword[] }) {
+/** shared：共有リンクの閲覧画面（メディア台帳へのリンクを出さず、ダウンロードは共有リンクのルートから） */
+export function BoardView({ campaignId, grouped, keywords, exportHref: customHref, shared = false }: { campaignId: string; grouped: Grouped; keywords: BoardKeyword[]; exportHref?: (fmt: string) => string; shared?: boolean }) {
   const slotCols = EXCEL_COLUMNS.filter((c) => /^p\d+$/.test(c.key));
-  const exportHref = (fmt: string) => `/api/affiliate/export?campaignId=${campaignId}&format=${fmt}`;
+  const exportHref = customHref ?? ((fmt: string) => `/api/affiliate/export?campaignId=${campaignId}&format=${fmt}`);
   const nonGoogle = keywords.filter((k) => k.snapshotId && !isGoogleSource(k.source));
 
   return (
@@ -53,10 +54,10 @@ export function BoardView({ campaignId, grouped, keywords }: { campaignId: strin
                     <td style={{ padding: "6px 8px" }}>{r.rank ?? ""}</td>
                     <td style={{ padding: "6px 8px", whiteSpace: "nowrap" }}>{r.resultTypeLabel}</td>
                     <td style={{ padding: "6px 8px" }}>
-                      {r.mediaId ? <Link href={`/affiliate/media/${r.mediaId}?c=${campaignId}`}>{r.mediaName || r.mediaDomain}</Link> : r.mediaName}
+                      {r.mediaId && !shared ? <Link href={`/affiliate/media/${r.mediaId}?c=${campaignId}`}>{r.mediaName || r.mediaDomain}</Link> : r.mediaName || r.mediaDomain}
                     </td>
                     <td style={{ padding: "6px 8px", maxWidth: 260, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                      {r.articleUrl ? <a href={r.articleUrl} target="_blank" rel="noreferrer" title={r.articleTitle}>{r.articleTitle || r.articleUrl}</a> : ""}
+                      {r.articleUrl ? <a href={r.articleUrl} target="_blank" rel="noreferrer noopener" title={r.articleTitle}>{r.articleTitle || r.articleUrl}</a> : ""}
                     </td>
                     <td style={{ padding: "6px 8px", whiteSpace: "nowrap" }}>{r.group === "candidate" ? "" : r.listed ? `あり${r.ownRankInArticle ? `（${r.ownRankInArticle}位）` : ""}` : "なし"}</td>
                     <td style={{ padding: "6px 8px", whiteSpace: "nowrap" }}>{[r.articleKind, r.slotKind].filter(Boolean).join(" / ")}</td>

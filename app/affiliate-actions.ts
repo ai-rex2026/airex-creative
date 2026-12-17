@@ -8,6 +8,7 @@ import { fetchKeywordIdeas, fetchSearchVolume, hasDataForSeo } from "@/lib/affil
 import { htmlToText, normalizeDomain, safeUrl } from "@/lib/affiliate/domain";
 import { isFreshRunning, listEnrichable, runCollectJob, runEnrichEntry, type CollectAutoResult, type EnrichResult, type EnrichableEntry } from "@/lib/affiliate/collect";
 import { meterTo } from "@/lib/affiliate/usage";
+import { SHARE_DAYS, expiresAtFor, newShareToken } from "@/lib/affiliate/share";
 import { isGuest } from "@/lib/tier-core";
 import { OPS_LOCKED_MESSAGE, opsBlocked } from "@/lib/tier";
 
@@ -254,6 +255,37 @@ export async function deleteCampaignAction(id: string): Promise<{ ok: true } | F
     return { ok: true };
   } catch (e) {
     return failOf(e, "削除できませんでした");
+  }
+}
+
+/* ============ 共有リンク（ログインなしで読み取り専用で見せる。2026-12-17） ============ */
+
+export async function createShareLinkAction(campaignId: string, days: number): Promise<{ ok: true; token: string } | Fail> {
+  try {
+    const { sb, userId } = await ctx();
+    if (!SHARE_DAYS.includes(days as (typeof SHARE_DAYS)[number])) return { ok: false, error: "期限は 7日・30日・90日 から選んでください" };
+    // RLS 越しに読むので、自分の案件でなければ見つからない
+    const { data: camp } = await sb.from("aff_campaigns").select("id").eq("id", campaignId).maybeSingle();
+    if (!camp) return { ok: false, error: "案件が見つかりません" };
+    const token = newShareToken();
+    const { error } = await sb.from("aff_share_links").insert({ user_id: userId, campaign_id: campaignId, token, expires_at: expiresAtFor(days) });
+    if (error) return { ok: false, error: `共有リンクを作れませんでした：${error.message}` };
+    refresh(campaignId);
+    return { ok: true, token };
+  } catch (e) {
+    return failOf(e, "共有リンクを作れませんでした");
+  }
+}
+
+export async function revokeShareLinkAction(campaignId: string, id: string): Promise<{ ok: true } | Fail> {
+  try {
+    const { sb } = await ctx();
+    const { error } = await sb.from("aff_share_links").update({ revoked_at: new Date().toISOString() }).eq("id", id).eq("campaign_id", campaignId).is("revoked_at", null);
+    if (error) return { ok: false, error: `取り消せませんでした：${error.message}` };
+    refresh(campaignId);
+    return { ok: true };
+  } catch (e) {
+    return failOf(e, "取り消せませんでした");
   }
 }
 

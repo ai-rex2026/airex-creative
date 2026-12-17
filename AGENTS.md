@@ -338,3 +338,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Gemini の文章（`lib/gemini.ts`）は、指定モデルと `-preview` が 404 なら `GEMINI_BACKUP_MODEL` を試し、使えたら知らせを残す。どれも使えないときも知らせる（その後は従来どおり Claude で代わりに作る）
 - **週1回の確認**：`/api/cron/model-watch`（月曜 9:10 JST）。各社のモデル一覧 API（AI の利用料はかからない）に使っているモデルがあるか、廃止予定のページ（Anthropic・Google）に廃止日が載っていないかを見る（`lib/model-watch.ts`）。ページを読めなかったときも「確かめられなかった」として知らせる
 - 知らせは `system_alerts`（`Docs/sql/2026-12-15-system-alerts.sql`、RLS 有効・ポリシーなし＝service role だけ）。管理者の「更新案の確認」に件数を出し、`/admin/knowhow` の上に一覧と「対応済みにする」。対応済みにしても、内容（detail）が変わってまた見つかれば開き直す
+
+## アフィリエイト：案件情報・KW の書き出しと共有リンク（2026-12-17）
+
+- タブ名を「案件情報・KW」に変えた。案件情報（入力欄）の下に、キーワード一覧と KW候補（読み取り専用の表）を出す。案件情報カードの右上から Excel（「案件情報」「キーワード一覧」「KW候補」の3シート）・CSV をダウンロードできる（`/api/affiliate/export?kind=info`）
+- 書き出しの処理は `lib/affiliate/export.ts`（`exportCampaign`）に移した。持ち主のルート（`/api/affiliate/export`、RLS 越し）と共有リンクのルート（`/api/affiliate/share/[token]/export`、service role）で共通。KW・候補・収集の読み込みは `lib/affiliate/info.ts`
+- 共有リンク：案件ページ上部の「共有リンク」から期限（7・30・90日）を選んで作る。`aff_share_links`（`Docs/sql/2026-12-17-aff-share-links.sql`、RLS は持ち主だけ）。token は 32 バイトの乱数（base64url 43文字）。取り消し（`revoked_at`）もできる。閲覧回数と最後の閲覧日時を記録する
+- 閲覧画面は `/share/affiliate/[token]`（ログイン不要。`/affiliate` 配下の OpsGate の外）。陣取りボード・案件情報とKW・収集状況・AIコストを読み取り専用で出す（メディア台帳は出さない。陣取りボードからメディア台帳へのリンクも出さない）。noindex・Referrer を送らない（記事のリンク先へ token 入りの URL が渡らないように）
+- **service role で読むので、共有リンクから使う読み込み関数（`buildBoardData`・`loadCampaignBrief`・`loadInfoData`・`loadCampaignCost`・`exportCampaign`）は、必ず案件 ID（またはその案件の KW・スナップショット）で絞ること**。RLS 頼みの絞り込みのないクエリを足すと、他人の案件が見える

@@ -4,11 +4,15 @@ import { createClient } from "@/lib/supabase/server";
 import { Shell } from "@/components/Shell";
 import { buildBoardData, loadCampaignBrief } from "@/lib/affiliate/board";
 import { loadCampaignCost } from "@/lib/affiliate/cost";
-import { fmtYen, USD_JPY } from "@/lib/affiliate/usage";
 import { hasDataForSeo } from "@/lib/affiliate/dataforseo";
 import { CollectPanel, type KwRow } from "@/components/affiliate/CollectPanel";
 import { BoardView } from "@/components/affiliate/BoardView";
 import { InfoForm } from "@/components/affiliate/InfoForm";
+import { KwTables } from "@/components/affiliate/KwTables";
+import { CostPanel } from "@/components/affiliate/CostPanel";
+import { SharePanel, type ShareLinkRow } from "@/components/affiliate/SharePanel";
+import { loadInfoData } from "@/lib/affiliate/info";
+import { shareState } from "@/lib/affiliate/share";
 import { MediaLedger } from "@/components/affiliate/MediaLedger";
 import { SuggestPanel, type SuggestRow } from "@/components/affiliate/SuggestPanel";
 import { isGuest } from "@/lib/tier-core";
@@ -20,7 +24,7 @@ export const maxDuration = 300;
 const TABS = [
   ["collect", "収集"],
   ["board", "陣取りボード"],
-  ["info", "案件情報"],
+  ["info", "案件情報・KW"],
   ["media", "メディア台帳"],
   ["cost", "AIコスト"],
 ] as const;
@@ -80,37 +84,24 @@ export default async function CampaignPage({ params, searchParams }: { params: P
     const board = await buildBoardData(sb, id);
     body = <BoardView campaignId={id} grouped={board.grouped} keywords={board.keywords} />;
   } else if (tab === "info") {
-    body = <InfoForm id={id} brief={brief} />;
+    const info = await loadInfoData(sb as never, id);
+    body = (
+      <>
+        <InfoForm id={id} brief={brief} />
+        <KwTables keywords={info.keywords} suggestions={info.suggestions} />
+      </>
+    );
   } else if (tab === "media") {
     body = <MediaLedger sb={sb} campaignId={id} />;
   } else {
     const cost = await loadCampaignCost(sb, id);
-    body = (
-      <div className="panel">
-        <h2>AI・検索APIの利用料（この案件）</h2>
-        <p style={{ fontSize: 22, margin: "10px 0" }}>{fmtYen(cost.totalUsd)}<span style={{ fontSize: 12.5, color: "var(--muted)" }}>　（${cost.totalUsd.toFixed(2)}／{cost.calls}回／1ドル={USD_JPY}円で換算）</span></p>
-        <div className="rows">
-          <div className="rh">内訳</div>
-          {cost.byKind.map((k) => (
-            <div className="r" key={k.kind}>
-              <div style={{ flex: 1 }}><b>{k.label}</b><small>{k.calls}回 ／ 入力 {k.inputTokens.toLocaleString()} tok ／ 出力 {k.outputTokens.toLocaleString()} tok{k.webSearches ? ` ／ Web検索 ${k.webSearches}回` : ""}</small></div>
-              <span>{fmtYen(k.costUsd)}</span>
-            </div>
-          ))}
-          {cost.byKind.length === 0 && <div className="r"><small>まだ利用がありません</small></div>}
-        </div>
-        {cost.byKeyword.length > 0 && (
-          <div className="rows" style={{ marginTop: 16 }}>
-            <div className="rh">キーワード別（上位10）</div>
-            {cost.byKeyword.map((k) => (
-              <div className="r" key={k.keyword}><div style={{ flex: 1 }}><b>{k.keyword}</b><small>{k.calls}回</small></div><span>{fmtYen(k.costUsd)}</span></div>
-            ))}
-          </div>
-        )}
-        <p style={{ fontSize: 12, color: "var(--muted)", marginTop: 12 }}>DataForSEO（検索順位・検索ボリューム）の料金はこの表に含まれません。DataForSEO の管理画面でご確認ください。</p>
-      </div>
-    );
+    body = <CostPanel cost={cost} />;
   }
+
+  // 共有リンク（2026-12-17）。有効なものだけ一覧に出す
+  const { data: shareRows } = await sb.from("aff_share_links").select("id, token, expires_at, revoked_at, view_count, last_viewed_at, created_at").eq("campaign_id", id).order("created_at", { ascending: false }).limit(100);
+  const allShares = (shareRows ?? []) as (ShareLinkRow & { revoked_at: string | null })[];
+  const activeShares = allShares.filter((r) => shareState(r) === "active");
 
   return (
     <Shell active="affiliate">
@@ -118,6 +109,7 @@ export default async function CampaignPage({ params, searchParams }: { params: P
         <p style={{ fontSize: 12.5 }}><Link href="/affiliate">← 案件一覧</Link></p>
         <h2 style={{ fontSize: 20, marginTop: 6 }}>{brief.name}</h2>
         <p style={{ fontSize: 13, color: "var(--muted)", marginTop: 4 }}>{[brief.clientName, brief.productName, brief.summaryText].filter(Boolean).join(" ／ ")}</p>
+        <SharePanel campaignId={id} links={activeShares} closedCount={allShares.length - activeShares.length} />
         <div style={{ display: "flex", gap: 6, margin: "16px 0", flexWrap: "wrap" }}>
           {TABS.map(([k, label]) => (
             <Link key={k} href={`/affiliate/${id}?tab=${k}`} className={`btn sm${tab === k ? "" : " ghost"}`}>{label}</Link>
