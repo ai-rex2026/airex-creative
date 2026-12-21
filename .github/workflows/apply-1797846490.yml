@@ -1,0 +1,27 @@
+name: apply-1797846490
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/apply-1797846490.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          set -e
+          D=.buildtmp/1797846490
+          cat $D/chunks/chunk-*.b64 | base64 -d | gunzip > /tmp/patch.diff
+          sha256sum -c $D/patch.sha256
+          git apply --whitespace=nowarn /tmp/patch.diff
+          git rm -rq .buildtmp .github/workflows/apply-1797846490.yml
+          git config user.name suzuki
+          git config user.email suzuki.yuichiro.libertad@gmail.com
+          git add -A
+          git commit -q -m "ノウハウ更新案：提案時の説得材料にしかならない統計を対象外に・広告（と画像生成）の収集が週内に届かない不具合を修正・応答の切れを減らす・広告の運用改善の話題を追加" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_011jEDcQZVboNh2wrFzXQFmy"
+          git push origin HEAD:main
