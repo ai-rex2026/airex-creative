@@ -70,6 +70,9 @@ export const WEB_PLANS: Record<WebArea, WebPlan> = {
       { label: "Google 広告の変更", query: "Google広告 仕様変更 最新 運用 影響" },
       { label: "Meta 広告の変更", query: "Meta広告 仕様変更 最新 運用 影響" },
       { label: "Yahoo!・LINE・TikTok 広告の変更", query: "Yahoo!広告 LINE広告 TikTok広告 仕様変更 最新" },
+      // 2026-12-21：仕様変更だけでは運用のノウハウが集まらなかったので、運用改善の話題を足す
+      { label: "検索広告の運用改善（入札・構成・アセット）", query: "Google広告 検索広告 運用 改善 入札戦略 キャンペーン構成 アセット 検証 事例 最新" },
+      { label: "SNS広告の運用改善（クリエイティブ・配信・学習）", query: "Meta広告 運用 改善 クリエイティブ テスト 配信 学習期間 事例 最新" },
     ],
     xKeywords: [],
   },

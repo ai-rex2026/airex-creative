@@ -346,3 +346,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - 共有リンク：案件ページ上部の「共有リンク」から期限（7・30・90日）を選んで作る。`aff_share_links`（`Docs/sql/2026-12-17-aff-share-links.sql`、RLS は持ち主だけ）。token は 32 バイトの乱数（base64url 43文字）。取り消し（`revoked_at`）もできる。閲覧回数と最後の閲覧日時を記録する
 - 閲覧画面は `/share/affiliate/[token]`（ログイン不要。`/affiliate` 配下の OpsGate の外）。陣取りボード・案件情報とKW・収集状況・AIコストを読み取り専用で出す（メディア台帳は出さない。陣取りボードからメディア台帳へのリンクも出さない）。noindex・Referrer を送らない（記事のリンク先へ token 入りの URL が渡らないように）
 - **service role で読むので、共有リンクから使う読み込み関数（`buildBoardData`・`loadCampaignBrief`・`loadInfoData`・`loadCampaignCost`・`exportCampaign`）は、必ず案件 ID（またはその案件の KW・スナップショット）で絞ること**。RLS 頼みの絞り込みのないクエリを足すと、他人の案件が見える
+
+## ノウハウ更新案の修正（2026-12-21）
+
+- 対象外（`SCOPE_RULE`・judge の off_topic）に「提案や説明の説得材料にしかならない統計」を足した（業界全体の普及率・合格率・対応率・平均値・シェアなど。例「モバイルの48%だけが Core Web Vitals に合格」）。基準値そのもの（LCP 2.5秒以内など）や、数値で施策の優先度・設定が変わるものは残す
+- 第三者の情報（`/api/cron/knowhow-web`、水〜土）は、毎回 MEO から順に流していたため、前の領域のやり直しで時間が尽き、画像生成・広告に 11/20 以降一度も届いていなかった。`orderAreas` で「今週まだ試していない単位が多い領域」から流す
+- 案づくりの AI の応答が途中で切れる失敗（各領域の w 単位で多発）を減らすため、`maxTokens` を 2500→8000、`impl_note` を 600 字以内にした
+- 公式ページの確認（`/api/cron/knowhow-sources`）も登録順に回していて後ろのページ（広告の多く）が 11/25 以降確認されていなかったので、確認が古い順に回す
+- 広告の調べる話題に「検索広告の運用改善（入札・構成・アセット）」「SNS広告の運用改善（クリエイティブ・配信・学習）」を足した（これまでは仕様変更だけ）

@@ -57,7 +57,8 @@ export async function runKnowhowSources(opts: { force?: boolean; deadlineMs?: nu
   const deps = opts.deps ?? realDeps();
   const deadline = Date.now() + (opts.deadlineMs ?? 240_000);
   const out: RunSummary = { checked: 0, skipped: 0, changed: 0, baseline: 0, errors: 0, created: 0, notes: [] };
-  const { data: rows } = await admin.from("knowhow_sources").select("*").eq("enabled", true).order("created_at", { ascending: true }).limit(40);
+  // 2026-12-21：登録順に回すと、前のページの確認で時間が尽き、後ろのページ（広告の多く）が何週も確認されなかった。確認が古い順に回す
+  const { data: rows } = await admin.from("knowhow_sources").select("*").eq("enabled", true).order("last_checked_at", { ascending: true, nullsFirst: true }).order("created_at", { ascending: true }).limit(60);
   const due = Date.now() - CHECK_INTERVAL_DAYS * 864e5;
   let aiCalls = 0;
   for (const r of rows ?? []) {
