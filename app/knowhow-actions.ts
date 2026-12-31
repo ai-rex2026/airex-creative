@@ -62,6 +62,9 @@ export async function decideKnowhowAction(fd: FormData): Promise<void> {
       ? (fd.getAll("tasks").map(String).filter((t): t is KnowhowTask => t in TASKS && (TASKS[t as KnowhowTask].area === item.area || (item.area === "aio" && TASKS[t as KnowhowTask].area === "seo")))) as string[]
       : null;
 
+  const impRaw = String(fd.get("importance") ?? "");
+  const importance = item.form === "note" && ["high", "medium", "low"].includes(impRaw) ? impRaw : null;
+
   // 承認すると実際のルールに反映される。反映される文（管理者が直せる）と法令ルールは、ここで中身を確かめる
   let appliedText: string | null = null;
   if (decision === "approve") {
@@ -89,6 +92,7 @@ export async function decideKnowhowAction(fd: FormData): Promise<void> {
       updated_at: now,
       ...(appliedText !== null ? { applied_text: appliedText } : {}),
       ...(tasks !== null ? { tasks } : {}),
+      ...(importance !== null ? { importance } : {}),
       ...(decision === "approve" && conflicts.length > 0 ? { conflict_ok: true } : {}),
       ...(status === "pending" ? { conflict_ok: false } : {}),
       // コードの案：承認＝実装待ち。実装済みのまま承認し直しても戻さない。それ以外の判断では対象外に戻す

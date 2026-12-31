@@ -49,11 +49,20 @@ export function forTask<T extends { tasks?: unknown }>(rows: T[], task?: Knowhow
 /** 辞書は AI の指示に入らず、コードが照合するだけなので件数の制約は小さい。暴走を防ぐ安全弁として大きめに置く（2026-11-19：50 → 500） */
 export const MAX_LEGAL_RULES = 500;
 
+/** 枠に入れる順（2026-12-31）：重要度の高い順（未設定は「中」扱い）→ 同じなら承認が新しい順。元の配列は変えない */
+const RANK: Record<string, number> = { high: 0, medium: 1, low: 2 };
+export function slotOrder<T extends { importance?: unknown; decided_at?: unknown }>(rows: T[]): T[] {
+  const rank = (r: T) => RANK[String(r.importance ?? "medium")] ?? 1;
+  const time = (r: T) => (r.decided_at ? Date.parse(String(r.decided_at)) || 0 : 0);
+  return [...rows].sort((a, b) => rank(a) - rank(b) || time(b) - time(a));
+}
+
 /**
- * 承認済みの文（承認が古い順）から、実際に AI の指示へ入るものを選ぶ。上限（件数・文字数）に入らない文は飛ばす。
+ * 承認済みの文から、実際に AI の指示へ入るものを選ぶ（slotOrder の順。2026-12-31 までは承認が古い順だった）。上限（件数・文字数）に入らない文は飛ばす。
  * knowhowBlock と管理画面の「枠の使用状況」が同じ判定を使う（画面の表示と実際の反映をずらさないため）
  */
-export function pickNotes<T extends { applied_text?: unknown }>(rows: T[]): { used: { row: T; text: string }[]; skipped: T[]; chars: number } {
+export function pickNotes<T extends { applied_text?: unknown; importance?: unknown; decided_at?: unknown }>(input: T[]): { used: { row: T; text: string }[]; skipped: T[]; chars: number } {
+  const rows = slotOrder(input);
   const used: { row: T; text: string }[] = [];
   const skipped: T[] = [];
   let chars = 0;
@@ -76,7 +85,7 @@ export async function knowhowBlock(areas: KnowhowArea[], task?: KnowhowTask): Pr
   try {
     const { data } = await createAdminClient()
       .from("knowhow_items")
-      .select("applied_text, tasks")
+      .select("applied_text, tasks, importance, decided_at")
       .eq("status", "approved")
       .eq("form", "note")
       .neq("kind", "nochange")

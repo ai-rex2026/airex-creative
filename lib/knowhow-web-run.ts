@@ -9,7 +9,7 @@ import { toObservedX, type ApifyRunner } from "@/lib/sns-ops/apify";
 import { dropDuplicates, loadPool, sweepDuplicates } from "@/lib/knowhow-dedupe-run";
 import { discoverSkills } from "@/lib/knowhow-skills-run";
 import { extractUrls } from "@/lib/knowhow-skills";
-import { applyVerdicts, judgeItems, SCOPE_RULE, type PoolBrief } from "@/lib/knowhow-judge";
+import { applyVerdicts, judgeItems, LOW_DROP_FROM, SCOPE_RULE, type PoolBrief } from "@/lib/knowhow-judge";
 import { conflictPass, frameFor } from "@/lib/knowhow-run";
 import { WEB_AREAS, WEB_AREA_LABEL, WEB_PLANS, X_MAX_AGE_DAYS, runUnit, weekKey, type WebArea, type WebDeps, type WebDraft, type WebPage, type XPost } from "@/lib/knowhow-web";
 
@@ -184,8 +184,17 @@ export async function runWebScan(area: WebArea, opts: { deps?: WebDeps; admin?: 
       const fresh = await dropDuplicates(res.items);
       // 文字の重なりでは見つからない「意味が同じ」案と、一般論を、AI 1回で除く（AI が失敗したら除かずに通す）
       const judged = deps.judge && fresh.kept.length ? await deps.judge(area, fresh.kept.map((it) => ({ title: it.title, body: it.applied_text || it.impl_note || it.summary || it.proposal }))) : null;
-      const applied = judged ? applyVerdicts(fresh.kept, judged.verdicts, (it) => it.title) : { kept: fresh.kept, dropped: [] as { title: string; reason: string }[] };
-      fresh.kept = applied.kept;
+      // 重要度を案に付ける（2026-12-31）。低いものは、試行期間は自動で保留、それ以降は保存しない
+      const now = deps.now?.() ?? new Date();
+      const dropLow = now.getTime() >= LOW_DROP_FROM;
+      if (judged) fresh.kept.forEach((it, i) => {
+        const imp = judged.verdicts[i]?.importance;
+        if (imp) (it as Record<string, unknown>).importance = imp;
+      });
+      const applied = judged ? applyVerdicts(fresh.kept, judged.verdicts, (it) => it.title, { dropLow }) : { kept: fresh.kept, dropped: [] as { title: string; reason: string }[] };
+      fresh.kept = applied.kept.map((it) =>
+        (it as Record<string, unknown>).importance === "low" ? { ...it, status: "held", decision_note: "重要度：低（自動で保留。2027-01-15 以降、低い案は保存しなくなります。外しすぎていないか確かめてください）" } : it
+      );
       if (fresh.kept.length) {
         const { error } = await admin.from("knowhow_items").upsert(fresh.kept, { onConflict: "key", ignoreDuplicates: true });
         if (error) throw new Error(`案の保存に失敗：${error.message}`);

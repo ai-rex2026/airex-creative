@@ -6,6 +6,7 @@ import { getTier } from "@/lib/tier";
 import { checkKnowhowConflictsAction, decideKnowhowAction, markKnowhowImplAction, resolveModelAlertAction, restoreDuplicateAction, sweepDuplicatesAction } from "@/app/knowhow-actions";
 import { openModelAlerts } from "@/lib/model-alerts";
 import { MAX_NOTES, MAX_NOTE_CHARS, TASKS, TASK_KEYS, forTask, pickNotes } from "@/lib/knowhow";
+import { IMPORTANCE_LABEL, type Importance } from "@/lib/knowhow-judge";
 import { PendingButton } from "@/components/admin/PendingButton";
 
 export const metadata = { title: "ノウハウ更新案｜AI-REX Studio" };
@@ -34,6 +35,7 @@ type Item = {
   impl_status?: string;
   impl_note?: string;
   tasks?: string[];
+  importance?: string | null;
   conflicts?: { with: string; label: string; why: string }[];
   conflict_checked_at?: string | null;
   rule: { pattern?: string; reason?: string; law?: string; suggestion?: string; scopes?: string[]; industries?: string[] } | null;
@@ -91,7 +93,7 @@ export default async function KnowhowInbox({ searchParams }: { searchParams: Pro
   // AI の指示の「枠」の使用状況。実際の反映（knowhowBlock）と同じ選び方で数える。SEO と AIO は記事づくりで同じ枠を共有する
   const { data: noteRows } = await sb
     .from("knowhow_items")
-    .select("id, area, applied_text, tasks")
+    .select("id, area, applied_text, tasks, importance, decided_at")
     .eq("status", "approved")
     .eq("form", "note")
     .neq("kind", "nochange")
@@ -178,7 +180,7 @@ export default async function KnowhowInbox({ searchParams }: { searchParams: Pro
         )}
 
         <div style={{ fontSize: 12.5, marginTop: 14, background: "var(--sunk)", border: "1px solid var(--line)", borderRadius: 6, padding: "10px 12px", lineHeight: 1.9 }}>
-          <b>AIへの指示の枠の使用状況</b>（用途ごとの1回の呼び出しに足せるのは {MAX_NOTES} 件・{MAX_NOTE_CHARS} 文字まで。承認が古い順に入ります。用途を指定した文は、その用途にだけ足されます）
+          <b>AIへの指示の枠の使用状況</b>（用途ごとの1回の呼び出しに足せるのは {MAX_NOTES} 件・{MAX_NOTE_CHARS} 文字まで。重要度の高い順（未設定は中）、同じなら承認が新しい順に入ります。用途を指定した文は、その用途にだけ足されます）
           {slot.map((s) => (
             <div key={s.label}>
               {s.label}：{s.count}／{MAX_NOTES} 件・{s.chars}／{MAX_NOTE_CHARS} 文字
@@ -251,6 +253,7 @@ export default async function KnowhowInbox({ searchParams }: { searchParams: Pro
               <span className="tag warn">{EVIDENCE[it.evidence] ?? it.evidence}</span>
               {it.is_guess && <span className="tag ng">推測を含む</span>}
               {it.risk === "legal" && <span className="tag ng">法令に関わる</span>}
+              {it.importance && <span className={`tag ${it.importance === "high" ? "ng" : it.importance === "low" ? "" : "warn"}`}>{IMPORTANCE_LABEL[it.importance as Importance] ?? it.importance}</span>}
             </div>
             <h3 style={{ fontSize: 16, marginTop: 10, lineHeight: 1.6 }}>{it.title}</h3>
             <p style={{ fontSize: 13, marginTop: 8, lineHeight: 1.9 }}>{it.summary}</p>
@@ -342,6 +345,16 @@ export default async function KnowhowInbox({ searchParams }: { searchParams: Pro
                     ))}
                   </div>
                 </fieldset>
+              )}
+              {it.form === "note" && it.kind !== "nochange" && (
+                <label style={{ fontSize: 12.5, display: "flex", gap: 8, alignItems: "center" }}>
+                  <b>重要度</b>（AIへの指示の枠には、高い順・同じなら新しい順に入ります）
+                  <select name="importance" defaultValue={it.importance ?? "medium"} style={{ padding: "3px 6px", border: "1px solid var(--line)" }}>
+                    <option value="high">高</option>
+                    <option value="medium">中</option>
+                    <option value="low">低</option>
+                  </select>
+                </label>
               )}
               {it.status !== "approved" && (it.conflicts ?? []).length > 0 && (
                 <div style={{ fontSize: 12.5, border: "1px solid var(--ng)", borderRadius: 6, padding: "10px 12px", lineHeight: 1.8 }}>

@@ -361,3 +361,9 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - 記事づくり（article）の枠が上限近く（62件・6,347/7,000字）になり、中身の約半分が記事の書き方に関係しない技術SEO（構造化データの細かい仕様・クロール・ドメイン移行・AIクローラー・Search Console など）だった。SEO の用途が article しか無く、用途の指定なしの案がすべて記事を書く AI に足されていたため
 - 用途 `seo_plan`（SEO：サイト改善施策）を足し、全体レポートの SEO/MEO キーワードプラン（`lib/deep.ts` の `generateKeywords`、technical・content・meo の改善施策も出す）につないだ（`withKnowhow(askJson, ["seo","aio"], "seo_plan")`）
 - 新しい案の用途は、矛盾チェック（`lib/knowhow-conflicts.ts`）の AI が提案する。記事の企画・構成・本文・タイトルが変わるものだけ article、サイト側の対応は seo_plan
+
+## ノウハウ更新案の重要度と枠の順（2026-12-31）
+
+- `knowhow_items.importance`（high/medium/low、未設定は中扱い。`Docs/sql/2026-12-31-knowhow-importance.sql`）。第三者の情報の判定（`JUDGE_SYSTEM` の4点目・`IMPORTANCE_RULE`）で AI が付ける。広告は、high＝仕様・ポリシー・審査・機能の廃止や移行・計測・入札/学習の仕組みの変更、medium＝目安の数値や条件つきの運用手順、low＝心得に近いもの・ベータや一部だけの機能・個人の投稿1つだけの運用論
+- 低い案は `LOW_DROP_FROM`（2027-01-15）までは自動で保留（status=held）、それ以降は保存しない（実行ログに「重要度が低い」として残る）。公式ページからの案（knowhow-sources）は判定を通らないので重要度は未設定（中）
+- AIへの指示の枠は `slotOrder`（重要度の高い順→承認が新しい順）で入る。管理画面で重要度を直せる（承認時に保存）
