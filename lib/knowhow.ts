@@ -25,7 +25,9 @@ export const TASKS = {
   meo_write: { area: "meo", label: "MEO：返信・投稿・説明文" },
   meo_keywords: { area: "meo", label: "MEO：キーワード" },
   meo_kit: { area: "meo", label: "MEO：やること（工程）" },
-  article: { area: "seo", label: "記事づくり（SEO・AIO）" },
+  article: { area: "seo", label: "記事づくり（SEO・AIO）：記事の企画・構成・本文・タイトル" },
+  // 2026-12-31：技術SEO・構造化データ・クロール・計測など、記事の書き方に関係しない案の行き先（全体レポートの SEO/MEO 改善施策）
+  seo_plan: { area: "seo", label: "SEO：サイト改善施策（技術SEO・構造化データ・クロール・計測。全体レポート）" },
   aio_prompts: { area: "aio", label: "AIO：プロンプト" },
   lpo_plan: { area: "lpo", label: "LPO：LP改善" },
   lpo_heatmap: { area: "lpo", label: "LPO：ヒートマップ" },

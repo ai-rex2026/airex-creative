@@ -128,7 +128,9 @@ export async function generateKeywords(
 ): Promise<KeywordPlan> {
   const real = (gsc?.queries ?? []).filter((q) => q.impressions > 0);
 
-  const res = await askJson<{
+  // 2026-12-31：承認済みノウハウのうち、用途「SEO：サイト改善施策」（と用途の指定なし）を足す
+  const askSeoPlan = withKnowhow(askJson, ["seo", "aio"], "seo_plan");
+  const res = await askSeoPlan<{
     rows: Omit<KeywordRow, "impressions" | "clicks" | "position">[];
     technical: string[];
     content: string[];
