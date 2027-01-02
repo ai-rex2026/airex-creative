@@ -3,14 +3,16 @@ import { notFound } from "next/navigation";
 import { Shell } from "@/components/Shell";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getTier } from "@/lib/tier";
-import { checkKnowhowConflictsAction, decideKnowhowAction, markKnowhowImplAction, resolveModelAlertAction, restoreDuplicateAction, sweepDuplicatesAction } from "@/app/knowhow-actions";
+import { checkKnowhowConflictsAction, decideKnowhowAction, markKnowhowImplAction, resolveModelAlertAction, restoreDuplicateAction, runMergeAction, sweepDuplicatesAction } from "@/app/knowhow-actions";
 import { openModelAlerts } from "@/lib/model-alerts";
-import { MAX_NOTES, MAX_NOTE_CHARS, TASKS, TASK_KEYS, forTask, pickNotes } from "@/lib/knowhow";
+import { MAX_NOTES, MAX_NOTE_CHARS, TASKS, TASK_KEYS, forTask, isExpired, pickNotes } from "@/lib/knowhow";
 import { IMPORTANCE_LABEL, type Importance } from "@/lib/knowhow-judge";
 import { PendingButton } from "@/components/admin/PendingButton";
 
 export const metadata = { title: "ノウハウ更新案｜AI-REX Studio" };
 export const dynamic = "force-dynamic";
+// まとめ案づくり（runMergeAction）は AI を用途の数だけ並べて呼ぶ
+export const maxDuration = 300;
 
 type Item = {
   id: string;
@@ -36,6 +38,9 @@ type Item = {
   impl_note?: string;
   tasks?: string[];
   importance?: string | null;
+  valid_until?: string | null;
+  merged_into?: string | null;
+  merged_from?: string[] | null;
   conflicts?: { with: string; label: string; why: string }[];
   conflict_checked_at?: string | null;
   rule: { pattern?: string; reason?: string; law?: string; suggestion?: string; scopes?: string[]; industries?: string[] } | null;
@@ -93,7 +98,8 @@ export default async function KnowhowInbox({ searchParams }: { searchParams: Pro
   // AI の指示の「枠」の使用状況。実際の反映（knowhowBlock）と同じ選び方で数える。SEO と AIO は記事づくりで同じ枠を共有する
   const { data: noteRows } = await sb
     .from("knowhow_items")
-    .select("id, area, applied_text, tasks, importance, decided_at")
+    .select("id, area, applied_text, tasks, importance, decided_at, valid_until")
+    .is("merged_into", null)
     .eq("status", "approved")
     .eq("form", "note")
     .neq("kind", "nochange")
@@ -112,7 +118,7 @@ export default async function KnowhowInbox({ searchParams }: { searchParams: Pro
   const slot = TASK_KEYS.map((t) => {
     const areas = TASKS[t].area === "seo" || TASKS[t].area === "aio" ? ["seo", "aio"] : [TASKS[t].area as string];
     const r = pickNotes(forTask((noteRows ?? []).filter((x) => areas.includes(String(x.area))), t));
-    return { label: TASKS[t].label, count: r.used.length, total: r.used.length + r.skipped.length, chars: r.chars, skipped: r.skipped.map((x) => String(x.id)) };
+    return { label: TASKS[t].label, count: r.used.length, total: r.used.length + r.skipped.length, chars: r.chars, skipped: r.skipped.map((x) => String(x.id)), expired: r.expired.length };
   });
   const notInSlot = new Set(slot.flatMap((s) => s.skipped));
   const n = new Map<string, number>();
@@ -168,6 +174,11 @@ export default async function KnowhowInbox({ searchParams }: { searchParams: Pro
           <button className="btn sm ghost" type="submit">似ている判断待ちの案を除く</button>
           <span style={{ fontSize: 12, color: "var(--muted)", marginLeft: 10 }}>AI は使いません。公式ページの取り込みのあとにも自動で行います</span>
         </form>
+        {sp.done === "merge" && <p className="tag ok" style={{ marginTop: 12 }}>似た承認済みの案のまとめ（統合案）を {sp.n ?? 0} 件、判断待ちに出しました</p>}
+        <form action={runMergeAction} style={{ marginTop: 10 }}>
+          <PendingButton pendingText="AIで似た案を束ねています。1〜2分かかることがあります（このままお待ちください）">似た承認済みの案をまとめる（統合案を作る）</PendingButton>
+          <span style={{ fontSize: 12, color: "var(--muted)", marginLeft: 10 }}>月1回（1日）は自動で行います。AI を用途ごとに1回使います</span>
+        </form>
         {sp.done === "conflict" && (
           <p className="tag ok" style={{ marginTop: 12 }}>
             矛盾チェックをしました（{sp.n ?? 0} 件中、矛盾の可能性ありは {sp.c ?? 0} 件。未確認の残り {sp.r ?? 0} 件）
@@ -185,6 +196,7 @@ export default async function KnowhowInbox({ searchParams }: { searchParams: Pro
             <div key={s.label}>
               {s.label}：{s.count}／{MAX_NOTES} 件・{s.chars}／{MAX_NOTE_CHARS} 文字
               {s.skipped.length > 0 && <span style={{ color: "var(--ng)" }}>　枠に入っていない承認済み {s.skipped.length} 件</span>}
+              {s.expired > 0 && <span style={{ color: "var(--muted)" }}>　期限切れで外れている {s.expired} 件</span>}
             </div>
           ))}
           <form action={checkKnowhowConflictsAction} style={{ marginTop: 6, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
@@ -254,6 +266,9 @@ export default async function KnowhowInbox({ searchParams }: { searchParams: Pro
               {it.is_guess && <span className="tag ng">推測を含む</span>}
               {it.risk === "legal" && <span className="tag ng">法令に関わる</span>}
               {it.importance && <span className={`tag ${it.importance === "high" ? "ng" : it.importance === "low" ? "" : "warn"}`}>{IMPORTANCE_LABEL[it.importance as Importance] ?? it.importance}</span>}
+              {it.valid_until && <span className={`tag${isExpired(it) ? " ng" : ""}`}>{isExpired(it) ? `期限切れ（${it.valid_until}）` : `期限：${it.valid_until}`}</span>}
+              {(it.merged_from ?? []).length > 0 && <span className="tag score">統合案（承認済み {(it.merged_from ?? []).length} 件をまとめる）</span>}
+              {it.merged_into && <span className="tag">統合済み（ほかの案にまとめました）</span>}
             </div>
             <h3 style={{ fontSize: 16, marginTop: 10, lineHeight: 1.6 }}>{it.title}</h3>
             <p style={{ fontSize: 13, marginTop: 8, lineHeight: 1.9 }}>{it.summary}</p>
@@ -280,7 +295,7 @@ export default async function KnowhowInbox({ searchParams }: { searchParams: Pro
               追加：{fmt(it.created_at)}
               {it.decided_at && `　／　${STATUS_LABEL[it.status] ?? "判断"}：${fmt(it.decided_at)}`}
             </p>
-            {it.status === "approved" && it.kind !== "nochange" && it.form !== "code" && (
+            {it.status === "approved" && it.kind !== "nochange" && it.form !== "code" && !it.merged_into && !isExpired(it) && (
               <p style={{ fontSize: 12.5, marginTop: 8 }}>
                 {notInSlot.has(it.id) ? <span className="tag ng">枠に入っていません（上限を超えているため、AIの指示に足されていません）</span> : <span className="tag ok">反映中</span>}
               </p>
@@ -345,6 +360,13 @@ export default async function KnowhowInbox({ searchParams }: { searchParams: Pro
                     ))}
                   </div>
                 </fieldset>
+              )}
+              {it.form === "note" && it.kind !== "nochange" && (
+                <label style={{ fontSize: 12.5, display: "flex", gap: 8, alignItems: "center" }}>
+                  <input type="hidden" name="valid_until_present" value="1" />
+                  <b>有効期限</b>（この日を過ぎると AI の指示から外れます。空＝期限なし）
+                  <input type="date" name="valid_until" defaultValue={it.valid_until ?? ""} style={{ padding: "3px 6px", border: "1px solid var(--line)" }} />
+                </label>
               )}
               {it.form === "note" && it.kind !== "nochange" && (
                 <label style={{ fontSize: 12.5, display: "flex", gap: 8, alignItems: "center" }}>

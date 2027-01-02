@@ -19,7 +19,7 @@ export type Source = {
   fetch_mode?: string;
 };
 
-export type Draft = { title?: unknown; summary?: unknown; proposal?: unknown; applied_text?: unknown; caveat?: unknown; is_guess?: unknown; kind?: unknown; form?: unknown; impl_note?: unknown };
+export type Draft = { title?: unknown; summary?: unknown; proposal?: unknown; applied_text?: unknown; caveat?: unknown; is_guess?: unknown; kind?: unknown; form?: unknown; impl_note?: unknown; valid_until?: unknown };
 
 export type ItemInsert = {
   key: string;
@@ -38,17 +38,33 @@ export type ItemInsert = {
   form: "note" | "code";
   /** form=code のときだけ。何をどう実装するか */
   impl_note?: string;
+  /** 2027-01-02：この日を過ぎたら AI の指示に入れない（期限切れ）。恒常的なものは null */
+  valid_until?: string | null;
   fetched_on: string;
 };
+
+/**
+ * AI が返した有効期限を確かめる（YYYY-MM-DD、今日より後、3年以内）。外れたら null（期限なし）。
+ * 2027-01-02：期日つきの廃止・移行・ベータなど、時期が過ぎると意味がなくなる案に付ける
+ */
+export function parseValidUntil(v: unknown, now = new Date()): string | null {
+  const s = typeof v === "string" ? v.trim() : "";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  const t = Date.parse(`${s}T23:59:59+09:00`);
+  if (!Number.isFinite(t) || t <= now.getTime() || t > now.getTime() + 3 * 365 * 86_400_000) return null;
+  return s;
+}
 
 /**
  * 案の実装の形。コードで確実に守るべきもの（判定・数値の上限・必須の表示・文言のチェックなど。AI への指示では守られないもの）は code。
  * code の案は AI の指示に足さない（applied_text は空）。実装の要点は impl_note に入れ、承認すると「実装待ち」に入る
  */
-export function formFields(d: Draft, applied: string): { form: "note" | "code"; applied_text: string; impl_note?: string } {
-  if (d.form === "code") return { form: "code", applied_text: "", impl_note: str(d.impl_note, 1000) || str(d.proposal, 300) };
+export function formFields(d: Draft, applied: string): { form: "note" | "code"; applied_text: string; impl_note?: string; valid_until: string | null } {
+  // valid_until も全行に必ず入れる（1回の upsert でキーの有無が混ざらないように）
+  const valid_until = parseValidUntil(d.valid_until);
+  if (d.form === "code") return { form: "code", applied_text: "", impl_note: str(d.impl_note, 1000) || str(d.proposal, 300), valid_until };
   // impl_note は not-null。note の案も空文字で必ず入れる（code と note が1回の upsert に混ざると、キーの無い行が null になって保存に失敗する）
-  return { form: "note", applied_text: applied, impl_note: "" };
+  return { form: "note", applied_text: applied, impl_note: "", valid_until };
 }
 
 export type SourceUpdate = {

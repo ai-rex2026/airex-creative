@@ -14,6 +14,8 @@ import { runWebScan } from "@/lib/knowhow-web-run";
 import { WEB_AREAS, type WebArea } from "@/lib/knowhow-web";
 import { getTier } from "@/lib/tier";
 import { resolveModelAlert } from "@/lib/model-alerts";
+import { runMerge } from "@/lib/knowhow-merge";
+import { askJson } from "@/lib/anthropic";
 
 /**
  * ノウハウ更新案の判断（2026-11-18）。管理者だけ。画面を隠すだけでは Action を直接呼ばれるので、ここでも毎回ランクを確認する。
@@ -40,7 +42,7 @@ export async function decideKnowhowAction(fd: FormData): Promise<void> {
   if (!id || !(decision in DECISIONS)) return fail("操作が不正です");
 
   const sb = createAdminClient();
-  const { data: item } = await sb.from("knowhow_items").select("id, area, risk, evidence, status, form, kind, rule, impl_status, conflicts, conflict_ok").eq("id", id).maybeSingle();
+  const { data: item } = await sb.from("knowhow_items").select("id, area, risk, evidence, status, form, kind, rule, impl_status, conflicts, conflict_ok, merged_from").eq("id", id).maybeSingle();
   if (!item) return fail("案が見つかりません");
 
   if (decision === "approve") {
@@ -62,6 +64,9 @@ export async function decideKnowhowAction(fd: FormData): Promise<void> {
       ? (fd.getAll("tasks").map(String).filter((t): t is KnowhowTask => t in TASKS && (TASKS[t as KnowhowTask].area === item.area || (item.area === "aio" && TASKS[t as KnowhowTask].area === "seo")))) as string[]
       : null;
 
+  // 有効期限（note の案だけ。空＝期限なし）。2027-01-02
+  const vuRaw = String(fd.get("valid_until") ?? "").trim();
+  const validUntil = item.form === "note" && fd.get("valid_until_present") === "1" ? (/^\d{4}-\d{2}-\d{2}$/.test(vuRaw) ? vuRaw : null) : undefined;
   const impRaw = String(fd.get("importance") ?? "");
   const importance = item.form === "note" && ["high", "medium", "low"].includes(impRaw) ? impRaw : null;
 
@@ -93,6 +98,7 @@ export async function decideKnowhowAction(fd: FormData): Promise<void> {
       ...(appliedText !== null ? { applied_text: appliedText } : {}),
       ...(tasks !== null ? { tasks } : {}),
       ...(importance !== null ? { importance } : {}),
+      ...(validUntil !== undefined ? { valid_until: validUntil } : {}),
       ...(decision === "approve" && conflicts.length > 0 ? { conflict_ok: true } : {}),
       ...(status === "pending" ? { conflict_ok: false } : {}),
       // コードの案：承認＝実装待ち。実装済みのまま承認し直しても戻さない。それ以外の判断では対象外に戻す
@@ -102,6 +108,12 @@ export async function decideKnowhowAction(fd: FormData): Promise<void> {
     })
     .eq("id", id);
   if (error) return fail("保存に失敗しました");
+  // 統合案（2027-01-02）：承認したら元の案を「統合済み」にして AI の指示から外す。承認から外したら元に戻す
+  const mergedFrom = Array.isArray(item.merged_from) ? (item.merged_from as string[]) : [];
+  if (mergedFrom.length) {
+    if (status === "approved") await sb.from("knowhow_items").update({ merged_into: id, updated_at: now }).in("id", mergedFrom).eq("status", "approved");
+    else await sb.from("knowhow_items").update({ merged_into: null, updated_at: now }).eq("merged_into", id);
+  }
   await sb.from("knowhow_log").insert({ item_id: id, action: decision, by_user: userId, note });
   revalidatePath("/admin/knowhow");
   // 同じ URL への redirect は画面が更新されないことがあるので、結果つきの別の URL へ送る（結果は画面の上に出す）
@@ -265,4 +277,18 @@ export async function resolveModelAlertAction(fd: FormData): Promise<void> {
   if (key) await resolveModelAlert(key);
   revalidatePath("/admin/knowhow");
   redirect(`/admin/knowhow?done=alert&t=${Date.now()}`);
+}
+
+/** 似た承認済みの案のまとめ（統合案づくり）を今すぐ動かす（管理者のボタン。AI を1用途1回使う）。2027-01-02 */
+export async function runMergeAction(): Promise<void> {
+  const sb = await adminOnly();
+  let n = 0;
+  try {
+    const res = await runMerge({ admin: sb, ask: (system, user) => askJson(system, user, { maxTokens: 4000, timeoutMs: 120_000 }) });
+    n = res.tasks.reduce((a, t) => a + t.proposed, 0);
+  } catch {
+    redirect("/admin/knowhow?err=" + encodeURIComponent("まとめ案づくりに失敗しました。もう一度お試しください"));
+  }
+  revalidatePath("/admin/knowhow");
+  redirect(`/admin/knowhow?done=merge&n=${n}&t=${Date.now()}`);
 }

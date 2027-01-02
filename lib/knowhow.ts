@@ -61,8 +61,15 @@ export function slotOrder<T extends { importance?: unknown; decided_at?: unknown
  * 承認済みの文から、実際に AI の指示へ入るものを選ぶ（slotOrder の順。2026-12-31 までは承認が古い順だった）。上限（件数・文字数）に入らない文は飛ばす。
  * knowhowBlock と管理画面の「枠の使用状況」が同じ判定を使う（画面の表示と実際の反映をずらさないため）
  */
-export function pickNotes<T extends { applied_text?: unknown; importance?: unknown; decided_at?: unknown }>(input: T[]): { used: { row: T; text: string }[]; skipped: T[]; chars: number } {
-  const rows = slotOrder(input);
+/** 日本時間の今日（YYYY-MM-DD） */
+export const todayJst = (now = new Date()) => new Date(now.getTime() + 9 * 3_600_000).toISOString().slice(0, 10);
+/** 期限切れ（valid_until が今日より前）。2027-01-02 */
+export const isExpired = (r: { valid_until?: unknown }, today = todayJst()) => !!r.valid_until && String(r.valid_until).slice(0, 10) < today;
+
+export function pickNotes<T extends { applied_text?: unknown; importance?: unknown; decided_at?: unknown; valid_until?: unknown }>(input: T[], today = todayJst()): { used: { row: T; text: string }[]; skipped: T[]; chars: number; expired: T[] } {
+  // 期限切れは枠に入れない（「枠に入っていない」とは分けて数える）
+  const expired = input.filter((r) => isExpired(r, today));
+  const rows = slotOrder(input.filter((r) => !isExpired(r, today)));
   const used: { row: T; text: string }[] = [];
   const skipped: T[] = [];
   let chars = 0;
@@ -78,14 +85,15 @@ export function pickNotes<T extends { applied_text?: unknown; importance?: unkno
   }
   // 件数の上限を超えた分も「入っていない」に数える
   skipped.push(...rows.slice(MAX_NOTES));
-  return { used, skipped, chars };
+  return { used, skipped, chars, expired };
 }
 
 export async function knowhowBlock(areas: KnowhowArea[], task?: KnowhowTask): Promise<string> {
   try {
     const { data } = await createAdminClient()
       .from("knowhow_items")
-      .select("applied_text, tasks, importance, decided_at")
+      .select("applied_text, tasks, importance, decided_at, valid_until")
+      .is("merged_into", null)
       .eq("status", "approved")
       .eq("form", "note")
       .neq("kind", "nochange")

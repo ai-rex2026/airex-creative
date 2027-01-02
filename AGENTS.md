@@ -367,3 +367,9 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - `knowhow_items.importance`（high/medium/low、未設定は中扱い。`Docs/sql/2026-12-31-knowhow-importance.sql`）。第三者の情報の判定（`JUDGE_SYSTEM` の4点目・`IMPORTANCE_RULE`）で AI が付ける。広告は、high＝仕様・ポリシー・審査・機能の廃止や移行・計測・入札/学習の仕組みの変更、medium＝目安の数値や条件つきの運用手順、low＝心得に近いもの・ベータや一部だけの機能・個人の投稿1つだけの運用論
 - 低い案は `LOW_DROP_FROM`（2027-01-15）までは自動で保留（status=held）、それ以降は保存しない（実行ログに「重要度が低い」として残る）。公式ページからの案（knowhow-sources）は判定を通らないので重要度は未設定（中）
 - AIへの指示の枠は `slotOrder`（重要度の高い順→承認が新しい順）で入る。管理画面で重要度を直せる（承認時に保存）
+
+## ノウハウ更新案の有効期限と、似た案のまとめ（2027-01-02）
+
+- `valid_until`（date、null＝期限なし。`Docs/sql/2027-01-02-knowhow-expiry-merge.sql`）：案づくりの AI（公式ページ・第三者の情報の両方）が、期日つきの廃止・移行・ベータなど時期で意味がなくなる案にだけ付ける（`parseValidUntil`：今日より後・3年以内）。`pickNotes` が期限切れを枠から外し `expired` に分けて返す。管理画面で直せる（判断フォームの「有効期限」）。既存の案には付いていない
+- まとめ：`lib/knowhow-merge.ts` の `runMerge`。用途ごとに、承認済みで統合されていない案（期限切れを除く）を AI（既定のモデル）に見せ、同じ話題で1本にできる 2〜6 件を束ねた「統合案」を判断待ちに出す（用途ごと最大5件、案が6件未満の用途は見送り）。キーは束ねた ID の組（`merge-<用途>-<hash>`）で、却下した組も二度出さない。月1回（`/api/cron/knowhow-merge`、毎月2日 4:20 JST）と管理画面のボタン（`runMergeAction`）
+- 統合案を承認すると、元の案に `merged_into` が入り AI の指示から外れる（元の案は消さない）。統合案を承認から外すと元に戻す（`decideKnowhowAction`）。`knowhowBlock`・管理画面の枠の数えは `merged_into is null` だけを見る
